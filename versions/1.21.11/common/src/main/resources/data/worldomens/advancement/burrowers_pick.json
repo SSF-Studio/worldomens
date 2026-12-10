@@ -1,0 +1,43 @@
+{
+	"parent": "worldomens:defeat_burrower",
+	"display": {
+		"icon": {
+			"id": "minecraft:iron_pickaxe",
+			"components": {
+				"minecraft:custom_model_data": {
+					"strings": [
+						"worldomens:burrowers_pick"
+					]
+				}
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.burrowers_pick.title",
+			"fallback": "Seismic Pulse"
+		},
+		"description": {
+			"translate": "advancements.worldomens.burrowers_pick.description",
+			"fallback": "Get the Burrower's Pick"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:iron_pickaxe",
+						"predicates": {
+							"minecraft:custom_data": {
+								"worldomens_item": "burrowers_pick"
+							}
+						}
+					}
+				]
+			}
+		}
+	}
+}

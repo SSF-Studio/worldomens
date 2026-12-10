@@ -330,6 +330,97 @@ public class WorldOmensGameTests implements FabricGameTest {
 		helper.succeed();
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_kinds", timeoutTicks = 100)
+	public void crystalMeteorLeavesAnAmethystCore(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		MeteorShowerEvent meteors = (MeteorShowerEvent) event(MeteorShowerEvent.ID);
+		buildGround(helper);
+
+		meteors.impact(level, helper.absolutePos(new BlockPos(4, 3, 4)), "crystal");
+
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(4, 3, 4));
+		helper.assertBlockPresent(Blocks.AMETHYST_BLOCK, new BlockPos(4, 1, 4));
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_kinds", timeoutTicks = 100)
+	public void bolideDigsAWiderCraterWithACryingObsidianCore(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		MeteorShowerEvent meteors = (MeteorShowerEvent) event(MeteorShowerEvent.ID);
+		buildGround(helper);
+
+		meteors.impact(level, helper.absolutePos(new BlockPos(4, 3, 4)), "bolide");
+
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(4, 1, 4));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(1, 3, 4));
+		helper.assertBlockPresent(Blocks.CRYING_OBSIDIAN, new BlockPos(4, 0, 4));
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_sites", timeoutTicks = 100)
+	public void visitingAnImpactSiteScoresOnce(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject meteorSettings = new JsonObject();
+		meteorSettings.addProperty("impactChance", 0.0);
+		meteorSettings.addProperty("livingMeteoriteChance", 0.0);
+		meteorSettings.addProperty("finale", false);
+		Runnable restore = overrideEventSettings(MeteorShowerEvent.ID, meteorSettings);
+		ServerPlayer player = player(helper, new BlockPos(0, 4, 0), "en_us");
+		MeteorShowerEvent meteors = (MeteorShowerEvent) event(MeteorShowerEvent.ID);
+		EventManager.start(level, meteors);
+		buildGround(helper);
+		meteors.impact(level, helper.absolutePos(new BlockPos(4, 3, 4)));
+
+		ActiveEvent active = EventManager.active(level);
+		meteors.tick(level, active);
+		meteors.tick(level, active);
+
+		Checks.equal(helper, EventScores.ranking(active).get(0).points(), 2, "points for visiting the impact");
+		EventManager.stop(level);
+		restore.run();
+		remove(player);
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_finale", timeoutTicks = 3000)
+	public void theFinaleDropsABolideAndLeavesNothingBehind(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		helper.getLevel().setDayTime(18000);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4), "en_us");
+		List<ChunkPos> forced = forceArea(level, player.chunkPosition(), 4);
+		JsonObject meteorSettings = new JsonObject();
+		meteorSettings.addProperty("impactChance", 0.0);
+		meteorSettings.addProperty("duration", 15);
+		Runnable restore = overrideEventSettings(MeteorShowerEvent.ID, meteorSettings);
+
+		boolean[] started = {false};
+		helper.onEachTick(() -> {
+			if (!started[0]) {
+				if (areaReady(level, forced, player.getBlockY())) {
+					EventManager.start(level, event(MeteorShowerEvent.ID));
+					started[0] = true;
+				}
+				return;
+			}
+			ActiveEvent active = EventManager.active(level);
+			if (active == null || MeteorShowerEvent.landedCount(active) == 0) {
+				return;
+			}
+			EventManager.stop(level);
+			restore.run();
+			unforceArea(level, forced);
+			remove(player);
+			List<? extends FallingBlockEntity> leftovers = level.getEntities(EntityTypeTest.forClass(FallingBlockEntity.class),
+					entity -> entity.getTags().contains(WorldOmensMod.MOD_ID + ".meteor"));
+			helper.assertTrue(leftovers.isEmpty(), "falling meteors left behind: " + leftovers.size());
+			helper.succeed();
+		});
+	}
+
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_fall", timeoutTicks = 3000)
 	public void meteorFallsAndLandsWithoutLeftovers(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();

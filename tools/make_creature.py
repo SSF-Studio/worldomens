@@ -454,6 +454,77 @@ def gravedigger():
     return filled, colours
 
 
+def burrower():
+    rng = random.Random(73)
+    filled, colours = grid(BIG_SIZE)
+    deep = np.array([58, 60, 70])
+    slate = np.array([88, 92, 104])
+    light = np.array([124, 130, 144])
+    amber = np.array([255, 172, 64])
+    bone = np.array([214, 206, 186])
+
+    def rock(x, y, z):
+        return slate * rng.uniform(0.82, 1.12)
+
+    def dark(x, y, z):
+        return deep * rng.uniform(0.85, 1.12)
+
+    for lo_x in (6, 21):
+        for lo_z in (8, 19):
+            box(filled, colours, (lo_x, 0, lo_z), (lo_x + 5, 9, lo_z + 5), dark)
+    box(filled, colours, (5, 8, 8), (27, 20, 26), rock)
+    box(filled, colours, (7, 20, 11), (25, 24, 25), lambda x, y, z: amber if rng.random() < 0.08 else dark(x, y, z))
+    box(filled, colours, (10, 24, 14), (22, 27, 23), lambda x, y, z: light * rng.uniform(0.85, 1.1))
+    box(filled, colours, (9, 9, 2), (23, 20, 9), rock)
+    box(filled, colours, (11, 7, 1), (21, 11, 4), dark)
+    paint_front(filled, colours, [(11, 16), (12, 16), (20, 16), (21, 16)], amber)
+    paint_front(filled, colours, [(13, 12), (14, 12), (15, 12), (16, 12), (17, 12), (18, 12), (19, 12)], np.array([30, 28, 34]))
+    for lo_x in (6, 24):
+        box(filled, colours, (lo_x, 14, 2), (lo_x + 2, 22, 5), lambda x, y, z: bone * rng.uniform(0.9, 1.05))
+        box(filled, colours, (lo_x, 22, 3), (lo_x + 2, 25, 5), lambda x, y, z: bone * rng.uniform(0.9, 1.05))
+    for lo_x in (2, 26):
+        box(filled, colours, (lo_x, 2, 4), (lo_x + 4, 9, 11), dark)
+        box(filled, colours, (lo_x, 0, 3), (lo_x + 4, 3, 6), lambda x, y, z: light * rng.uniform(0.9, 1.1))
+    return filled, colours
+
+
+def sand_pharaoh():
+    rng = random.Random(89)
+    filled, colours = grid(BIG_SIZE)
+    sand = np.array([214, 190, 134])
+    shade = np.array([172, 146, 96])
+    gold = np.array([244, 192, 52])
+    blue = np.array([48, 92, 168])
+    wrap = np.array([226, 214, 178])
+    glow = np.array([120, 230, 255])
+
+    def cloth(x, y, z):
+        return wrap * rng.uniform(0.86, 1.08)
+
+    def dune(x, y, z):
+        return sand * rng.uniform(0.85, 1.08)
+
+    for lo_x in (10, 18):
+        box(filled, colours, (lo_x, 0, 12), (lo_x + 4, 7, 18), lambda x, y, z: shade * rng.uniform(0.9, 1.1))
+    for y in range(6, 20):
+        spread = 7 - (y - 6) * 0.1
+        box(filled, colours, (int(16 - spread), y, 11), (int(16 + spread + 0.5), y + 1, 19), cloth)
+    box(filled, colours, (9, 19, 10), (23, 22, 20), lambda x, y, z: gold if y == 19 or rng.random() < 0.1 else cloth(x, y, z))
+    for lo_x in (5, 23):
+        box(filled, colours, (lo_x, 11, 11), (lo_x + 4, 21, 17), cloth)
+        box(filled, colours, (lo_x, 8, 11), (lo_x + 4, 11, 16), lambda x, y, z: shade * rng.uniform(0.9, 1.1))
+    box(filled, colours, (11, 21, 9), (21, 28, 18), dune)
+    paint_front(filled, colours, [(13, 25), (14, 25), (18, 25), (19, 25)], glow)
+    paint_front(filled, colours, [(14, 22), (15, 22), (16, 22), (17, 22), (18, 22)], shade)
+    box(filled, colours, (9, 27, 7), (23, 29, 19), lambda x, y, z: blue if (x + z) % 4 < 2 else gold)
+    box(filled, colours, (11, 29, 9), (21, 33, 17), lambda x, y, z: blue if (x + y) % 4 < 2 else gold)
+    box(filled, colours, (13, 21, 6), (19, 25, 9), lambda x, y, z: blue if (y + z) % 2 == 0 else gold)
+    box(filled, colours, (14, 4, 9), (18, 20, 11), lambda x, y, z: gold if (y // 2) % 2 == 0 else blue)
+    box(filled, colours, (6, 20, 6), (9, 31, 9), lambda x, y, z: gold)
+    box(filled, colours, (5, 31, 5), (10, 34, 10), lambda x, y, z: blue if rng.random() < 0.7 else glow)
+    return filled, colours
+
+
 BUILDERS = {
     "blood_moon_lord": blood_moon_lord,
     "blood_eye": blood_eye,
@@ -467,8 +538,10 @@ BUILDERS = {
     "piglin_warchief": piglin_warchief,
     "tidecaller": tidecaller,
     "gravedigger": gravedigger,
+    "burrower": burrower,
+    "sand_pharaoh": sand_pharaoh,
 }
-BIG = {"nomad_merchant", "horde_warlord", "spectral_captain", "magma_colossus", "void_stalker", "piglin_warchief", "tidecaller", "gravedigger"}
+BIG = {"nomad_merchant", "horde_warlord", "spectral_captain", "magma_colossus", "void_stalker", "piglin_warchief", "tidecaller", "gravedigger", "burrower", "sand_pharaoh"}
 
 
 def main():

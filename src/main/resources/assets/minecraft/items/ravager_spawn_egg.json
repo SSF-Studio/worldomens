@@ -9,6 +9,13 @@
 					"type": "minecraft:model",
 					"model": "worldomens:item/frost_yeti"
 				}
+			},
+			{
+				"when": "worldomens:burrower",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/burrower"
+				}
 			}
 		],
 		"fallback": {

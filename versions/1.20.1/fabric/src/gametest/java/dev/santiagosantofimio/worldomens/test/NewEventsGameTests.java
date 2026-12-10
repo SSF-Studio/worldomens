@@ -11,14 +11,18 @@ import dev.santiagosantofimio.worldomens.event.EventRegistry;
 import dev.santiagosantofimio.worldomens.event.EventScores;
 import dev.santiagosantofimio.worldomens.event.WorldEvent;
 import dev.santiagosantofimio.worldomens.event.impl.AssaultEvent;
+import dev.santiagosantofimio.worldomens.event.impl.DeepTremorEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DrownedTideEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
+import dev.santiagosantofimio.worldomens.event.impl.SandstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.item.EventItems;
+import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
+import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
 import dev.santiagosantofimio.worldomens.util.Advancements;
 import java.io.IOException;
@@ -43,6 +47,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.monster.Husk;
@@ -251,6 +256,167 @@ public class NewEventsGameTests implements FabricGameTest {
 			restore.run();
 			remove(player);
 			helper.succeed();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "burrower", timeoutTicks = 100)
+	public void burrowerQuakesAndDropsItsPick(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(DeepTremorEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(DeepTremorEvent.ID));
+		Mob burrower = Burrower.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 180.0);
+
+		helper.assertTrue(burrower != null && Burrower.is(burrower), "no burrower");
+		helper.assertTrue(Math.abs(burrower.getMaxHealth() - 180.0f) < 1e-3, "burrower health " + burrower.getMaxHealth());
+		helper.assertTrue(burrower.getMainHandItem().isEmpty() && burrower.getOffhandItem().isEmpty(), "the burrower holds something");
+		helper.assertTrue(burrower.hasEffect(MobEffects.INVISIBILITY), "the burrower's ravager is visible");
+		helper.assertFalse(Creature.parts(burrower).isEmpty(), "the burrower has no model");
+		player.setOnGround(true);
+		float health = player.getHealth();
+		Burrower.quake(level, burrower);
+		helper.assertTrue(player.getHealth() < health || player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "the quake did nothing to a player next to it");
+		burrower.hurt(level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			Checks.equal(helper, countSpecial(helper, EventItems.BURROWERS_PICK), 1, "picks dropped");
+			helper.assertTrue(count(helper, Items.DIAMOND) >= 3, "not enough diamonds from the burrower");
+			helper.assertTrue(Advancements.has(player, "defeat_burrower"), "no advancement for the burrower");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			ItemStack pick = EventItems.BURROWERS_PICK.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, pick);
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND).getResult();
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the pick did nothing");
+			helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "the seismic pulse did not hurt the monster");
+			helper.assertTrue(zombie.hasEffect(MobEffects.GLOWING), "the pulse did not mark the monster");
+			helper.assertTrue(player.hasEffect(MobEffects.DIG_SPEED), "no haste from the pick");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(pick.getItem()), "the pick has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "deep_tremor", timeoutTicks = 100)
+	public void deepTremorNeedsDepthAndCollapsesOnlyNaturalStone(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("maxY", 10000);
+		Runnable restore = override(DeepTremorEvent.ID, settings);
+		for (int x = 0; x <= 8; x++) {
+			for (int z = 0; z <= 8; z++) {
+				helper.setBlock(x, 0, z, Blocks.STONE);
+				helper.setBlock(x, 1, z, Blocks.AIR);
+				helper.setBlock(x, 2, z, Blocks.AIR);
+				helper.setBlock(x, 3, z, Blocks.AIR);
+				helper.setBlock(x, 4, z, Blocks.STONE);
+			}
+		}
+		BlockPos chest = new BlockPos(4, 4, 5);
+		BlockPos ore = new BlockPos(5, 4, 4);
+		helper.setBlock(chest, Blocks.CHEST);
+		helper.setBlock(ore, Blocks.DIAMOND_ORE);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		DeepTremorEvent tremor = (DeepTremorEvent) event(DeepTremorEvent.ID);
+
+		helper.assertTrue(tremor.canStart(level), "the tremor cannot start under a stone roof below the height limit");
+		JsonObject shallow = new JsonObject();
+		shallow.addProperty("maxY", -10000);
+		Runnable restoreDeep = override(DeepTremorEvent.ID, shallow);
+		helper.assertFalse(tremor.canStart(level), "the tremor started above the height limit");
+		restoreDeep.run();
+		Runnable restoreAgain = override(DeepTremorEvent.ID, settings);
+
+		int scheduled = tremor.warn(level, player);
+		helper.assertTrue(scheduled >= 1, "no ceiling blocks were marked to fall");
+		tremor.dropPending(level);
+		List<FallingBlockEntity> rubble = level.getEntitiesOfClass(FallingBlockEntity.class, player.getBoundingBox().inflate(16.0),
+				entity -> entity.getTags().contains(DeepTremorEvent.COLLAPSE_TAG));
+		helper.assertFalse(rubble.isEmpty(), "nothing fell from the ceiling");
+		helper.assertTrue(rubble.size() <= 4, "too many blocks fell: " + rubble.size());
+		helper.assertTrue(level.getBlockState(helper.absolutePos(chest)).is(Blocks.CHEST), "the collapse took a chest");
+		helper.assertTrue(level.getBlockState(helper.absolutePos(ore)).is(Blocks.DIAMOND_ORE), "the collapse took an ore");
+		rubble.forEach(FallingBlockEntity::discard);
+		restoreAgain.run();
+		restore.run();
+		remove(player);
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "sand_pharaoh", timeoutTicks = 100)
+	public void sandPharaohBlindsAndDropsItsScepter(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(SandstormEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(SandstormEvent.ID));
+		Husk pharaoh = SandPharaoh.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 190.0);
+
+		helper.assertTrue(pharaoh != null && SandPharaoh.is(pharaoh), "no sand pharaoh");
+		helper.assertTrue(Math.abs(pharaoh.getMaxHealth() - 190.0f) < 1e-3, "pharaoh health " + pharaoh.getMaxHealth());
+		helper.assertTrue(pharaoh.getMainHandItem().isEmpty() && pharaoh.getOffhandItem().isEmpty(), "the pharaoh holds something");
+		helper.assertTrue(pharaoh.hasEffect(MobEffects.INVISIBILITY), "the pharaoh's husk is visible");
+		helper.assertFalse(Creature.parts(pharaoh).isEmpty(), "the pharaoh has no model");
+		SandPharaoh.sandBlast(level, pharaoh);
+		helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS), "the sand blast did not blind the player");
+		player.removeAllEffects();
+		pharaoh.hurt(level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			Checks.equal(helper, countSpecial(helper, EventItems.PHARAOHS_SCEPTER), 1, "scepters dropped");
+			helper.assertTrue(count(helper, Items.GOLD_INGOT) >= 10, "not enough gold from the pharaoh");
+			helper.assertTrue(Advancements.has(player, "defeat_sand_pharaoh"), "no advancement for the pharaoh");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			zombie.setTarget(player);
+			ItemStack scepter = EventItems.PHARAOHS_SCEPTER.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, scepter);
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND).getResult();
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the scepter did nothing");
+			helper.assertTrue(player.hasEffect(MobEffects.INVISIBILITY) && player.hasEffect(MobEffects.MOVEMENT_SPEED), "no mirage effects");
+			helper.assertTrue(zombie.getTarget() == null, "the monster still sees the player through the mirage");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(scepter.getItem()), "the scepter has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "sandstorm", timeoutTicks = 400)
+	public void sandstormStartsInTheDesertByDayOnly(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
+		level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		SandstormEvent storm = (SandstormEvent) event(SandstormEvent.ID);
+		helper.assertTrue(storm.isAvailable(level), "not available in the overworld");
+		helper.assertTrue(Math.abs(storm.settings().getDouble("bossHealth") - 190.0) < 1e-3, "default boss health");
+		level.setDayTime(2000);
+		helper.runAfterDelay(10, () -> {
+			helper.assertFalse(level.isNight(), "still night");
+			helper.assertTrue(storm.canStart(level) == SandstormEvent.isDesert(level, player.blockPosition()), "the sandstorm by day does not follow the biome");
+			level.setDayTime(15000);
+			helper.runAfterDelay(10, () -> {
+				helper.assertTrue(level.isNight(), "still day");
+				helper.assertFalse(storm.canStart(level), "the sandstorm started at night");
+				level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(spawnMobs, level.getServer());
+				remove(player);
+				helper.succeed();
+			});
 		});
 	}
 

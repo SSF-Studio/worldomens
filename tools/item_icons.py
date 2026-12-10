@@ -312,6 +312,29 @@ def gravediggers_shovel():
                      'iron': ((92, 96, 100), (150, 156, 160), (208, 212, 216))})
 
 
+@icon
+def burrowers_pick():
+    s = Sprite()
+    s.add('wood', thick(line(2, 13, 10, 5)))
+    s.add('stone', [(x, y) for y in range(N) for x in range(N)
+                    if (y == 2 and 4 <= x <= 12) or (y == 3 and 3 <= x <= 13) or (y == 4 and (3 <= x <= 5 or 11 <= x <= 13)) or (y == 5 and (2 <= x <= 4 or 12 <= x <= 14))])
+    s.paint([(7, 2), (8, 3), (9, 2)], (255, 172, 64))
+    s.paint([(3, 4), (13, 4)], (214, 206, 186))
+    return s.render({'wood': ((70, 48, 30), (110, 78, 48), (146, 108, 68)),
+                     'stone': ((52, 54, 64), (92, 96, 108), (140, 146, 160))})
+
+
+@icon
+def pharaohs_scepter():
+    s = Sprite()
+    s.add('gold', thick(line(2, 14, 11, 5)))
+    s.add('blue', [(x, y) for y in range(N) for x in range(N) if (x - 11) ** 2 + (y - 4) ** 2 <= 6])
+    s.paint([(11, 4), (12, 4), (11, 3)], (130, 235, 255))
+    s.paint([(5, 11), (8, 8)], (48, 92, 168))
+    return s.render({'gold': ((150, 108, 24), (232, 178, 44), (255, 226, 120)),
+                     'blue': ((24, 52, 108), (52, 100, 178), (110, 160, 230))})
+
+
 def main():
     args = sys.argv[1:]
     preview = None

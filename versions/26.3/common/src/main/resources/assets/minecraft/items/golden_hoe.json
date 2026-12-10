@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:pharaohs_scepter",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/pharaohs_scepter"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:item/golden_hoe"
+		}
+	}
+}

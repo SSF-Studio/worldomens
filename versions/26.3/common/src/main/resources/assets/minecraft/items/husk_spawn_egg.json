@@ -9,6 +9,13 @@
 					"type": "minecraft:model",
 					"model": "worldomens:item/gravedigger"
 				}
+			},
+			{
+				"when": "worldomens:sand_pharaoh",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/sand_pharaoh"
+				}
 			}
 		],
 		"fallback": {

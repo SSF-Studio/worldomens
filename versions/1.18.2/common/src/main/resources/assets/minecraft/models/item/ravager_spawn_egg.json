@@ -6,6 +6,12 @@
 				"custom_model_data": 4551772
 			},
 			"model": "worldomens:item/frost_yeti"
+		},
+		{
+			"predicate": {
+				"custom_model_data": 9120616
+			},
+			"model": "worldomens:item/burrower"
 		}
 	]
 }

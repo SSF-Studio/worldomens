@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:block/chiseled_sandstone",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 1044662
+			},
+			"model": "worldomens:item/sand_pharaoh"
+		}
+	]
+}

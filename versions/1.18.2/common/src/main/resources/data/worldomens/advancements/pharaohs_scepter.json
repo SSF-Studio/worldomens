@@ -1,0 +1,33 @@
+{
+	"parent": "worldomens:defeat_sand_pharaoh",
+	"display": {
+		"icon": {
+			"item": "minecraft:golden_hoe",
+			"nbt": "{CustomModelData:6888681}"
+		},
+		"title": {
+			"text": "Mirage"
+		},
+		"description": {
+			"text": "Get the Pharaoh's Scepter"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:golden_hoe"
+						],
+						"nbt": "{worldomens_item:\"pharaohs_scepter\"}"
+					}
+				]
+			}
+		}
+	}
+}

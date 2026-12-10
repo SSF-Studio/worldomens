@@ -123,6 +123,16 @@ public final class EventItems {
 	public static final EventItem GRAVEDIGGERS_SHOVEL = register(new EventItem("gravediggers_shovel", Items.IRON_SHOVEL, Rarity.EPIC, false,
 			stack -> weapon(stack, 7.0, -2.8)));
 
+	public static final int SEISMIC_PULSE_COOLDOWN_SECONDS = 40;
+
+	public static final EventItem BURROWERS_PICK = register(new EventItem("burrowers_pick", Items.IRON_PICKAXE, Rarity.EPIC, false,
+			stack -> weapon(stack, 6.0, -2.6)));
+
+	public static final int MIRAGE_COOLDOWN_SECONDS = 50;
+
+	public static final EventItem PHARAOHS_SCEPTER = register(new EventItem("pharaohs_scepter", Items.GOLDEN_HOE, Rarity.EPIC, false,
+			stack -> weapon(stack, 5.0, -2.0)));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

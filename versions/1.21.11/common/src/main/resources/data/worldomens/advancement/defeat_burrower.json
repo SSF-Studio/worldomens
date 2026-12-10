@@ -1,0 +1,31 @@
+{
+	"parent": "worldomens:survive_deep_tremor",
+	"display": {
+		"icon": {
+			"id": "minecraft:cobbled_deepslate",
+			"components": {
+				"minecraft:custom_model_data": {
+					"strings": [
+						"worldomens:burrower"
+					]
+				}
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.defeat_burrower.title",
+			"fallback": "Rock Solid"
+		},
+		"description": {
+			"translate": "advancements.worldomens.defeat_burrower.description",
+			"fallback": "Defeat the Burrower"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

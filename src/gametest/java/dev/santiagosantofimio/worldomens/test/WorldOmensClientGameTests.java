@@ -23,10 +23,12 @@ import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VoidStormEvent;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.LivingMeteorite;
+import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
 import dev.santiagosantofimio.worldomens.mob.MagmaColossus;
 import dev.santiagosantofimio.worldomens.mob.NomadMerchant;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
+import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
 import dev.santiagosantofimio.worldomens.mob.SpectralCaptain;
 import java.io.IOException;
@@ -136,10 +138,16 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 			showSummoned(context, singleplayer, Tidecaller.KIND, "worldomens_showcase_tidecaller_side", 9, 135.0f);
 			showSummoned(context, singleplayer, Gravedigger.KIND, "worldomens_showcase_gravedigger_front", 9, 180.0f);
 			showSummoned(context, singleplayer, Gravedigger.KIND, "worldomens_showcase_gravedigger_side", 9, 135.0f);
+			showSummoned(context, singleplayer, Burrower.KIND, "worldomens_showcase_burrower_front", 9, 180.0f);
+			showSummoned(context, singleplayer, Burrower.KIND, "worldomens_showcase_burrower_side", 9, 135.0f);
+			showSummoned(context, singleplayer, SandPharaoh.KIND, "worldomens_showcase_sand_pharaoh_front", 9, 180.0f);
+			showSummoned(context, singleplayer, SandPharaoh.KIND, "worldomens_showcase_sand_pharaoh_side", 9, 135.0f);
 			singleplayer.getServer().runCommand("clear @a");
 			singleplayer.getServer().runCommand("worldomens give @a warchiefs_cleaver");
 			singleplayer.getServer().runCommand("worldomens give @a tidecallers_conch");
 			singleplayer.getServer().runCommand("worldomens give @a gravediggers_shovel");
+			singleplayer.getServer().runCommand("worldomens give @a burrowers_pick");
+			singleplayer.getServer().runCommand("worldomens give @a pharaohs_scepter");
 			context.waitTicks(20);
 			context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
 			context.waitTicks(30);
@@ -150,6 +158,12 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyHotbarSlots[2]);
 			context.waitTicks(30);
 			context.takeScreenshot("worldomens_hand_gravediggers_shovel");
+			context.getInput().pressKey(options -> options.keyHotbarSlots[3]);
+			context.waitTicks(30);
+			context.takeScreenshot("worldomens_hand_burrowers_pick");
+			context.getInput().pressKey(options -> options.keyHotbarSlots[4]);
+			context.waitTicks(30);
+			context.takeScreenshot("worldomens_hand_pharaohs_scepter");
 
 			Runnable restoreConfig = fastMeteors();
 			singleplayer.getServer().runCommand("time set midnight");
@@ -175,7 +189,46 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 			context.takeScreenshot("worldomens_creative_tab");
 			context.setScreen(() -> null);
 			showVillageSiege(context, singleplayer);
+			showMeteorSites(context, singleplayer);
 		}
+	}
+
+	private static void showMeteorSites(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
+		String[] stage = {
+				"tp @p ~ ~ ~160",
+				"fill ~-30 ~-3 ~-6 ~30 ~-2 ~40 dirt",
+				"fill ~-30 ~-1 ~-6 ~30 ~-1 ~40 grass_block",
+				"fill ~-30 ~ ~-6 ~30 ~20 ~40 air"};
+		singleplayer.getServer().runCommand("gamemode creative @a");
+		singleplayer.getServer().runCommand("clear @a");
+		for (String command : stage) {
+			singleplayer.getServer().runCommand("execute at @p run " + command);
+			context.waitTicks(2);
+		}
+		singleplayer.getServer().runCommand("time set midnight");
+		singleplayer.getServer().runCommand("effect give @a night_vision 120 0 true");
+		Runnable restoreConfig = meteorConfig(0.0, false);
+		singleplayer.getServer().runOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+			ServerLevel level = player.level();
+			MeteorShowerEvent meteors = (MeteorShowerEvent) EventRegistry.get(MeteorShowerEvent.ID);
+			EventManager.start(level, meteors);
+			String[] kinds = {"iron", "gold", "crystal", "bolide"};
+			int[] columns = {-15, -5, 5, 15};
+			for (int i = 0; i < kinds.length; i++) {
+				meteors.impact(level, player.blockPosition().offset(columns[i], -1, 24), kinds[i]);
+			}
+		});
+		context.getInput().lookAt(0.0f, 4.0f);
+		context.waitTicks(100);
+		context.takeScreenshot("worldomens_meteor_sites");
+		singleplayer.getServer().runCommand("execute at @p run tp @p ~ ~ ~12");
+		context.getInput().lookAt(0.0f, 22.0f);
+		context.waitTicks(40);
+		context.takeScreenshot("worldomens_meteor_craters");
+		singleplayer.getServer().runOnServer(server -> EventManager.stop(server.getPlayerList().getPlayers().get(0).level()));
+		restoreConfig.run();
+		context.waitTicks(20);
 	}
 
 	private static void showVillageSiege(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
@@ -234,14 +287,19 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 	}
 
 	private static Runnable fastMeteors() {
+		return meteorConfig(0.25, true);
+	}
+
+	private static Runnable meteorConfig(double impactChance, boolean finale) {
 		Path path = ModConfig.path();
 		try {
 			String original = Files.readString(path, StandardCharsets.UTF_8);
 			JsonObject json = JsonParser.parseString(original).getAsJsonObject();
 			JsonObject section = json.getAsJsonObject("events").getAsJsonObject(MeteorShowerEvent.ID);
 			section.addProperty("shootingStarInterval", 1);
-			section.addProperty("impactChance", 0.25);
+			section.addProperty("impactChance", impactChance);
 			section.addProperty("impactsPerPlayer", 4);
+			section.addProperty("finale", finale);
 			Files.writeString(path, json.toString(), StandardCharsets.UTF_8);
 			ModConfig.load();
 			return () -> {

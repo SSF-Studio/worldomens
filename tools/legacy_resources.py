@@ -24,6 +24,8 @@ PART_SCALES = {
     "piglin_warchief": 1.45,
     "tidecaller": 1.45,
     "gravedigger": 1.45,
+    "burrower": 1.2,
+    "sand_pharaoh": 1.45,
 }
 HEAD_ITEM_SCALE = 0.625
 
@@ -45,6 +47,7 @@ ITEM_SWAPS = {
         "raw_iron": "iron_nugget",
         "raw_gold_block": "gold_block",
         "echo_shard": "prismarine_shard",
+        "cobbled_deepslate": "cobblestone",
     },
 }
 

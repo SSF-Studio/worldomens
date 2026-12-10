@@ -147,6 +147,24 @@ public final class EventItems {
 				.build());
 	}));
 
+	public static final int SEISMIC_PULSE_COOLDOWN_SECONDS = 40;
+
+	public static final EventItem BURROWERS_PICK = register(new EventItem("burrowers_pick", Items.IRON_PICKAXE, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 6.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.6, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+	}));
+
+	public static final int MIRAGE_COOLDOWN_SECONDS = 50;
+
+	public static final EventItem PHARAOHS_SCEPTER = register(new EventItem("pharaohs_scepter", Items.GOLDEN_HOE, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 5.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+	}));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

@@ -3,6 +3,12 @@
 	"overrides": [
 		{
 			"predicate": {
+				"custom_model_data": 1044662
+			},
+			"model": "worldomens:item/sand_pharaoh"
+		},
+		{
+			"predicate": {
 				"custom_model_data": 7037271
 			},
 			"model": "worldomens:item/gravedigger"

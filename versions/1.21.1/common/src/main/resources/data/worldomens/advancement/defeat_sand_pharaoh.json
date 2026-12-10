@@ -1,0 +1,27 @@
+{
+	"parent": "worldomens:survive_sandstorm",
+	"display": {
+		"icon": {
+			"id": "minecraft:chiseled_sandstone",
+			"components": {
+				"minecraft:custom_model_data": 1044662
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.defeat_sand_pharaoh.title",
+			"fallback": "Curse Lifted"
+		},
+		"description": {
+			"translate": "advancements.worldomens.defeat_sand_pharaoh.description",
+			"fallback": "Defeat the Sand Pharaoh"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:sand_pharaoh",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/sand_pharaoh"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:item/chiseled_sandstone"
+		}
+	}
+}

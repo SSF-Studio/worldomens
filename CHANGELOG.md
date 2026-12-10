@@ -4,6 +4,45 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Deep Tremor** (`deep_tremor`, overworld, with a player below `maxY`, Y 0 by default, and under a roof): three waves of
+  cave creatures (zombies, skeletons, spiders, cave spiders and silverfish) come out of the rock, led in the last wave by
+  **The Burrower** (180 health, shakes the ground and slows nearby players). Ends early if nobody is underground for
+  `surfaceGraceSeconds` (90).
+- Small cave-ins (`collapses`, every `collapseSeconds` for each player underground): a few blocks of natural stone
+  (`collapseBlocks`) crack, smoke for a moment and fall from the ceiling. They never take chests, ores, fluids or any block
+  with a block entity, and never touch the spawn protection.
+- Winning gives Haste (`hasteMinutes`, 10 by default).
+- **Burrower's Pick**: use it for a seismic pulse that hurts and marks nearby monsters and gives Haste to nearby players. It
+  drops from The Burrower, sometimes, and the Nomad Merchant trades it for event seals.
+- **Sandstorm** (`sandstorm`, overworld, by day, with a player in a desert or badlands): a cloud of sand around the players
+  cuts the visibility (`sandParticles`) and three waves of husks, pillagers and vindicators come over the dunes, led in the
+  last wave by **The Sand Pharaoh** (190 health, blinds and slows nearby players with a blast of sand). Ends early if nobody
+  is in the desert for `leaveSeconds` (90). Winning gives Speed (`speedMinutes`, 10 by default).
+- **Pharaoh's Scepter**: use it for a mirage that makes you and nearby players invisible and fast for ten seconds and makes
+  the monsters that were chasing them lose track. It drops from The Sand Pharaoh, sometimes, and the Nomad Merchant trades it
+  for event seals.
+- New advancements, final art and Spanish and English texts for both events, both bosses and both relics, on all seven
+  Minecraft versions. On 1.20.1 and older the Sand Pharaoh keeps the normal Husk hitbox, and on 1.16.5 there is no deepslate or
+  raw iron: the Burrower looks like a cobblestone beast and drops iron ingots.
+
+### Changed
+
+- **Meteor Shower**, reworked:
+  - Impacts are easier to find: an arrow with the type and distance of the nearest impact you have not visited shows on the
+    action bar, and a beam of light marks each crater until you reach it. Craters smolder for a while.
+  - Four kinds of meteor, picked by weight (`ironWeight`, `goldWeight`, `crystalWeight`, `bolideWeight`): iron (the old one), gold,
+    crystal (amethyst and calcite) and the rare bolide, which digs a wider crater, leaves more fragments, may drop Netherite
+    Scrap (`bolideScrapChance`) and has ancient debris in its walls.
+  - Impacts push nearby creatures away with a shock wave, without damaging them or any block.
+  - Visiting an impact site (`visitPoints`) and mining its ores (`minePoints`, up to 8 per site) give event points.
+  - A last bolide falls near every player in the final 20 seconds (`finale`).
+  - On Minecraft 1.16.5 there is no amethyst, calcite, raw metal or deepslate: the gold and crystal meteorites use gold and lapis blocks and
+    only the ores that exist there.
+
 ## [2.2.0] - 2026-12-05
 
 A new event that defends a village, and Minecraft 1.21.1 and 1.20.1.

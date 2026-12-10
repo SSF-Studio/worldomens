@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:block/cobbled_deepslate",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 9120616
+			},
+			"model": "worldomens:item/burrower"
+		}
+	]
+}
