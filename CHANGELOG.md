@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.4.0] - 2026-12-18
+
+Two new events with their own bosses and relics, a calm night event, a book that tracks your progress and a reworked Meteor Shower. The changes planned for 2.3.0 ship together with this version.
 
 ### Added
 

@@ -1,12 +1,12 @@
 # World Omens
 
-World Omens brings seventeen random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
+World Omens brings twenty random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
 
 ## Events
 
 - **Blood Moon:** More monsters spawn, with extra health and damage, but they drop double loot and XP. Nobody can sleep it away, and the Blood Moon Lord may come for you. It ends at dawn.
 - **Gold Rush:** For five minutes, ores drop double. Catch the Mimic Sack before it hops away and it bursts into gold.
-- **Meteor Shower:** Shooting stars streak across the sky and meteors crash nearby, leaving small craters lined with ores. Living Meteorites crawl out of some of them.
+- **Meteor Shower:** Shooting stars streak across the sky and four kinds of meteor crash nearby (iron, gold, crystal and a rare bolide), leaving craters lined with ores. An arrow on your action bar and a beam of light help you find each one, and Living Meteorites crawl out of some of them. A last bolide falls at the end.
 - **Thunderstorm:** Lightning strikes all around you, creepers get charged, and Storm Spirits hurl bolts at you.
 - **Blessed Harvest:** Crops around you grow on their own and ripe crops drop double. A friendly Harvest Spirit follows you and leaves golden seeds.
 - **Merchant Caravan:** A Nomad Merchant camps nearby with rare goods and event items.
@@ -19,6 +19,9 @@ World Omens brings seventeen random events to your Minecraft world, each with it
 - **Piglin Warband (Nether):** Three waves of piglins, brutes and hoglins march on you, and the Piglin Warchief leads the last one. Golden armor calms the piglins, but not the brutes or the Warchief.
 - **Tide of the Drowned:** At night on a coast, three waves of drowned come ashore and The Tidecaller drags you toward the water. It ends at dawn.
 - **Village Siege:** At night, three waves of undead march on a village you are standing in, and The Gravedigger leads the last one, raising more dead as it fights. Villagers and iron golems near you take no harm, and winning earns you Hero of the Village. It ends at dawn.
+- **Deep Tremor:** Deep underground, three waves of cave creatures burst out of the rock while small cave-ins rain down around you. The Burrower leads the last wave and shakes the ground. Winning gives you Haste.
+- **Sandstorm:** By day in a desert or badlands, a cloud of sand cuts your sight and three waves of husks and raiders come over the dunes. The Sand Pharaoh leads the last one and blinds you with sand. Winning gives you Speed.
+- **Aurora Night:** A calm, clear night with colored curtains of light high in the sky. You get Night Vision outdoors and a little experience at dawn. No monsters, no boss.
 - **Blizzard:** Snow and wind in snowy biomes. Stay under a roof, by a fire or in leather, or you freeze. The Frost Yeti's roar chills everyone near it.
 - **Void Storm (End):** Void Stalkers blink in behind you and blind you, while void pulses lift you into the air and let you drift back down.
 
@@ -26,7 +29,7 @@ Now and then an event comes as a **Convergence**: half as long again, with doubl
 
 ## Creatures and rewards
 
-Meet sixteen creatures with their own 3D models, nine of them bosses. Defeat them to earn unique gear:
+Meet eighteen creatures with their own 3D models, eleven of them bosses. Defeat them to earn unique gear:
 
 - **Blood Scythe:** Heals you as you hit.
 - **Starfall Pickaxe:** Smelts ores as you mine them.
@@ -41,6 +44,8 @@ Meet sixteen creatures with their own 3D models, nine of them bosses. Defeat the
 - **Warchief's Cleaver:** Gilded resolve: Absorption and Fire Resistance.
 - **Tidecaller's Conch:** Calls the sea: Conduit Power, Dolphin's Grace and Water Breathing.
 - **Gravedigger's Shovel:** Drives back nearby undead and gives Regeneration to you and nearby players.
+- **Burrower's Pick:** A seismic pulse that hurts and marks nearby monsters and gives Haste to nearby players.
+- **Pharaoh's Scepter:** A mirage that makes you and nearby players invisible and fast, and makes chasing monsters lose track.
 
 Every event also awards points. The best players are announced at the end, and everyone who took part earns Event Seals, which Nomad Merchants trade for their strongest relics.
 
@@ -53,4 +58,5 @@ Every event also awards points. The best players are announced at the end, and e
 - **Easy to try:** Operators can start any event with `/worldomens start <event>` (or `/eventos start <event>`) and summon any creature with `/worldomens summon <creature>`. Anyone can use `/worldomens help`, `/worldomens ranking` and `/worldomens contract` without operator permissions. In singleplayer, every item and spawn egg is in its own creative tab.
 - **Presets:** Choose `calm`, `normal` or `epic` in the config or with `/worldomens preset` to set how often events happen and how much combat you get.
 - **Progression:** A dedicated advancement tab tracks your victories, and `/worldomens stats` shows your totals.
+- **Omen Almanac:** `/worldomens almanac` (or `/omens almanac`) gives you a written book with the events you have lived, the bosses you have beaten and the relics you have found, with a clue for each one you are missing.
 - **Languages:** English and Spanish. Each player sees the texts in their own game language.
