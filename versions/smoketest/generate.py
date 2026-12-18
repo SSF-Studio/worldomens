@@ -19,7 +19,7 @@ events = [("blood_moon", "overworld"), ("gold_rush", "overworld"), ("meteor_show
           ("thunderstorm", "overworld"), ("blessed_harvest", "overworld"), ("merchant_caravan", "overworld"),
           ("horde", "overworld"), ("treasure_hunt", "overworld"), ("eruption", "the_nether"), ("void_storm", "the_end"),
           ("eclipse", "overworld"), ("blizzard", "overworld"), ("firefly_night", "overworld"),
-          ("fishing_festival", "overworld"), ("piglin_warband", "the_nether"), ("drowned_tide", "overworld"), ("village_siege", "overworld"), ("deep_tremor", "overworld"), ("sandstorm", "overworld")]
+          ("fishing_festival", "overworld"), ("piglin_warband", "the_nether"), ("drowned_tide", "overworld"), ("village_siege", "overworld"), ("deep_tremor", "overworld"), ("sandstorm", "overworld"), ("aurora_night", "overworld")]
 if legacy:
     pickaxe = 'minecraft:diamond_pickaxe{worldomens_item:"starfall_pickaxe"}'
 else:

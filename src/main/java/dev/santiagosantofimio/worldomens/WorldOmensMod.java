@@ -12,6 +12,7 @@ import dev.santiagosantofimio.worldomens.event.impl.EclipseEvent;
 import dev.santiagosantofimio.worldomens.event.impl.EruptionEvent;
 import dev.santiagosantofimio.worldomens.event.impl.GoldRushEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FireflyNightEvent;
+import dev.santiagosantofimio.worldomens.event.impl.AuroraNightEvent;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
 import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
@@ -73,6 +74,7 @@ public class WorldOmensMod implements ModInitializer {
 		EventRegistry.register(new EclipseEvent());
 		EventRegistry.register(new BlizzardEvent());
 		EventRegistry.register(new FireflyNightEvent());
+		EventRegistry.register(new AuroraNightEvent());
 		EventRegistry.register(new FishingFestivalEvent());
 		EventRegistry.register(new PiglinWarbandEvent());
 		EventRegistry.register(new DrownedTideEvent());

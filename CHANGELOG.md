@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A written Omen Almanac from `/worldomens almanac` or `almanaque`, also available through `/omens` and `/eventos` without operator permission. It tracks experienced events, defeated bosses and obtained relics per player, with clues for undiscovered entries and Spanish or English text.
+- **Aurora Night** (`aurora_night`): a peaceful event on clear Overworld nights. Bounded, configurable vanilla color particles form curtains above outdoor players, who receive Night Vision while outside. Players present at dawn earn configurable experience, a point and an advancement. The aurora ends at dawn or when rain begins. No mobs, new items or art.
 - **Deep Tremor** (`deep_tremor`, overworld, with a player below `maxY`, Y 0 by default, and under a roof): three waves of
   cave creatures (zombies, skeletons, spiders, cave spiders and silverfish) come out of the rock, led in the last wave by
   **The Burrower** (180 health, shakes the ground and slows nearby players). Ends early if nobody is underground for

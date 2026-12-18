@@ -2,7 +2,7 @@
 
 [English below](#english)
 
-Eventos aleatorios que dan vida a tu servidor de Minecraft: lunas de sangre, fiebres del oro, lluvias de meteoritos, tormentas eléctricas, cosechas benditas, caravanas de mercaderes, hordas, cazas del tesoro, eclipses, ventiscas, noches de luciérnagas, festivales de pesca, mareas de ahogados, asedios a aldeas, erupciones y bandas de piglins en el Nether y tormentas del vacío en el End, con criaturas y jefes propios.
+Eventos aleatorios que dan vida a tu servidor de Minecraft: lunas de sangre, fiebres del oro, lluvias de meteoritos, tormentas eléctricas, cosechas benditas, caravanas de mercaderes, hordas, cazas del tesoro, eclipses, ventiscas, noches de luciérnagas, noches de aurora, festivales de pesca, mareas de ahogados, asedios a aldeas, erupciones y bandas de piglins en el Nether y tormentas del vacío en el End, con criaturas y jefes propios.
 
 **Solo servidor.** Se instala únicamente en el servidor: los jugadores entran con Minecraft vanilla, sin instalar nada, y lo ven todo (boss bar, títulos, partículas y sonidos vanilla). También funciona en un jugador.
 
@@ -23,6 +23,7 @@ Eventos aleatorios que dan vida a tu servidor de Minecraft: lunas de sangre, fie
 | **Eclipse** | De día, el cielo se oscurece y los monstruos caminan bajo el sol sin arder. Los phantoms se lanzan en picado y el Espectro del eclipse ciega con pulsos de oscuridad. |
 | **Ventisca** | En biomas nevados. A la intemperie los jugadores se van congelando salvo que se cubran, estén junto a un fuego o lleven cuero. Los vagabundos cazan en la tormenta y baja el Yeti de escarcha. |
 | **Noche de luciérnagas** | Evento tranquilo de noche: cada jugador sigue cinco luces propias con pistas de dirección y distancia, y gana experiencia, puntos y un logro. Funciona en pacífico. |
+| **Noche de aurora** | Evento tranquilo de noche y con cielo despejado: cortinas de partículas de colores en lo alto, Visión nocturna para quienes estén al aire libre y un poco de experiencia al amanecer. Termina si llueve. Funciona en pacífico. |
 | **Festival de pesca** | Evento tranquilo de día, cerca del agua: Suerte mientras dura, experiencia y puntos por cada captura, y un logro al llegar a la meta. |
 | **Banda de piglins** (Nether) | Tres oleadas de piglins, brutos y hoglins; el Caudillo piglin lidera la última. La armadura de oro calma a los piglins, pero no a los brutos ni al Caudillo. |
 | **Marea de ahogados** | De noche, en la costa, tres oleadas de ahogados salen del agua; el Invocamareas lidera la última y arrastra a los jugadores hacia el mar. Termina al amanecer. |
@@ -170,7 +171,7 @@ Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.
 
 ## Comandos
 
-`/worldomens` (alias `/eventos`). `list`, `status`, `help`, `ranking` y `contract`/`encargo` están disponibles para todos. Los demás comandos requieren operador (nivel de permiso 2):
+`/worldomens` (alias `/omens` y `/eventos`). `list`, `status`, `help`, `ranking`, `almanac`/`almanaque` y `contract`/`encargo` están disponibles para todos. Los demás comandos requieren operador (nivel de permiso 2):
 
 | Comando | Qué hace |
 |---|---|
@@ -180,12 +181,13 @@ Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.
 | `/worldomens status` | Estado de cada dimensión: evento activo, próximo evento o tiempo de espera. |
 | `/eventos ranking` | Muestra los tres mejores del evento activo y tus puntos y puesto. |
 | `/eventos help [id]` | Objetivo, recompensa y condiciones del evento activo o del indicado. |
+| `/worldomens almanac` | Entrega un libro con eventos vividos, jefes derrotados y reliquias conseguidas. Las entradas pendientes muestran una pista. También funciona `almanaque` con cualquiera de los tres comandos principales. Si el inventario está lleno, el libro cae a tus pies. |
 | `/eventos encargo [id]` | Durante la caravana, muestra encargos o entrega materiales cerca del mercader. Ids: `wheat` (48 de trigo), `iron` (12 lingotes), `rotten_flesh` (64 de carne podrida). Cada entrega da un sello; máximo dos por jugador y evento. También funciona `/worldomens contract`. |
 | `/worldomens reload` | Recarga la configuración sin reiniciar. |
 | `/worldomens give <jugadores> <ítem> [cantidad]` | Da ítems del mod: `meteorite_fragment`, `lucky_nugget`, `bloody_tear`, `blood_scythe`, `starfall_pickaxe`, `bottled_lightning`, `golden_seed`, `warlord_axe`, `captains_cutlass`, `magma_heart`, `colossus_hammer`, `unstable_pearl`, `eclipse_shard`, `frostfang`, `warchiefs_cleaver`, `tidecallers_conch`, `gravediggers_shovel`, `burrowers_pick`, `pharaohs_scepter`, `event_seal`, y los huevos `<criatura>_spawn_egg`. |
 | `/worldomens summon <criatura> [posición]` | Invoca una criatura donde estás (o en la posición), fuera de su evento. |
 
-Ids: `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `merchant_caravan`, `horde`, `treasure_hunt`, `eruption` (solo en el Nether), `void_storm` (solo en el End), `eclipse`, `blizzard` (solo si hay un jugador en un bioma nevado), `firefly_night`, `fishing_festival`, `piglin_warband` (solo en el Nether), `drowned_tide` (en la costa), `village_siege` (cerca de aldeanos) `deep_tremor` (con un jugador bajo tierra) y `sandstorm` (de día, en un desierto o en tierras baldías). Para probar la luna de sangre, la horda, los meteoritos, la marea o el asedio, usa antes `/time set night`.
+Ids: `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `merchant_caravan`, `horde`, `treasure_hunt`, `eruption` (solo en el Nether), `void_storm` (solo en el End), `eclipse`, `blizzard` (solo si hay un jugador en un bioma nevado), `firefly_night`, `aurora_night`, `fishing_festival`, `piglin_warband` (solo en el Nether), `drowned_tide` (en la costa), `village_siege` (cerca de aldeanos) `deep_tremor` (con un jugador bajo tierra) y `sandstorm` (de día, en un desierto o en tierras baldías). Para probar la luna de sangre, la horda, los meteoritos, la marea, el asedio o la aurora, usa antes `/time set night`.
 
 ## Cómo se eligen los eventos
 
@@ -237,6 +239,8 @@ En cada dimensión, cuando termina la espera global, se sortea el próximo event
 
 **Noche de luciérnagas** (`firefly_night`): `lightsPerPlayer` 5 · `experiencePerLight` 5. Termina al amanecer.
 
+**Noche de aurora** (`aurora_night`): `particlesPerPlayer` 8 (máximo 16 cada cinco ticks por jugador al aire libre) · `experience` 8. Termina al amanecer o si llueve.
+
 **Festival de pesca** (`fishing_festival`): `luckLevel` 2 · `pointsPerCatch` 1 · `experiencePerCatch` 3 · `catchLimit` 40 · `goal` 10.
 
 **Banda de piglins, marea y asedio** (`piglin_warband`, `drowned_tide`, `village_siege`): `mobsPerPlayer` 4 · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 · `waveTimeout` 150 · `boss` true · `bossHealth` 160, 180 y 170 · `relicChance` 0.35 · `rewardXp` 50. El asedio tiene además `minVillagers` 3 · `protectVillagers` true · `heroMinutes` 20.
@@ -255,7 +259,7 @@ Español e inglés. Cada jugador ve los textos en el idioma de su juego (si no e
 
 ## English
 
-Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood moons, gold rushes, meteor showers, thunderstorms, blessed harvests, merchant caravans, hordes, treasure hunts, Nether eruptions, End void storms, daytime eclipses, blizzards, firefly nights, fishing festivals, piglin warbands, drowned tides and village sieges, with their own creatures and bosses.
+Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood moons, gold rushes, meteor showers, thunderstorms, blessed harvests, merchant caravans, hordes, treasure hunts, Nether eruptions, End void storms, daytime eclipses, blizzards, firefly nights, aurora nights, fishing festivals, piglin warbands, drowned tides and village sieges, with their own creatures and bosses.
 
 **Server-side only.** Install it on the server; players join with vanilla Minecraft and see everything (boss bars, titles, vanilla particles and sounds). Singleplayer works too.
 
@@ -272,6 +276,7 @@ Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood mo
 - **Eclipse**: in the daytime the sky goes dark and monsters walk in the sun without burning; phantoms dive at players and the Eclipse Wraith swoops down, blinding them with pulses of darkness.
 - **Blizzard** (snowy biomes): snow and wind, strays out in the storm, and players in the open freeze little by little unless they shelter, stand by a fire or wear leather. The Frost Yeti's roar chills everyone near it.
 - **Firefly Night**: a calm night search for five personal lights, with direction and distance hints. Works in Peaceful.
+- **Aurora Night**: a calm event on clear Overworld nights. Colored vanilla particles form curtains high in the sky; outdoor players get Night Vision, and players present at dawn earn a little experience. Rain ends it. Works in Peaceful.
 - **Fishing Festival**: a calm daytime event near water, with Luck, experience and points for every catch.
 - **Piglin Warband** (Nether): three waves of piglins, brutes and hoglins, led in the last one by the Piglin Warchief.
 - **Tide of the Drowned**: at night on a coast, three waves of drowned come ashore, led by The Tidecaller.
@@ -296,7 +301,7 @@ Craters only dig natural terrain (dirt, grass, sand, gravel, stone…), never bu
 
 **Summoning:** every creature has a spawn egg (the vanilla egg of its base mob, which brings out the real creature when used on a block), and `/worldomens summon <creature> [pos]` summons one too. Summoned creatures belong to no event: they stay until defeated, with their abilities, boss bar and loot. With the mod on the client (singleplayer), a **World Omens** creative tab holds every item and egg; vanilla clients don't see it, so on servers use `/worldomens give` (eggs are `<creature>_spawn_egg`) and `summon`.
 
-**Commands** (`/worldomens`, alias `/eventos`): everyone can use `list`, `status`, `help [id]`, `ranking` (current event’s top three and your score), and `contract [id]` (alias `encargo`). During a caravan, stand within 8 blocks of its merchant and deliver 48 wheat, 12 iron ingots or 64 rotten flesh for one event seal. Each player can complete two contracts per caravan. Operators can also use `start <id>`, `stop`, `reload`, `give <players> <item> [count]`, and `summon <creature> [pos]`. Event ids include `firefly_night`, `merchant_caravan`, `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `horde`, `treasure_hunt`, `eruption`, `void_storm`, `eclipse`, `blizzard`, `fishing_festival`, `piglin_warband`, `drowned_tide`, and `village_siege`.
+**Commands** (`/worldomens`, aliases `/omens` and `/eventos`): everyone can use `list`, `status`, `help [id]`, `ranking` (current event’s top three and your score), `almanac` (alias `almanaque`), and `contract [id]` (alias `encargo`). The almanac gives a written book with experienced events, defeated bosses, obtained relics, and clues for undiscovered entries. If your inventory is full, it drops at your feet. During a caravan, stand within 8 blocks of its merchant and deliver 48 wheat, 12 iron ingots or 64 rotten flesh for one event seal. Each player can complete two contracts per caravan. Operators can also use `start <id>`, `stop`, `reload`, `give <players> <item> [count]`, and `summon <creature> [pos]`. Event ids include `firefly_night`, `aurora_night`, `merchant_caravan`, `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `horde`, `treasure_hunt`, `eruption`, `void_storm`, `eclipse`, `blizzard`, `fishing_festival`, `piglin_warband`, `drowned_tide`, and `village_siege`.
 
 **Config:** `config/worldomens.json`, times in seconds; see the tables above for every key. Missing keys are added on startup without touching yours; `/worldomens reload` applies changes.
 

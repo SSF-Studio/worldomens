@@ -307,5 +307,19 @@
 	"command.stats.points": "Puntos ganados: %s",
 	"command.stats.seals": "Sellos ganados: %s",
 	"command.stats.bosses": "Jefes derrotados: %s",
-	"command.stats.none": "Solo los jugadores tienen estadísticas."
+	"command.stats.none": "Solo los jugadores tienen estadísticas.",
+	"almanac.title": "Almanaque de presagios",
+	"almanac.events": "Eventos vividos",
+	"almanac.bosses": "Jefes derrotados",
+	"almanac.relics": "Reliquias conseguidas",
+	"almanac.count": "%s de %s",
+	"command.almanac.success": "Recibiste el Almanaque de presagios.",
+	"event.aurora_night.name": "Noche de aurora",
+	"event.aurora_night.start.title": "Noche de aurora",
+	"event.aurora_night.start.subtitle": "Los colores cruzan el cielo despejado...",
+	"event.aurora_night.start.chat": "Una aurora ilumina la noche. Sal para tener Visión nocturna y obsérvala hasta el amanecer.",
+	"event.aurora_night.end": "La aurora se desvanece con la noche.",
+	"command.help.aurora_night.objective": "Observa la aurora al aire libre hasta el amanecer.",
+	"command.help.aurora_night.reward": "Visión nocturna al aire libre; experiencia, puntos y un logro al amanecer.",
+	"command.help.aurora_night.conditions": "Mundo normal, de noche y con cielo despejado; termina al amanecer o si empieza a llover."
 }

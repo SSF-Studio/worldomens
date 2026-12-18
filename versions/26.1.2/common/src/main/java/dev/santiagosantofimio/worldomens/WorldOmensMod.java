@@ -8,6 +8,7 @@ import dev.santiagosantofimio.worldomens.event.impl.BlessedHarvestEvent;
 import dev.santiagosantofimio.worldomens.event.impl.BlizzardEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DrownedTideEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FireflyNightEvent;
+import dev.santiagosantofimio.worldomens.event.impl.AuroraNightEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
@@ -71,6 +72,7 @@ public final class WorldOmensMod {
 		EventRegistry.register(new EclipseEvent());
 		EventRegistry.register(new BlizzardEvent());
 		EventRegistry.register(new FireflyNightEvent());
+		EventRegistry.register(new AuroraNightEvent());
 		EventRegistry.register(new FishingFestivalEvent());
 		EventRegistry.register(new PiglinWarbandEvent());
 		EventRegistry.register(new DrownedTideEvent());

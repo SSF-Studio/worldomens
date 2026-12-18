@@ -1,0 +1,24 @@
+{
+	"parent": "worldomens:root",
+	"display": {
+		"icon": {
+			"id": "minecraft:amethyst_shard"
+		},
+		"title": {
+			"translate": "advancements.worldomens.witness_aurora.title",
+			"fallback": "Under the Aurora"
+		},
+		"description": {
+			"translate": "advancements.worldomens.witness_aurora.description",
+			"fallback": "Watch an aurora night through dawn"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

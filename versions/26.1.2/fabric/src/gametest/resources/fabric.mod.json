@@ -6,6 +6,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
+			"dev.santiagosantofimio.worldomens.test.AlmanacGameTests",
+			"dev.santiagosantofimio.worldomens.test.AuroraNightGameTests",
 			"dev.santiagosantofimio.worldomens.test.WorldOmensGameTests",
 			"dev.santiagosantofimio.worldomens.test.FireflyNightGameTests",
 			"dev.santiagosantofimio.worldomens.test.NewEventsGameTests"

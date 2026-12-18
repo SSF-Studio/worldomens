@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.santiagosantofimio.worldomens.WorldOmensMod;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -12,17 +13,25 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
 public final class PlayerStatsData extends SavedData {
-	public record Stats(int events, int points, int seals, int bosses) {
-		public static final Stats NONE = new Stats(0, 0, 0, 0);
-		private static final Codec<Stats> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+	public record Stats(int events, int points, int seals, int bosses, Set<String> experiencedEvents) {
+		public static final Stats NONE = new Stats(0, 0, 0, 0, Set.of());
+		public static final Codec<Stats> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Codec.INT.optionalFieldOf("events", 0).forGetter(Stats::events),
 				Codec.INT.optionalFieldOf("points", 0).forGetter(Stats::points),
 				Codec.INT.optionalFieldOf("seals", 0).forGetter(Stats::seals),
-				Codec.INT.optionalFieldOf("bosses", 0).forGetter(Stats::bosses)
+				Codec.INT.optionalFieldOf("bosses", 0).forGetter(Stats::bosses),
+				Codec.STRING.listOf().xmap(Set::copyOf, value -> value.stream().sorted().toList())
+						.optionalFieldOf("experiencedEvents", Set.of()).forGetter(Stats::experiencedEvents)
 		).apply(instance, Stats::new));
 
 		public Stats plus(int events, int points, int seals, int bosses) {
-			return new Stats(this.events + events, this.points + points, this.seals + seals, this.bosses + bosses);
+			return new Stats(this.events + events, this.points + points, this.seals + seals, this.bosses + bosses, experiencedEvents);
+		}
+
+		public Stats experienced(String eventId) {
+			Set<String> updated = new java.util.HashSet<>(experiencedEvents);
+			updated.add(eventId);
+			return new Stats(events, points, seals, bosses, Set.copyOf(updated));
 		}
 	}
 
@@ -49,6 +58,16 @@ public final class PlayerStatsData extends SavedData {
 
 	public void add(UUID player, int events, int points, int seals, int bosses) {
 		stats.merge(player.toString(), Stats.NONE.plus(events, points, seals, bosses), (old, added) -> old.plus(added.events(), added.points(), added.seals(), added.bosses()));
+		setDirty();
+	}
+
+	public void recordEvent(UUID player, String eventId) {
+		String key = player.toString();
+		Stats current = stats.getOrDefault(key, Stats.NONE);
+		if (current.experiencedEvents().contains(eventId)) {
+			return;
+		}
+		stats.put(key, current.experienced(eventId));
 		setDirty();
 	}
 

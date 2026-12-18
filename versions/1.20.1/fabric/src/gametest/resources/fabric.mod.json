@@ -8,7 +8,9 @@
 		"fabric-gametest": [
 			"dev.santiagosantofimio.worldomens.test.WorldOmensGameTests",
 			"dev.santiagosantofimio.worldomens.test.FireflyNightGameTests",
-			"dev.santiagosantofimio.worldomens.test.NewEventsGameTests"
+			"dev.santiagosantofimio.worldomens.test.NewEventsGameTests",
+			"dev.santiagosantofimio.worldomens.test.AlmanacGameTests",
+			"dev.santiagosantofimio.worldomens.test.AuroraNightGameTests"
 		]
 	},
 	"depends": {

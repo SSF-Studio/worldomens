@@ -307,5 +307,19 @@
 	"command.stats.points": "Points earned: %s",
 	"command.stats.seals": "Seals earned: %s",
 	"command.stats.bosses": "Bosses defeated: %s",
-	"command.stats.none": "Only players have stats."
+	"command.stats.none": "Only players have stats.",
+	"almanac.title": "Omen Almanac",
+	"almanac.events": "Events experienced",
+	"almanac.bosses": "Bosses defeated",
+	"almanac.relics": "Relics obtained",
+	"almanac.count": "%s of %s",
+	"command.almanac.success": "You received the Omen Almanac.",
+	"event.aurora_night.name": "Aurora Night",
+	"event.aurora_night.start.title": "Aurora Night",
+	"event.aurora_night.start.subtitle": "Colors cross the clear sky...",
+	"event.aurora_night.start.chat": "An aurora lights the night. Step outside for Night Vision and watch until dawn.",
+	"event.aurora_night.end": "The aurora fades with the night.",
+	"command.help.aurora_night.objective": "Watch the aurora outdoors until dawn.",
+	"command.help.aurora_night.reward": "Night Vision outdoors, then experience, points and an advancement at dawn.",
+	"command.help.aurora_night.conditions": "Overworld on a clear night; ends at dawn or when rain begins."
 }

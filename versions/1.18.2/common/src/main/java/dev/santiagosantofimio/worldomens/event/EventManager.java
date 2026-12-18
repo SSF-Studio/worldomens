@@ -206,6 +206,9 @@ public final class EventManager {
 			}
 		}
 		for (ServerPlayer player : level.players()) {
+			if (!player.isSpectator()) {
+				PlayerStatsData.get(level.getServer()).recordEvent(player.getUUID(), event.id());
+			}
 			player.sendMessage(Lang.component(player, "event." + event.id() + ".end").withStyle(event.textColor()), net.minecraft.Util.NIL_UUID);
 		}
 		WorldOmensMod.LOGGER.info("Ended {} in {}", event.id(), level.dimension().location());

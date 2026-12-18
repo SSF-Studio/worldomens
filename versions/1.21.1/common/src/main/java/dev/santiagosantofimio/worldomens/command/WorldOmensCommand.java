@@ -51,6 +51,8 @@ public final class WorldOmensCommand {
 		return Commands.literal(name)
 				.executes(WorldOmensCommand::status)
 				.then(Commands.literal("list").executes(WorldOmensCommand::list))
+				.then(Commands.literal("almanac").executes(WorldOmensCommand::almanac))
+				.then(Commands.literal("almanaque").executes(WorldOmensCommand::almanac))
 				.then(Commands.literal("start").requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
 						.then(Commands.argument("id", StringArgumentType.word())
 								.suggests((context, builder) -> SharedSuggestionProvider.suggest(
@@ -100,6 +102,16 @@ public final class WorldOmensCommand {
 
 	private static String eventName(CommandSourceStack source, WorldEvent event) {
 		return Lang.text(Lang.language(source), "event." + event.id() + ".name");
+	}
+
+	private static int almanac(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		ItemStack book = OmenAlmanac.create(player);
+		if (!player.getInventory().add(book)) {
+			Drops.spawn(player.serverLevel(), player.position(), book);
+		}
+		context.getSource().sendSuccess(() -> Lang.component(player, "command.almanac.success"), false);
+		return 1;
 	}
 
 	private static String dimensionName(ServerLevel level) {
