@@ -15,9 +15,7 @@ import dev.santiagosantofimio.worldomens.util.DayCycle;
 import dev.santiagosantofimio.worldomens.util.DeferredDiscard;
 import dev.santiagosantofimio.worldomens.util.WeightedPicker;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -50,6 +48,7 @@ public abstract class AssaultEvent implements WorldEvent {
 	private static final String BOSS_SPAWNED = "bossSpawned";
 	private static final String BOSS_DEFEATED = "bossDefeated";
 	private static final String VICTORY = "victory";
+	private static final String FIGHTERS = "fighters";
 
 	private static final int FIRST_WAVE_DELAY = 10;
 	private static final int MIN_SPAWN_DISTANCE = 14;
@@ -196,13 +195,13 @@ public abstract class AssaultEvent implements WorldEvent {
 		}
 		state.mobs.clear();
 		state.boss = null;
-		if (!active.data().getBoolean(VICTORY) || state.fighters.isEmpty()) {
+		if (!active.data().getBoolean(VICTORY) || fighterTags(active).isEmpty()) {
 			return;
 		}
 		int xp = settings().getInt("rewardXp");
 		for (ServerPlayer player : level.players()) {
 			player.sendMessage(Lang.component(player, "event." + id() + ".victory").withStyle(ChatFormatting.GOLD), net.minecraft.Util.NIL_UUID);
-			if (state.fighters.contains(player.getUUID())) {
+			if (fighterTags(active).contains(player.getUUID().toString())) {
 				Advancements.award(player, victoryAdvancement());
 				rewardVictor(level, player);
 				if (xp > 0) {
@@ -372,7 +371,7 @@ public abstract class AssaultEvent implements WorldEvent {
 			ActiveEvent active = EventManager.active(level);
 			if (active != null && active.event() == this && !Creature.isSummoned(mob)) {
 				if (killer != null) {
-					active.state(AssaultState::new).fighters.add(killer.getUUID());
+					recordFighter(active, killer.getUUID());
 					EventManager.score(killer, id(), boss ? 10 : 1);
 				}
 				if (boss) {
@@ -389,6 +388,16 @@ public abstract class AssaultEvent implements WorldEvent {
 		});
 	}
 
+	public static void recordFighter(ActiveEvent active, UUID id) {
+		CompoundTag fighters = active.data().getCompound(FIGHTERS);
+		fighters.putBoolean(id.toString(), true);
+		active.data().put(FIGHTERS, fighters);
+	}
+
+	private static CompoundTag fighterTags(ActiveEvent active) {
+		return active.data().getCompound(FIGHTERS);
+	}
+
 	protected static final class AssaultState {
 		private final List<Mob> mobs = new ArrayList<>();
 		private Mob boss;
@@ -396,7 +405,6 @@ public abstract class AssaultEvent implements WorldEvent {
 		private int failedSpawnSeconds;
 		private boolean announcedClear;
 		private int graceSeconds;
-		private final Set<UUID> fighters = new HashSet<>();
 	}
 
 	@Override
