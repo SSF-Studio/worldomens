@@ -1,0 +1,22 @@
+{
+	"parent": "worldomens:root",
+	"display": {
+		"icon": {
+			"item": "minecraft:crossbow"
+		},
+		"title": {
+			"text": "Broken Banner"
+		},
+		"description": {
+			"text": "Survive all three waves of the pillager expedition"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

@@ -17,6 +17,7 @@ import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
 import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
 import dev.santiagosantofimio.worldomens.event.impl.DeepTremorEvent;
+import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
 import dev.santiagosantofimio.worldomens.event.impl.SandstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.event.impl.BloodMoonEvent;
@@ -79,6 +80,7 @@ public final class WorldOmensMod {
 		EventRegistry.register(new VillageSiegeEvent());
 		EventRegistry.register(new DeepTremorEvent());
 		EventRegistry.register(new SandstormEvent());
+		EventRegistry.register(new PillagerExpeditionEvent());
 
 		Creature.registerKinds(BloodMoonLord.KIND, BloodEye.KIND, MimicSack.KIND, LivingMeteorite.KIND, StormSpirit.KIND,
 				HarvestSpirit.KIND, NomadMerchant.KIND, HordeWarlord.KIND, SpectralCaptain.KIND, MagmaColossus.KIND, VoidStalker.KIND,

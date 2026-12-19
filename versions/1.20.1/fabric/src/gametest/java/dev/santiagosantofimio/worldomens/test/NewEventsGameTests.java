@@ -61,6 +61,9 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.entity.monster.Pillager;
+import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
 
 public class NewEventsGameTests implements FabricGameTest {
 	private static final String MOCK_PLAYER_NAME = "test-mock-player";
@@ -473,6 +476,100 @@ public class NewEventsGameTests implements FabricGameTest {
 				restore.run();
 			}, spawnMobs);
 		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "pillager_expedition", timeoutTicks = 400)
+	public void pillagerExpeditionNeedsOpenCountryByDayAwayFromVillages(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
+		level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		PillagerExpeditionEvent expedition = (PillagerExpeditionEvent) event(PillagerExpeditionEvent.ID);
+		helper.assertTrue(expedition.isAvailable(level), "not available in the overworld");
+		helper.assertFalse(expedition.peaceful(), "the expedition is peaceful");
+		helper.assertTrue(Math.abs(expedition.settings().getDouble("bossHealth") - PillagerExpeditionEvent.CAPTAIN_HEALTH) < 1e-3, "default captain health");
+		helper.assertTrue(expedition.settings().getInt("strengthMinutes") == 10, "default reward minutes");
+		Villager[] villager = new Villager[1];
+		level.setDayTime(2000);
+		helper.startSequence().thenWaitUntil(() -> helper.assertFalse(level.isNight(), "waiting for daylight")).thenExecute(() -> {
+			boolean open = PillagerExpeditionEvent.isOpenCountry(level, player.blockPosition());
+			helper.assertFalse(PillagerExpeditionEvent.inVillage(level, player), "villagers in an empty test area");
+			helper.assertTrue(expedition.canStart(level) == open, "the expedition by day does not follow the biome and the sky");
+			villager[0] = helper.spawn(EntityType.VILLAGER, new BlockPos(3, 1, 6));
+			villager[0].setNoAi(true);
+		}).thenIdle(2).thenExecute(() -> {
+			helper.assertTrue(PillagerExpeditionEvent.inVillage(level, player), "a villager next to the player is not a village");
+			helper.assertFalse(expedition.canStart(level), "the expedition started inside a village");
+			villager[0].discard();
+			level.setDayTime(15000);
+		}).thenWaitUntil(() -> helper.assertTrue(level.isNight(), "waiting for night")).thenExecute(() -> {
+			helper.assertFalse(expedition.canStart(level), "the expedition started at night");
+			level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(spawnMobs, level.getServer());
+			remove(player);
+		}).thenSucceed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "expedition_captain", timeoutTicks = 100)
+	public void expeditionCaptainCarriesTheBannerWithoutStartingARaid(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		Pillager captain = PillagerExpeditionEvent.spawnCaptain(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 60.0);
+
+		helper.assertTrue(captain != null && PillagerExpeditionEvent.CAPTAIN.is(captain), "no captain");
+		helper.assertTrue(Math.abs(captain.getMaxHealth() - 60.0f) < 1e-3, "captain health " + captain.getMaxHealth());
+		ItemStack ominous = Raid.getLeaderBannerInstance();
+		helper.assertTrue(ItemStack.matches(captain.getItemBySlot(EquipmentSlot.HEAD), ominous), "the captain does not wear the banner");
+		helper.assertFalse(captain.isPatrolLeader(), "the captain leads a patrol");
+		helper.assertFalse(captain.canJoinRaid(), "the captain can join a raid");
+		helper.assertTrue(captain.getCustomName() != null, "the captain has no name");
+		helper.assertTrue(captain.getCurrentRaid() == null, "the captain is in a raid");
+
+		captain.hurt(level.damageSources().playerAttack(player), 10000.0f);
+		helper.assertTrue(level.getRaids().getNearbyRaid(captain.blockPosition(), 9216) == null, "a raid started");
+		remove(player);
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "expedition_waves", timeoutTicks = 3000)
+	public void pillagerExpeditionWavesEndWithTheCaptainFelled(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
+		level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
+		JsonObject quick = new JsonObject();
+		quick.addProperty("mobsPerPlayer", 1);
+		quick.addProperty("extraMobsPerWave", 0);
+		quick.addProperty("waveBreak", 1);
+		Runnable restoreConfig = override(PillagerExpeditionEvent.ID, quick);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		List<ChunkPos> forced = forceArea(level, player.chunkPosition(), 4);
+		BlockPos center = helper.absolutePos(new BlockPos(4, 1, 4));
+		for (int x = -34; x <= 34; x++) {
+			for (int z = -34; z <= 34; z++) {
+				level.setBlock(center.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
+				for (int y = 0; y <= 5; y++) {
+					level.setBlock(center.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+				}
+			}
+		}
+		boolean[] captainSeen = {false};
+		helper.onEachTick(() -> {
+			for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(80.0), PillagerExpeditionEvent.CAPTAIN::is)) {
+				captainSeen[0] = true;
+				mob.hurt(level.damageSources().playerAttack(player), 10000.0f);
+			}
+		});
+		Runnable checks = () -> {
+			helper.assertTrue(captainSeen[0], "the captain never appeared");
+			helper.assertTrue(player.hasEffect(MobEffects.DAMAGE_BOOST), "no strength for the winner");
+			helper.assertTrue(level.getRaids().getNearbyRaid(center, 9216) == null, "a raid started");
+			restoreConfig.run();
+		};
+		helper.startSequence().thenWaitUntil(() -> helper.assertFalse(level.isNight(), "waiting for daylight")).thenExecute(() ->
+				runWaves(helper, level, player, forced, PillagerExpeditionEvent.ID, "survive_pillager_expedition", checks, spawnMobs));
+		level.setDayTime(2000);
 	}
 
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "fishing_festival", timeoutTicks = 100)
