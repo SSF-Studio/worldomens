@@ -717,9 +717,12 @@ public final class MeteorShowerEvent implements WorldEvent {
 		return removed;
 	}
 
-	private static boolean canChange(ServerLevel level, BlockPos pos) {
+	public static boolean canChange(ServerLevel level, BlockPos pos) {
+		if (!level.isLoaded(pos)) {
+			return false;
+		}
 		BlockState state = level.getBlockState(pos);
-		return level.isLoaded(pos) && !state.getBlock().isEntityBlock() && state.getFluidState().isEmpty() && !Protection.isSpawnProtected(level, pos);
+		return !state.getBlock().isEntityBlock() && state.getFluidState().isEmpty() && !Protection.isSpawnProtected(level, pos);
 	}
 
 	public static boolean isNaturalGround(BlockState state) {
