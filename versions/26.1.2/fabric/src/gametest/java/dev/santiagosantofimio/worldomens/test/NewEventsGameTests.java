@@ -57,6 +57,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.entity.monster.illager.Pillager;
+import net.minecraft.core.registries.Registries;
+import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
 
 public class NewEventsGameTests {
 	private static final String MOCK_PLAYER_NAME = "test-mock-player";
@@ -455,6 +459,98 @@ public class NewEventsGameTests {
 				restore.run();
 			}, spawnMobs);
 		});
+	}
+
+	@GameTest(environment = "worldomens-test:pillager_expedition", maxTicks = 400)
+	public void pillagerExpeditionNeedsOpenCountryByDayAwayFromVillages(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		PillagerExpeditionEvent expedition = (PillagerExpeditionEvent) event(PillagerExpeditionEvent.ID);
+		helper.assertTrue(expedition.isAvailable(level), "not available in the overworld");
+		helper.assertFalse(expedition.peaceful(), "the expedition is peaceful");
+		helper.assertTrue(Math.abs(expedition.settings().getDouble("bossHealth") - PillagerExpeditionEvent.CAPTAIN_HEALTH) < 1e-3, "default captain health");
+		helper.assertTrue(expedition.settings().getInt("strengthMinutes") == 10, "default reward minutes");
+		Villager[] villager = new Villager[1];
+		helper.setTime(2000);
+		helper.startSequence().thenWaitUntil(() -> helper.assertFalse(level.isDarkOutside(), "waiting for daylight")).thenExecute(() -> {
+			boolean open = PillagerExpeditionEvent.isOpenCountry(level, player.blockPosition());
+			helper.assertFalse(PillagerExpeditionEvent.inVillage(level, player), "villagers in an empty test area");
+			helper.assertTrue(expedition.canStart(level) == open, "the expedition by day does not follow the biome and the sky");
+			villager[0] = helper.spawn(EntityType.VILLAGER, new BlockPos(3, 1, 6));
+			villager[0].setNoAi(true);
+		}).thenIdle(2).thenExecute(() -> {
+			helper.assertTrue(PillagerExpeditionEvent.inVillage(level, player), "a villager next to the player is not a village");
+			helper.assertFalse(expedition.canStart(level), "the expedition started inside a village");
+			villager[0].discard();
+			helper.setTime(15000);
+		}).thenWaitUntil(() -> helper.assertTrue(level.isDarkOutside(), "waiting for night")).thenExecute(() -> {
+			helper.assertFalse(expedition.canStart(level), "the expedition started at night");
+			remove(player);
+		}).thenSucceed();
+	}
+
+	@GameTest(environment = "worldomens-test:expedition_captain", maxTicks = 100)
+	public void expeditionCaptainCarriesTheBannerWithoutStartingARaid(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		Pillager captain = PillagerExpeditionEvent.spawnCaptain(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 60.0);
+
+		helper.assertTrue(captain != null && PillagerExpeditionEvent.CAPTAIN.is(captain), "no captain");
+		helper.assertTrue(Math.abs(captain.getMaxHealth() - 60.0f) < 1e-3, "captain health " + captain.getMaxHealth());
+		ItemStack ominous = Raid.getOminousBannerInstance(level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN));
+		helper.assertTrue(ItemStack.matches(captain.getItemBySlot(EquipmentSlot.HEAD), ominous), "the captain does not wear the banner");
+		helper.assertFalse(captain.isCaptain(), "the captain counts as a raid captain");
+		helper.assertFalse(captain.canJoinRaid(), "the captain can join a raid");
+		helper.assertTrue(captain.getCustomName() != null, "the captain has no name");
+		helper.assertTrue(captain.getCurrentRaid() == null, "the captain is in a raid");
+
+		captain.hurtServer(level, level.damageSources().playerAttack(player), 10000.0f);
+		helper.assertTrue(count(helper, Items.OMINOUS_BOTTLE) == 0, "the captain dropped an ominous bottle");
+		helper.assertTrue(level.getRaids().getNearbyRaid(captain.blockPosition(), 9216) == null, "a raid started");
+		remove(player);
+		helper.succeed();
+	}
+
+	@GameTest(environment = "worldomens-test:expedition_waves", maxTicks = 3000, skyAccess = true)
+	public void pillagerExpeditionWavesEndWithTheCaptainFelled(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().get(GameRules.SPAWN_MOBS);
+		level.getGameRules().set(GameRules.SPAWN_MOBS, true, level.getServer());
+		JsonObject quick = new JsonObject();
+		quick.addProperty("mobsPerPlayer", 1);
+		quick.addProperty("extraMobsPerWave", 0);
+		quick.addProperty("waveBreak", 1);
+		Runnable restoreConfig = override(PillagerExpeditionEvent.ID, quick);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		List<ChunkPos> forced = forceArea(level, player.chunkPosition(), 4);
+		BlockPos center = helper.absolutePos(new BlockPos(4, 1, 4));
+		for (int x = -34; x <= 34; x++) {
+			for (int z = -34; z <= 34; z++) {
+				level.setBlock(center.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
+				for (int y = 0; y <= 5; y++) {
+					level.setBlock(center.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+				}
+			}
+		}
+		boolean[] captainSeen = {false};
+		helper.onEachTick(() -> {
+			for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(80.0), PillagerExpeditionEvent.CAPTAIN::is)) {
+				captainSeen[0] = true;
+				mob.hurtServer(level, level.damageSources().playerAttack(player), 10000.0f);
+			}
+		});
+		Runnable checks = () -> {
+			helper.assertTrue(captainSeen[0], "the captain never appeared");
+			helper.assertTrue(player.hasEffect(MobEffects.STRENGTH), "no strength for the winner");
+			helper.assertTrue(level.getRaids().getNearbyRaid(center, 9216) == null, "a raid started");
+			restoreConfig.run();
+		};
+		helper.startSequence().thenWaitUntil(() -> helper.assertFalse(level.isDarkOutside(), "waiting for daylight")).thenExecute(() ->
+				runWaves(helper, level, player, forced, PillagerExpeditionEvent.ID, "survive_pillager_expedition", checks, spawnMobs));
+		helper.setTime(2000);
 	}
 
 	@GameTest(environment = "worldomens-test:fishing_festival", maxTicks = 100)
