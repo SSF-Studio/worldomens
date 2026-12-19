@@ -15,6 +15,7 @@ import dev.santiagosantofimio.worldomens.event.impl.DeepTremorEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DrownedTideEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
+import dev.santiagosantofimio.worldomens.event.impl.MeteorShowerEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
 import dev.santiagosantofimio.worldomens.event.impl.SandstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
@@ -38,6 +39,8 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -613,6 +616,41 @@ public class NewEventsGameTests {
 		helper.assertFalse(player.hasEffect(MobEffects.LUCK), "luck stayed after the festival");
 		restore.run();
 		remove(player);
+	}
+
+	@GameTest(environment = "worldomens-test:assault_restart", maxTicks = 100)
+	public void assaultVictoryRewardsSurviveARestart(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer winner = player(helper, new BlockPos(4, 1, 4));
+		ServerPlayer bystander = player(helper, new BlockPos(6, 1, 4));
+		WorldEvent expedition = event(PillagerExpeditionEvent.ID);
+		ActiveEvent active = new ActiveEvent(expedition, 6000, 3000, new CompoundTag());
+		AssaultEvent.recordFighter(active, winner.getUUID());
+		active.data().putBoolean("victory", true);
+		ActiveEvent restored = restart(active);
+		expedition.end(level, restored);
+		helper.assertTrue(Advancements.has(winner, "survive_pillager_expedition"), "the winner lost the advancement on restart");
+		helper.assertTrue(winner.hasEffect(MobEffects.STRENGTH), "the winner lost the reward on restart");
+		helper.assertFalse(Advancements.has(bystander, "survive_pillager_expedition"), "a bystander got the advancement");
+		helper.assertFalse(bystander.hasEffect(MobEffects.STRENGTH), "a bystander got the reward");
+		remove(winner);
+		remove(bystander);
+		helper.succeed();
+	}
+
+	@GameTest(environment = "worldomens-test:meteor_unloaded", maxTicks = 100)
+	public void meteorCraterChecksNeverForceAChunkToLoad(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos far = new BlockPos(1000000, 64, 1000000);
+		helper.assertFalse(level.isLoaded(far), "the far position is already loaded");
+		helper.assertFalse(MeteorShowerEvent.canChange(level, far), "an unloaded block was reported changeable");
+		helper.assertFalse(level.isLoaded(far), "the check loaded a chunk");
+		helper.succeed();
+	}
+
+	private static ActiveEvent restart(ActiveEvent active) {
+		return ActiveEvent.CODEC.parse(NbtOps.INSTANCE, ActiveEvent.CODEC.encodeStart(NbtOps.INSTANCE, active).getOrThrow()).getOrThrow();
 	}
 
 	private static void runWaves(GameTestHelper helper, ServerLevel level, ServerPlayer player, List<ChunkPos> forced, String eventId,

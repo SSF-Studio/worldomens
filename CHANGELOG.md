@@ -15,6 +15,14 @@ All notable changes to this project are documented here. The format follows
   (`strengthMinutes`, 10 by default), points, event seals and the new advancement Broken Banner. It uses only vanilla
   creatures, so it adds no new art.
 
+### Fixed
+
+- Wave events (Horde, Piglin Warband, Tide of the Drowned, Village Siege, Deep Tremor, Sandstorm and Pillager
+  Expedition) now remember who fought in the saved event data, so restarting the world or server in the middle of an
+  event no longer leaves the winners without their reward and advancement.
+- The Meteor Shower checks that a chunk is loaded before reading its blocks, so a crater near the edge of the loaded
+  area can no longer force a chunk to load.
+
 ## [2.4.0] - 2026-12-18
 
 Two new events with their own bosses and relics, a calm night event, a book that tracks your progress and a reworked Meteor Shower. The changes planned for 2.3.0 ship together with this version.
