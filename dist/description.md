@@ -1,6 +1,6 @@
 # World Omens
 
-World Omens brings twenty random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
+World Omens brings twenty-one random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
 
 ## Events
 
@@ -22,6 +22,7 @@ World Omens brings twenty random events to your Minecraft world, each with its o
 - **Deep Tremor:** Deep underground, three waves of cave creatures burst out of the rock while small cave-ins rain down around you. The Burrower leads the last wave and shakes the ground. Winning gives you Haste.
 - **Sandstorm:** By day in a desert or badlands, a cloud of sand cuts your sight and three waves of husks and raiders come over the dunes. The Sand Pharaoh leads the last one and blinds you with sand. Winning gives you Speed.
 - **Aurora Night:** A calm, clear night with colored curtains of light high in the sky. You get Night Vision outdoors and a little experience at dawn. No monsters, no boss.
+- **Pillager Expedition:** By day on a plains, meadow or forest surface, away from villages, three waves of pillagers and vindicators march in, with ravagers in the last one. A captain with a banner leads them. It is not a real raid and gives no Bad Omen. Winning gives you Strength.
 - **Blizzard:** Snow and wind in snowy biomes. Stay under a roof, by a fire or in leather, or you freeze. The Frost Yeti's roar chills everyone near it.
 - **Void Storm (End):** Void Stalkers blink in behind you and blind you, while void pulses lift you into the air and let you drift back down.
 
