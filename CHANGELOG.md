@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Pillager Expedition** (`pillager_expedition`, overworld, by day, with a player on the surface of a plains, meadow or
+  forest biome and no villager nearby): three waves of pillagers and vindicators, with ravagers in the last one, march in
+  led by an Expedition Captain (60 health, `bossHealth`) who wears an ominous banner. It is not a raid: the captain never
+  joins or starts one and gives no Bad Omen or ominous bottle. Nothing is destroyed. Winning gives Strength
+  (`strengthMinutes`, 10 by default), points, event seals and the new advancement Broken Banner. It uses only vanilla
+  creatures, so it adds no new art.
+
 ## [2.4.0] - 2026-12-18
 
 Two new events with their own bosses and relics, a calm night event, a book that tracks your progress and a reworked Meteor Shower. The changes planned for 2.3.0 ship together with this version.
