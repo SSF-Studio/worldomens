@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
@@ -670,6 +671,48 @@ public class NewEventsGameTests implements FabricGameTest {
 		helper.succeed();
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_restart", timeoutTicks = 3000)
+	public void meteorLaunchCapSurvivesARestart(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		helper.getLevel().setDayTime(18000);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		List<ChunkPos> forced = forceArea(level, player.chunkPosition(), 4);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("shootingStarInterval", 1);
+		settings.addProperty("impactChance", 1.0);
+		settings.addProperty("impactsPerPlayer", 1);
+		Runnable restore = override(MeteorShowerEvent.ID, settings);
+		boolean[] started = {false};
+		helper.onEachTick(() -> {
+			if (!started[0]) {
+				boolean ready = true;
+				for (ChunkPos chunk : forced) {
+					ready &= level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(), player.getBlockY(), chunk.getMiddleBlockZ()));
+				}
+				if (ready) {
+					EventManager.start(level, event(MeteorShowerEvent.ID));
+					started[0] = true;
+				}
+				return;
+			}
+			ActiveEvent active = EventManager.active(level);
+			if (active == null || MeteorShowerEvent.launchedBy(active, player.getUUID()) == 0) {
+				return;
+			}
+			ActiveEvent restored = restart(active);
+			EventManager.stop(level);
+			restore.run();
+			for (ChunkPos chunk : forced) {
+				level.setChunkForced(chunk.x, chunk.z, false);
+			}
+			UUID id = player.getUUID();
+			remove(player);
+			helper.assertTrue(MeteorShowerEvent.launchedBy(restored, id) == 1, "the launched count was lost on restart: " + MeteorShowerEvent.launchedBy(restored, id));
+			helper.succeed();
+		});
+	}
+
 	private static ActiveEvent restart(ActiveEvent active) {
 		return ActiveEvent.CODEC.parse(NbtOps.INSTANCE, ActiveEvent.CODEC.encodeStart(NbtOps.INSTANCE, active).getOrThrow()).getOrThrow();
 	}
@@ -714,8 +757,15 @@ public class NewEventsGameTests implements FabricGameTest {
 		return EventRegistry.get(id);
 	}
 
+	private static void clearSky(ServerLevel level) {
+		level.setWeatherParameters(24000, 0, false, false);
+		level.setRainLevel(0.0f);
+		level.setThunderLevel(0.0f);
+	}
+
 	private static void reset(ServerLevel level) {
 		EventManager.stop(level);
+		clearSky(level);
 		WorldOmensData.get(level).setPlan(null);
 		for (ServerPlayer leftover : new ArrayList<>(level.getServer().getPlayerList().getPlayers())) {
 			if (leftover.getScoreboardName().equals(MOCK_PLAYER_NAME)) {

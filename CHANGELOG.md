@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- The Meteor Shower remembers how many meteors it has launched at each player in the saved event data, so restarting the world or server in the middle of the event no longer resets the per-player limit (`impactsPerPlayer`).
+
 ## [2.5.0] - 2026-12-19
 
 A new event for the open country and two fixes for events that run across a restart or near the edge of the loaded area.

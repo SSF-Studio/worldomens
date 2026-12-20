@@ -1406,8 +1406,17 @@ public class WorldOmensGameTests {
 		return EventRegistry.get(id);
 	}
 
+	private static void clearSky(ServerLevel level) {
+		level.getWeatherData().setRaining(false);
+		level.getWeatherData().setThundering(false);
+		level.getWeatherData().setClearWeatherTime(24000);
+		level.setRainLevel(0.0f);
+		level.setThunderLevel(0.0f);
+	}
+
 	private static void reset(ServerLevel level) {
 		EventManager.stop(level);
+		clearSky(level);
 		WorldOmensData.get(level).setPlan(null);
 		for (ServerPlayer leftover : new ArrayList<>(level.getServer().getPlayerList().getPlayers())) {
 			if (leftover.getScoreboardName().equals(MOCK_PLAYER_NAME)) {
