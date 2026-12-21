@@ -335,6 +335,29 @@ def pharaohs_scepter():
                      'blue': ((24, 52, 108), (52, 100, 178), (110, 160, 230))})
 
 
+@icon
+def hag_ladle():
+    s = Sprite()
+    s.add('wood', thick(line(2, 14, 10, 6)))
+    s.add('bowl', [(x, y) for y in range(N) for x in range(N) if (x - 11) ** 2 + (y - 5) ** 2 <= 8])
+    s.paint([(10, 4), (11, 5), (12, 4)], (150, 230, 90))
+    s.paint([(5, 11), (8, 8)], (74, 52, 30))
+    return s.render({'wood': ((70, 48, 28), (112, 80, 48), (150, 112, 70)),
+                     'bowl': ((34, 50, 30), (62, 92, 52), (110, 150, 84))})
+
+
+@icon
+def warden_lantern():
+    s = Sprite()
+    s.add('iron', thick(line(3, 13, 8, 5)))
+    s.add('cage', [(x, y) for y in range(N) for x in range(N) if 5 <= x <= 12 and 4 <= y <= 11 and (x in (5, 12) or y in (4, 11))])
+    s.add('glass', [(x, y) for y in range(6, 11) for x in range(6, 12)])
+    s.paint([(8, 7), (9, 8), (8, 9), (9, 7)], (150, 245, 255))
+    return s.render({'iron': ((34, 38, 48), (70, 78, 92), (120, 130, 148)),
+                     'cage': ((30, 34, 44), (58, 66, 80), (104, 114, 130)),
+                     'glass': ((24, 120, 150), (60, 190, 220), (130, 235, 250))})
+
+
 def main():
     args = sys.argv[1:]
     preview = None

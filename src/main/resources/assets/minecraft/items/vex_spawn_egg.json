@@ -7,21 +7,21 @@
 				"when": "worldomens:blood_eye",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/blood_eye"
+					"model": "worldomens:item/blood_eye_spawn_egg"
 				}
 			},
 			{
 				"when": "worldomens:eclipse_wraith",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/eclipse_wraith"
+					"model": "worldomens:item/eclipse_wraith_spawn_egg"
 				}
 			},
 			{
 				"when": "worldomens:storm_spirit",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/storm_spirit"
+					"model": "worldomens:item/storm_spirit_spawn_egg"
 				}
 			}
 		],

@@ -188,6 +188,24 @@ public final class EventItems {
 		stack.set(DataComponents.USE_COOLDOWN, abilityCooldown(MIRAGE));
 	}));
 
+	public static final Identifier STIR = Identifier.fromNamespaceAndPath(WorldOmensMod.MOD_ID, "stir");
+	public static final int STIR_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem HAG_LADLE = register(new EventItem("hag_ladle", Items.STICK, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+		stack.set(DataComponents.USE_COOLDOWN, abilityCooldown(STIR));
+	}));
+
+	public static final Identifier SOUL_PULSE = Identifier.fromNamespaceAndPath(WorldOmensMod.MOD_ID, "soul_pulse");
+	public static final int SOUL_PULSE_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem WARDEN_LANTERN = register(new EventItem("warden_lantern", Items.BLAZE_ROD, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.USE_COOLDOWN, abilityCooldown(SOUL_PULSE));
+	}));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

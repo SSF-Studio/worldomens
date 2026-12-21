@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:item/template_spawn_egg",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 9124041
+			},
+			"model": "worldomens:item/bog_hag"
+		}
+	]
+}

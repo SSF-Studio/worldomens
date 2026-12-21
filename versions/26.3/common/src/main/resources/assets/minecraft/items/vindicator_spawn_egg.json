@@ -7,14 +7,14 @@
 				"when": "worldomens:horde_warlord",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/horde_warlord"
+					"model": "worldomens:item/horde_warlord_spawn_egg"
 				}
 			},
 			{
 				"when": "worldomens:spectral_captain",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/spectral_captain"
+					"model": "worldomens:item/spectral_captain_spawn_egg"
 				}
 			}
 		],

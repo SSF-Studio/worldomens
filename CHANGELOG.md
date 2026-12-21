@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Bog Haunting** (`bog_haunt`, overworld, at night, with a player in a swamp or mangrove swamp): a green fog (`fogParticles`) creeps over the swamp and three waves of zombies, slimes, spiders and witches come out of it, led by The Bog Hag (200 health, `bossHealth`), a witch with her own model who poisons and slows everyone near her and calls small slimes. It ends at dawn, or when everyone has left the swamp for `leaveSeconds`. Winning gives Jump Boost (`jumpMinutes`, 10 by default), points, event seals and the new advancements Fog of the Fen, Stew's Done and Bubble, Bubble. Nothing is destroyed.
+- **Hag's Ladle**, the relic of the Bog Hag: using it stirs a cloud that hurts and weakens nearby monsters and gives you and nearby players Regeneration. Nomad merchants trade it for seals.
+- **Soul Tempest** (`soul_tempest`, Nether, with a player in a Soul Sand Valley): souls and blue flames (`soulParticles`) rise from the valley and three waves of skeletons, wither skeletons and blazes come over the sand, led by The Soul Warden (220 health, `bossHealth`), a wither skeleton with his own model who drains the life of every player within range and heals himself with it. It ends when everyone has left the valley for `leaveSeconds`. Winning gives Fire Resistance (`fireMinutes`, 10 by default), points, event seals and the new advancements Hush of the Valley, Warden Unlit and Light for the Lost. Nothing is destroyed.
+- **Warden's Lantern**, the relic of the Soul Warden: raising it releases a pulse of souls that hurts, slows and marks nearby monsters and gives you and nearby players Speed. Nomad merchants trade it for seals.
+- The Omen Almanac lists the new events, bosses and relics.
+- On Minecraft 1.21.5 and later the spawn eggs of the mod's creatures are egg-shaped like the vanilla ones, each with the face of its creature, instead of showing the creature model. Older versions keep the model.
+
 ### Fixed
 
 - The Meteor Shower remembers how many meteors it has launched at each player in the saved event data, so restarting the world or server in the middle of the event no longer resets the per-player limit (`impactsPerPlayer`).

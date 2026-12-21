@@ -45,6 +45,11 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.monster.Slime;
+import dev.santiagosantofimio.worldomens.mob.SoulWarden;
+import dev.santiagosantofimio.worldomens.mob.BogHag;
+import dev.santiagosantofimio.worldomens.event.impl.SoulTempestEvent;
+import dev.santiagosantofimio.worldomens.event.impl.BogHauntEvent;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -427,6 +432,138 @@ public class NewEventsGameTests implements FabricGameTest {
 			});
 		});
 	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "bog_hag", timeoutTicks = 100)
+	public void bogHagPoisonsSpawnsSlimesAndDropsItsLadle(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(BogHauntEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(BogHauntEvent.ID));
+		Mob hag = BogHag.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 200.0);
+
+		helper.assertTrue(hag != null && BogHag.is(hag), "no bog hag");
+		helper.assertTrue(Math.abs(hag.getMaxHealth() - 200.0f) < 1e-3, "hag health " + hag.getMaxHealth());
+		helper.assertTrue(hag.getMainHandItem().isEmpty() && hag.getOffhandItem().isEmpty(), "the hag holds something");
+		helper.assertTrue(hag.hasEffect(MobEffects.INVISIBILITY), "the hag's witch is visible");
+		helper.assertFalse(Creature.parts(hag).isEmpty(), "the hag has no model");
+		hag.setTarget(player);
+		BogHag.brew(level, hag);
+		helper.assertTrue(player.hasEffect(MobEffects.POISON), "the brew did not poison the player");
+		helper.assertTrue(!level.getEntitiesOfClass(Slime.class, hag.getBoundingBox().inflate(24.0), slime -> slime.getTags().contains(BogHauntEvent.MOB_TAG)).isEmpty(), "the brew called no slimes");
+		player.removeAllEffects();
+		hag.hurt(level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			helper.assertValueEqual(countSpecial(helper, EventItems.HAG_LADLE), 1, "ladles dropped");
+			helper.assertTrue(count(helper, Items.SLIME_BALL) >= 8, "not enough slime from the hag");
+			helper.assertTrue(Advancements.has(player, "defeat_bog_hag"), "no advancement for the hag");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			ItemStack ladle = EventItems.HAG_LADLE.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, ladle);
+			float before = zombie.getHealth();
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND).getResult();
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the ladle did nothing");
+			helper.assertTrue(player.hasEffect(MobEffects.REGENERATION), "no regeneration for the player");
+			helper.assertTrue(zombie.hasEffect(MobEffects.WEAKNESS) && zombie.getHealth() < before, "the monster was not hurt and weakened");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(ladle.getItem()), "the ladle has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "bog_haunt", timeoutTicks = 400)
+	public void bogHauntStartsInTheSwampAtNightOnly(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
+		level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		BogHauntEvent haunt = (BogHauntEvent) event(BogHauntEvent.ID);
+		helper.assertTrue(haunt.isAvailable(level), "not available in the overworld");
+		helper.assertTrue(Math.abs(haunt.settings().getDouble("bossHealth") - 200.0) < 1e-3, "default boss health");
+		level.setDayTime(2000);
+		helper.runAfterDelay(10, () -> {
+			helper.assertFalse(level.isNight(), "still night");
+			helper.assertFalse(haunt.canStart(level), "the haunting started by day");
+			level.setDayTime(15000);
+			helper.runAfterDelay(10, () -> {
+				helper.assertTrue(level.isNight(), "still day");
+				helper.assertTrue(haunt.canStart(level) == BogHauntEvent.isSwamp(level, player.blockPosition()), "the haunting at night does not follow the biome");
+				level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(spawnMobs, level.getServer());
+				remove(player);
+				helper.succeed();
+			});
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "soul_warden", timeoutTicks = 100)
+	public void soulWardenDrainsLifeAndDropsItsLantern(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(SoulTempestEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(SoulTempestEvent.ID));
+		Mob warden = SoulWarden.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 220.0);
+
+		helper.assertTrue(warden != null && SoulWarden.is(warden), "no soul warden");
+		helper.assertTrue(Math.abs(warden.getMaxHealth() - 220.0f) < 1e-3, "warden health " + warden.getMaxHealth());
+		helper.assertTrue(warden.getMainHandItem().isEmpty() && warden.getOffhandItem().isEmpty(), "the warden holds something");
+		helper.assertTrue(warden.hasEffect(MobEffects.INVISIBILITY), "the warden's skeleton is visible");
+		helper.assertFalse(Creature.parts(warden).isEmpty(), "the warden has no model");
+		warden.setHealth(100.0f);
+		SoulWarden.drain(level, warden);
+		helper.assertTrue(warden.getHealth() > 100.0f, "the warden did not heal");
+		player.removeAllEffects();
+		warden.hurt(level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			helper.assertValueEqual(countSpecial(helper, EventItems.WARDEN_LANTERN), 1, "lanterns dropped");
+			helper.assertTrue(count(helper, Items.QUARTZ) >= 10, "not enough quartz from the warden");
+			helper.assertTrue(Advancements.has(player, "defeat_soul_warden"), "no advancement for the warden");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			ItemStack lantern = EventItems.WARDEN_LANTERN.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, lantern);
+			float before = zombie.getHealth();
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND).getResult();
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the lantern did nothing");
+			helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SPEED), "no speed for the player");
+			helper.assertTrue(zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && zombie.hasEffect(MobEffects.GLOWING) && zombie.getHealth() < before, "the monster was not hurt, slowed and marked");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(lantern.getItem()), "the lantern has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "soul_tempest", timeoutTicks = 100)
+	public void soulTempestIsOnlyForTheNether(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		SoulTempestEvent tempest = (SoulTempestEvent) event(SoulTempestEvent.ID);
+		helper.assertTrue(Math.abs(tempest.settings().getDouble("bossHealth") - 220.0) < 1e-3, "default boss health");
+		helper.assertFalse(tempest.isAvailable(level), "available outside the nether");
+		helper.assertFalse(tempest.canStart(level) && !SoulTempestEvent.isValley(level, player.blockPosition()), "started outside the valley");
+		remove(player);
+		helper.succeed();
+	}
+
 
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "village_siege", timeoutTicks = 3000)
 	public void villageSiegeNeedsVillagersAndKeepsThemAlive(GameTestHelper helper) {

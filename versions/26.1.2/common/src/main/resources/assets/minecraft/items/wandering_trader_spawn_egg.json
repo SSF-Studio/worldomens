@@ -7,7 +7,7 @@
 				"when": "worldomens:nomad_merchant",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/nomad_merchant"
+					"model": "worldomens:item/nomad_merchant_spawn_egg"
 				}
 			}
 		],

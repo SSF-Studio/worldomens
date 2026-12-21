@@ -1,0 +1,23 @@
+{
+	"parent": "worldomens:survive_soul_tempest",
+	"display": {
+		"icon": {
+			"item": "minecraft:soul_soil",
+			"nbt": "{CustomModelData:2248625}"
+		},
+		"title": {
+			"text": "Warden Unlit"
+		},
+		"description": {
+			"text": "Defeat the Soul Warden"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

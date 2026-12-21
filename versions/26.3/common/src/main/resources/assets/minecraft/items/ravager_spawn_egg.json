@@ -7,14 +7,14 @@
 				"when": "worldomens:frost_yeti",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/frost_yeti"
+					"model": "worldomens:item/frost_yeti_spawn_egg"
 				}
 			},
 			{
 				"when": "worldomens:burrower",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/burrower"
+					"model": "worldomens:item/burrower_spawn_egg"
 				}
 			}
 		],

@@ -133,6 +133,16 @@ public final class EventItems {
 	public static final EventItem PHARAOHS_SCEPTER = register(new EventItem("pharaohs_scepter", Items.GOLDEN_HOE, Rarity.EPIC, false,
 			stack -> weapon(stack, 5.0, -2.0)));
 
+	public static final int STIR_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem HAG_LADLE = register(new EventItem("hag_ladle", Items.STICK, Rarity.EPIC, false,
+			stack -> weapon(stack, 4.0, -2.2)));
+
+	public static final int SOUL_PULSE_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem WARDEN_LANTERN = register(new EventItem("warden_lantern", Items.BLAZE_ROD, Rarity.EPIC, false, stack -> {
+	}));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

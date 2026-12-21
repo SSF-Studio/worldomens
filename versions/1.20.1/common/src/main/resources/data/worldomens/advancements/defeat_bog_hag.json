@@ -1,0 +1,25 @@
+{
+	"parent": "worldomens:survive_bog_haunt",
+	"display": {
+		"icon": {
+			"item": "minecraft:mossy_stone_bricks",
+			"nbt": "{CustomModelData:9124041}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.defeat_bog_hag.title",
+			"fallback": "Stew's Done"
+		},
+		"description": {
+			"translate": "advancements.worldomens.defeat_bog_hag.description",
+			"fallback": "Defeat the Bog Hag"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

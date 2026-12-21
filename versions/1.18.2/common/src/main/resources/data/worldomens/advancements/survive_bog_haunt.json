@@ -1,0 +1,22 @@
+{
+	"parent": "worldomens:root",
+	"display": {
+		"icon": {
+			"item": "minecraft:lily_pad"
+		},
+		"title": {
+			"text": "Fog of the Fen"
+		},
+		"description": {
+			"text": "Survive all three waves of the bog haunting"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

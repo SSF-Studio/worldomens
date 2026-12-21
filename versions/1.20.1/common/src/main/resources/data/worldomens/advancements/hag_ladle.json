@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:defeat_bog_hag",
+	"display": {
+		"icon": {
+			"item": "minecraft:stick",
+			"nbt": "{CustomModelData:3033943}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.hag_ladle.title",
+			"fallback": "Bubble, Bubble"
+		},
+		"description": {
+			"translate": "advancements.worldomens.hag_ladle.description",
+			"fallback": "Get the Hag's Ladle"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:stick"
+						],
+						"nbt": "{worldomens_item:\"hag_ladle\"}"
+					}
+				]
+			}
+		}
+	}
+}

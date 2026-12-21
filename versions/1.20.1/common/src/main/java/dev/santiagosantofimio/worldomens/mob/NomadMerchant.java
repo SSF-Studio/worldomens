@@ -84,7 +84,9 @@ public final class NomadMerchant {
 			new Relic(EventItems.TIDECALLERS_CONCH, 8),
 			new Relic(EventItems.GRAVEDIGGERS_SHOVEL, 8),
 			new Relic(EventItems.BURROWERS_PICK, 8),
-			new Relic(EventItems.PHARAOHS_SCEPTER, 8));
+			new Relic(EventItems.PHARAOHS_SCEPTER, 8),
+			new Relic(EventItems.HAG_LADLE, 8),
+			new Relic(EventItems.WARDEN_LANTERN, 8));
 
 	private record Purchase(Item crop, int count) {
 	}

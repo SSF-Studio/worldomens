@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "worldomens:item/horde_warlord_spawn_egg"
+	}
+}

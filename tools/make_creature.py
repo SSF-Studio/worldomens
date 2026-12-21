@@ -525,6 +525,80 @@ def sand_pharaoh():
     return filled, colours
 
 
+def bog_hag():
+    rng = random.Random(97)
+    filled, colours = grid(BIG_SIZE)
+    mud = np.array([86, 70, 48])
+    robe = np.array([52, 74, 46])
+    moss = np.array([92, 128, 60])
+    skin = np.array([118, 150, 92])
+    hat = np.array([38, 44, 40])
+    glow = np.array([232, 220, 70])
+    wood = np.array([112, 80, 48])
+
+    def cloth(x, y, z):
+        return robe * rng.uniform(0.82, 1.1)
+
+    def dirt(x, y, z):
+        return mud * rng.uniform(0.8, 1.1)
+
+    for lo_x in (11, 18):
+        box(filled, colours, (lo_x, 0, 12), (lo_x + 4, 6, 18), dirt)
+    for y in range(5, 20):
+        spread = 8 - (y - 5) * 0.2
+        box(filled, colours, (int(16 - spread), y, 10), (int(16 + spread + 0.5), y + 1, 20), lambda x, y, z: moss * rng.uniform(0.85, 1.1) if y < 9 and rng.random() < 0.3 else cloth(x, y, z))
+    for lo_x in (6, 22):
+        box(filled, colours, (lo_x, 10, 11), (lo_x + 4, 19, 17), cloth)
+        box(filled, colours, (lo_x, 8, 11), (lo_x + 4, 10, 16), lambda x, y, z: skin * rng.uniform(0.9, 1.1))
+    box(filled, colours, (11, 19, 9), (21, 26, 19), lambda x, y, z: skin * rng.uniform(0.88, 1.08))
+    box(filled, colours, (15, 20, 7), (17, 23, 9), lambda x, y, z: skin * rng.uniform(0.8, 0.95))
+    paint_front(filled, colours, [(13, 23), (14, 23), (18, 23), (19, 23)], glow)
+    paint_front(filled, colours, [(14, 20), (15, 20), (16, 20), (17, 20), (18, 20)], hat)
+    box(filled, colours, (8, 25, 6), (24, 27, 22), lambda x, y, z: hat * rng.uniform(0.9, 1.15))
+    box(filled, colours, (11, 27, 9), (21, 31, 19), lambda x, y, z: hat * rng.uniform(0.9, 1.15))
+    box(filled, colours, (13, 31, 11), (19, 34, 17), lambda x, y, z: hat * rng.uniform(0.9, 1.15))
+    box(filled, colours, (15, 34, 13), (18, 36, 16), lambda x, y, z: hat * rng.uniform(0.9, 1.15))
+    box(filled, colours, (8, 26, 5), (24, 27, 6), lambda x, y, z: moss)
+    box(filled, colours, (4, 6, 8), (6, 28, 10), lambda x, y, z: wood * rng.uniform(0.9, 1.1))
+    box(filled, colours, (2, 28, 6), (9, 32, 12), lambda x, y, z: moss if rng.random() < 0.6 else glow)
+    return filled, colours
+
+
+def soul_warden():
+    rng = random.Random(101)
+    filled, colours = grid(BIG_SIZE)
+    bone = np.array([196, 204, 210])
+    shade = np.array([120, 134, 150])
+    soul = np.array([84, 220, 236])
+    cloak = np.array([30, 40, 62])
+    iron = np.array([70, 78, 92])
+
+    def bones(x, y, z):
+        return bone * rng.uniform(0.82, 1.06)
+
+    def cloth(x, y, z):
+        return cloak * rng.uniform(0.8, 1.15)
+
+    for lo_x in (11, 18):
+        box(filled, colours, (lo_x, 0, 12), (lo_x + 3, 11, 17), bones)
+    box(filled, colours, (9, 11, 10), (23, 13, 20), lambda x, y, z: iron * rng.uniform(0.9, 1.1))
+    box(filled, colours, (11, 13, 11), (21, 22, 19), bones)
+    for y in range(13, 22, 2):
+        box(filled, colours, (11, y, 18), (21, y + 1, 19), lambda x, y, z: shade)
+    box(filled, colours, (13, 15, 13), (19, 20, 17), lambda x, y, z: soul * rng.uniform(0.7, 1.0))
+    for lo_x in (5, 23):
+        box(filled, colours, (lo_x, 11, 12), (lo_x + 4, 22, 17), bones)
+        box(filled, colours, (lo_x - 1, 20, 10), (lo_x + 5, 23, 19), lambda x, y, z: iron * rng.uniform(0.9, 1.1))
+    box(filled, colours, (11, 22, 9), (21, 29, 18), bones)
+    paint_front(filled, colours, [(13, 26), (14, 26), (18, 26), (19, 26)], soul)
+    paint_front(filled, colours, [(15, 23), (16, 23), (17, 23)], shade)
+    box(filled, colours, (10, 29, 8), (22, 31, 19), lambda x, y, z: cloth(x, y, z))
+    box(filled, colours, (7, 8, 7), (25, 22, 11), lambda x, y, z: cloth(x, y, z) if rng.random() < 0.8 else soul)
+    box(filled, colours, (2, 2, 14), (4, 28, 16), lambda x, y, z: iron)
+    box(filled, colours, (0, 27, 12), (6, 32, 18), lambda x, y, z: iron if (x + y) % 3 == 0 else soul)
+    return filled, colours
+
+
 BUILDERS = {
     "blood_moon_lord": blood_moon_lord,
     "blood_eye": blood_eye,
@@ -540,8 +614,10 @@ BUILDERS = {
     "gravedigger": gravedigger,
     "burrower": burrower,
     "sand_pharaoh": sand_pharaoh,
+    "bog_hag": bog_hag,
+    "soul_warden": soul_warden,
 }
-BIG = {"nomad_merchant", "horde_warlord", "spectral_captain", "magma_colossus", "void_stalker", "piglin_warchief", "tidecaller", "gravedigger", "burrower", "sand_pharaoh"}
+BIG = {"nomad_merchant", "horde_warlord", "spectral_captain", "magma_colossus", "void_stalker", "piglin_warchief", "tidecaller", "gravedigger", "burrower", "sand_pharaoh", "bog_hag", "soul_warden"}
 
 
 def main():

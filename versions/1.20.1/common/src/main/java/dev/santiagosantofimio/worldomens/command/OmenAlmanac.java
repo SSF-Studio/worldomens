@@ -34,7 +34,9 @@ public final class OmenAlmanac {
 			new Entry("defeat_tidecaller", "drowned_tide"),
 			new Entry("defeat_gravedigger", "village_siege"),
 			new Entry("defeat_burrower", "deep_tremor"),
-			new Entry("defeat_sand_pharaoh", "sandstorm"));
+			new Entry("defeat_sand_pharaoh", "sandstorm"),
+			new Entry("defeat_bog_hag", "bog_haunt"),
+			new Entry("defeat_soul_warden", "soul_tempest"));
 	private static final Map<String, String> RELIC_EVENTS = Map.ofEntries(
 			Map.entry("meteorite_fragment", "meteor_shower"),
 			Map.entry("lucky_nugget", "gold_rush"),
@@ -53,7 +55,9 @@ public final class OmenAlmanac {
 			Map.entry("tidecallers_conch", "drowned_tide"),
 			Map.entry("gravediggers_shovel", "village_siege"),
 			Map.entry("burrowers_pick", "deep_tremor"),
-			Map.entry("pharaohs_scepter", "sandstorm"));
+			Map.entry("pharaohs_scepter", "sandstorm"),
+			Map.entry("hag_ladle", "bog_haunt"),
+			Map.entry("warden_lantern", "soul_tempest"));
 
 	private OmenAlmanac() {
 	}

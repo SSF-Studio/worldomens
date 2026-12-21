@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:bog_hag",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/bog_hag"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:item/mossy_stone_bricks"
+		}
+	}
+}

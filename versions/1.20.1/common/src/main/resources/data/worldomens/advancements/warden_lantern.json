@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:defeat_soul_warden",
+	"display": {
+		"icon": {
+			"item": "minecraft:blaze_rod",
+			"nbt": "{CustomModelData:9919020}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.warden_lantern.title",
+			"fallback": "Light for the Lost"
+		},
+		"description": {
+			"translate": "advancements.worldomens.warden_lantern.description",
+			"fallback": "Get the Warden's Lantern"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:blaze_rod"
+						],
+						"nbt": "{worldomens_item:\"warden_lantern\"}"
+					}
+				]
+			}
+		}
+	}
+}

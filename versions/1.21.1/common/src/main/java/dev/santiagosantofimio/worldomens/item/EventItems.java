@@ -165,6 +165,20 @@ public final class EventItems {
 				.build());
 	}));
 
+	public static final int STIR_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem HAG_LADLE = register(new EventItem("hag_ladle", Items.STICK, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+	}));
+
+	public static final int SOUL_PULSE_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem WARDEN_LANTERN = register(new EventItem("warden_lantern", Items.BLAZE_ROD, Rarity.EPIC, false, stack -> {
+	}));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

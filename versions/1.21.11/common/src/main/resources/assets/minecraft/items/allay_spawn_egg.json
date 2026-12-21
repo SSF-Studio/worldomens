@@ -7,7 +7,7 @@
 				"when": "worldomens:harvest_spirit",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/harvest_spirit"
+					"model": "worldomens:item/harvest_spirit_spawn_egg"
 				}
 			}
 		],
