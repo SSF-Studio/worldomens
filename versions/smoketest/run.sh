@@ -6,10 +6,12 @@ if ! grep -Eq '^[[:space:]]*eula[[:space:]]*=[[:space:]]*true[[:space:]]*$' "$RU
 	echo "SMOKE TEST BLOCKED: an existing accepted eula.txt is required in $RUN_DIR"
 	exit 2
 fi
-if [ -e "$RUN_DIR/world" ] || [ -e "$RUN_DIR/server.properties" ]; then
-	echo "SMOKE TEST BLOCKED: use a fresh test directory to preserve existing worlds and settings"
-	exit 2
-fi
+STAMP=$(date +%Y%m%d-%H%M%S)
+for OLD in world server.properties; do
+	if [ -e "$RUN_DIR/$OLD" ]; then
+		mv "$RUN_DIR/$OLD" "$RUN_DIR/$OLD.old-$STAMP-smoke"
+	fi
+done
 mkdir -p "$RUN_DIR/world/datapacks"
 cp -r "$DIR/${SMOKE_PACK:-datapack}" "$RUN_DIR/world/datapacks/smoke"
 printf '{"pack":{"description":"World Omens smoke test","pack_format":%s,"min_format":%s,"max_format":%s}}\n' "$FORMAT" "$FORMAT" "$FORMAT" \

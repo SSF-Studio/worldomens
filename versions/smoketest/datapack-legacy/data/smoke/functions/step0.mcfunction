@@ -38,6 +38,8 @@ worldomens summon tidecaller ~6 ~3 ~9
 worldomens summon gravedigger ~9 ~3 ~9
 worldomens summon burrower ~0 ~3 ~12
 worldomens summon sand_pharaoh ~3 ~3 ~12
+worldomens summon bog_hag ~6 ~3 ~12
+worldomens summon soul_warden ~9 ~3 ~12
 setblock ~ ~20 ~ minecraft:iron_ore
 loot spawn ~ ~22 ~ mine ~ ~20 ~ minecraft:diamond_pickaxe{worldomens_item:"starfall_pickaxe"}
 schedule function smoke:step1 40t
