@@ -22,7 +22,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- New hand-built models in a blockier, more detailed style, with parts that glow in the dark on Minecraft 1.21.2 and later, for The Bog Hag, The Soul Warden, the Frost Yeti, the Magma Colossus, the Mimic Sack, the Void Stalker, the Harvest Spirit, the Nomad Merchant, the Horde Warlord, the Spectral Captain, the Piglin Warchief, the Tidecaller, The Gravedigger, The Burrower and The Sand Pharaoh.
+- New models in a blockier, more detailed style, with parts that glow in the dark on Minecraft 1.21.2 and later, for The Bog Hag, The Soul Warden, the Frost Yeti, the Magma Colossus, the Mimic Sack, the Void Stalker, the Harvest Spirit, the Nomad Merchant, the Horde Warlord, the Spectral Captain, the Piglin Warchief, the Tidecaller, The Gravedigger, The Burrower and The Sand Pharaoh.
 
 ### Fixed
 
