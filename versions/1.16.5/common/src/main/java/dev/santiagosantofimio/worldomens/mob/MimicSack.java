@@ -30,7 +30,7 @@ public final class MimicSack {
 			(level, pos, language, summoner) -> spawn(level, pos, language));
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.GOLD_BLOCK, "mimic_sack", 0.8f).outline(0xFFD700));
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.GOLD_BLOCK, "mimic_sack", 0.6f).big().tall(17.0f).outline(0xFFD700));
 	private static final DustParticleOptions GOLD_DUST = Particles.dust(0xFFD700, 1.2f);
 
 	private MimicSack() {

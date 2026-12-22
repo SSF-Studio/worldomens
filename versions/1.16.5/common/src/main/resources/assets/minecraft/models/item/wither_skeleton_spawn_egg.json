@@ -3,6 +3,12 @@
 	"overrides": [
 		{
 			"predicate": {
+				"custom_model_data": 2248625
+			},
+			"model": "worldomens:item/soul_warden"
+		},
+		{
+			"predicate": {
 				"custom_model_data": 4069166
 			},
 			"model": "worldomens:item/blood_moon_lord"

@@ -7,7 +7,14 @@
 				"when": "worldomens:blood_moon_lord",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/blood_moon_lord"
+					"model": "worldomens:item/blood_moon_lord_spawn_egg"
+				}
+			},
+			{
+				"when": "worldomens:soul_warden",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/soul_warden_spawn_egg"
 				}
 			}
 		],

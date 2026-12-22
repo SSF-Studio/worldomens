@@ -15,6 +15,14 @@ loom {
 	accessWidenerPath = file('src/main/resources/worldomens.accesswidener')
 }
 
+def cleanTestWorld = tasks.register("cleanTestWorld", Delete) {
+	delete layout.buildDirectory.dir("run/gameTest/world")
+}
+
+tasks.named("runGameTest") {
+	dependsOn cleanTestWorld
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings loom.officialMojangMappings()

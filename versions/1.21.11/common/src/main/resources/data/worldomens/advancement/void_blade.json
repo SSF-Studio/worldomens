@@ -1,0 +1,43 @@
+{
+	"parent": "worldomens:defeat_void_stalker",
+	"display": {
+		"icon": {
+			"id": "minecraft:netherite_sword",
+			"components": {
+				"minecraft:custom_model_data": {
+					"strings": [
+						"worldomens:void_blade"
+					]
+				}
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.void_blade.title",
+			"fallback": "Behind You"
+		},
+		"description": {
+			"translate": "advancements.worldomens.void_blade.description",
+			"fallback": "Get the Void Blade"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:netherite_sword",
+						"predicates": {
+							"minecraft:custom_data": {
+								"worldomens_item": "void_blade"
+							}
+						}
+					}
+				]
+			}
+		}
+	}
+}

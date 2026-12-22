@@ -11,19 +11,27 @@ import dev.santiagosantofimio.worldomens.event.EventRegistry;
 import dev.santiagosantofimio.worldomens.event.EventScores;
 import dev.santiagosantofimio.worldomens.event.WorldEvent;
 import dev.santiagosantofimio.worldomens.event.impl.AssaultEvent;
+import dev.santiagosantofimio.worldomens.event.impl.BogHauntEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DeepTremorEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DrownedTideEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
+import dev.santiagosantofimio.worldomens.event.impl.MeteorShowerEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
+import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
 import dev.santiagosantofimio.worldomens.event.impl.SandstormEvent;
+import dev.santiagosantofimio.worldomens.event.impl.SoulTempestEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.item.EventItems;
+import dev.santiagosantofimio.worldomens.mob.BogHag;
 import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
+import dev.santiagosantofimio.worldomens.mob.HarvestSpirit;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
 import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
+import dev.santiagosantofimio.worldomens.mob.SoulWarden;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
+import dev.santiagosantofimio.worldomens.mob.VoidStalker;
 import dev.santiagosantofimio.worldomens.util.Advancements;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -34,9 +42,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -49,24 +60,26 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Pillager;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.entity.raid.Raid;
-import net.minecraft.world.entity.monster.Pillager;
-import dev.santiagosantofimio.worldomens.event.impl.MeteorShowerEvent;
-import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
+import net.minecraft.world.phys.Vec3;
 
 public class NewEventsGameTests implements FabricGameTest {
 	private static final String MOCK_PLAYER_NAME = "test-mock-player";
@@ -426,6 +439,196 @@ public class NewEventsGameTests implements FabricGameTest {
 		});
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "creature_relics", timeoutTicks = 100)
+	public void creatureRelicsDropAndWork(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		Mob caller = Tidecaller.spawn(level, helper.absolutePos(new BlockPos(5, 1, 5)), "en_us", 100.0);
+		Tidecaller.dropLoot(level, caller, player, 1.0);
+		Creature.remove(caller);
+		Mob stalker = VoidStalker.spawn(level, helper.absolutePos(new BlockPos(5, 1, 5)), "en_us");
+		VoidStalker.dropLoot(level, stalker, player, 0.0, 1.0);
+		Creature.remove(stalker);
+		Allay spirit = HarvestSpirit.spawn(level, helper.absolutePos(new BlockPos(5, 2, 5)), "en_us", player);
+		HarvestSpirit.leaveSeed(level, spirit, player, 1.0);
+		Creature.remove(spirit);
+		Checks.equal(helper, countSpecial(helper, EventItems.TIDE_STAFF), 1, "staffs dropped");
+		Checks.equal(helper, countSpecial(helper, EventItems.VOID_BLADE), 1, "blades dropped");
+		Checks.equal(helper, countSpecial(helper, EventItems.HARVEST_WAND), 1, "wands dropped");
+
+		Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 1, 1));
+		zombie.setBaby(false);
+		zombie.setNoAi(true);
+		float before = zombie.getHealth();
+		ItemStack staff = useRelic(helper, player, EventItems.TIDE_STAFF, InteractionResult.SUCCESS);
+		helper.assertTrue(zombie.getHealth() < before && zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "the wave did not hurt and slow the monster");
+		helper.assertTrue(zombie.getDeltaMovement().x > 0.5, "the wave did not push the monster away");
+		helper.assertTrue(player.getCooldowns().isOnCooldown(staff.getItem()), "the staff has no cooldown");
+
+		player.lookAt(EntityAnchorArgument.Anchor.EYES, player.position().add(-5.0, 1.5, 0.0));
+		useRelic(helper, player, EventItems.VOID_BLADE, InteractionResult.FAIL);
+		zombie.setDeltaMovement(Vec3.ZERO);
+		zombie.setYRot(90.0f);
+		zombie.setYHeadRot(90.0f);
+		player.lookAt(EntityAnchorArgument.Anchor.EYES, zombie.getBoundingBox().getCenter());
+		useRelic(helper, player, EventItems.VOID_BLADE, InteractionResult.SUCCESS);
+		helper.assertTrue(player.getX() > zombie.getX(), "the blade did not carry the player behind the monster");
+
+		useRelic(helper, player, EventItems.NOMAD_LANTERN, InteractionResult.SUCCESS);
+		helper.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION) && player.hasEffect(MobEffects.MOVEMENT_SPEED), "the lantern gave no light");
+
+		useRelic(helper, player, EventItems.HARVEST_WAND, InteractionResult.FAIL);
+		BlockPos crop = player.blockPosition().relative(Direction.NORTH);
+		level.setBlockAndUpdate(crop.below(), Blocks.FARMLAND.defaultBlockState());
+		level.setBlockAndUpdate(crop, Blocks.WHEAT.defaultBlockState());
+		useRelic(helper, player, EventItems.HARVEST_WAND, InteractionResult.SUCCESS);
+		helper.assertTrue(((CropBlock) Blocks.WHEAT).isMaxAge(level.getBlockState(crop)), "the wand did not ripen the wheat");
+		zombie.discard();
+		remove(player);
+		helper.succeed();
+	}
+
+	private static ItemStack useRelic(GameTestHelper helper, ServerPlayer player, EventItems.EventItem relic, InteractionResult expected) {
+		ItemStack stack = relic.create("en_us", 1);
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		InteractionResult result = UseItemCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND).getResult();
+		helper.assertTrue(result == expected, relic.id() + " returned " + result);
+		return stack;
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "bog_hag", timeoutTicks = 100)
+	public void bogHagPoisonsSpawnsSlimesAndDropsItsLadle(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(BogHauntEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(BogHauntEvent.ID));
+		Mob hag = BogHag.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 200.0);
+
+		helper.assertTrue(hag != null && BogHag.is(hag), "no bog hag");
+		helper.assertTrue(Math.abs(hag.getMaxHealth() - 200.0f) < 1e-3, "hag health " + hag.getMaxHealth());
+		helper.assertTrue(hag.getMainHandItem().isEmpty() && hag.getOffhandItem().isEmpty(), "the hag holds something");
+		helper.assertTrue(hag.hasEffect(MobEffects.INVISIBILITY), "the hag's witch is visible");
+		helper.assertFalse(Creature.parts(hag).isEmpty(), "the hag has no model");
+		hag.setTarget(player);
+		BogHag.brew(level, hag);
+		helper.assertTrue(player.hasEffect(MobEffects.POISON), "the brew did not poison the player");
+		helper.assertTrue(!level.getEntitiesOfClass(Slime.class, hag.getBoundingBox().inflate(24.0), slime -> slime.getTags().contains(BogHauntEvent.MOB_TAG)).isEmpty(), "the brew called no slimes");
+		player.removeAllEffects();
+		hag.hurt(level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			Checks.equal(helper, countSpecial(helper, EventItems.HAG_LADLE), 1, "ladles dropped");
+			helper.assertTrue(count(helper, Items.SLIME_BALL) >= 8, "not enough slime from the hag");
+			helper.assertTrue(Advancements.has(player, "defeat_bog_hag"), "no advancement for the hag");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			ItemStack ladle = EventItems.HAG_LADLE.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, ladle);
+			float before = zombie.getHealth();
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND).getResult();
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the ladle did nothing");
+			helper.assertTrue(player.hasEffect(MobEffects.REGENERATION), "no regeneration for the player");
+			helper.assertTrue(zombie.hasEffect(MobEffects.WEAKNESS) && zombie.getHealth() < before, "the monster was not hurt and weakened");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(ladle.getItem()), "the ladle has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "bog_haunt", timeoutTicks = 400)
+	public void bogHauntStartsInTheSwampAtNightOnly(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
+		level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		BogHauntEvent haunt = (BogHauntEvent) event(BogHauntEvent.ID);
+		helper.assertTrue(haunt.isAvailable(level), "not available in the overworld");
+		helper.assertTrue(Math.abs(haunt.settings().getDouble("bossHealth") - 200.0) < 1e-3, "default boss health");
+		level.setDayTime(2000);
+		helper.runAfterDelay(10, () -> {
+			helper.assertFalse(level.isNight(), "still night");
+			helper.assertFalse(haunt.canStart(level), "the haunting started by day");
+			level.setDayTime(15000);
+			helper.runAfterDelay(10, () -> {
+				helper.assertTrue(level.isNight(), "still day");
+				helper.assertTrue(haunt.canStart(level) == BogHauntEvent.isSwamp(level, player.blockPosition()), "the haunting at night does not follow the biome");
+				level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(spawnMobs, level.getServer());
+				remove(player);
+				helper.succeed();
+			});
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "soul_warden", timeoutTicks = 100)
+	public void soulWardenDrainsLifeAndDropsItsLantern(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(SoulTempestEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(SoulTempestEvent.ID));
+		Mob warden = SoulWarden.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 220.0);
+
+		helper.assertTrue(warden != null && SoulWarden.is(warden), "no soul warden");
+		helper.assertTrue(Math.abs(warden.getMaxHealth() - 220.0f) < 1e-3, "warden health " + warden.getMaxHealth());
+		helper.assertTrue(warden.getMainHandItem().isEmpty() && warden.getOffhandItem().isEmpty(), "the warden holds something");
+		helper.assertTrue(warden.hasEffect(MobEffects.INVISIBILITY), "the warden's skeleton is visible");
+		helper.assertFalse(Creature.parts(warden).isEmpty(), "the warden has no model");
+		warden.setHealth(100.0f);
+		SoulWarden.drain(level, warden);
+		helper.assertTrue(warden.getHealth() > 100.0f, "the warden did not heal");
+		player.removeAllEffects();
+		warden.hurt(level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			Checks.equal(helper, countSpecial(helper, EventItems.WARDEN_LANTERN), 1, "lanterns dropped");
+			helper.assertTrue(count(helper, Items.QUARTZ) >= 10, "not enough quartz from the warden");
+			helper.assertTrue(Advancements.has(player, "defeat_soul_warden"), "no advancement for the warden");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			ItemStack lantern = EventItems.WARDEN_LANTERN.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, lantern);
+			float before = zombie.getHealth();
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND).getResult();
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the lantern did nothing");
+			helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SPEED), "no speed for the player");
+			helper.assertTrue(zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && zombie.hasEffect(MobEffects.GLOWING) && zombie.getHealth() < before, "the monster was not hurt, slowed and marked");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(lantern.getItem()), "the lantern has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "soul_tempest", timeoutTicks = 100)
+	public void soulTempestIsOnlyForTheNether(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		SoulTempestEvent tempest = (SoulTempestEvent) event(SoulTempestEvent.ID);
+		helper.assertTrue(Math.abs(tempest.settings().getDouble("bossHealth") - 220.0) < 1e-3, "default boss health");
+		helper.assertFalse(tempest.isAvailable(level), "available outside the nether");
+		helper.assertFalse(tempest.canStart(level) && !SoulTempestEvent.isValley(level, player.blockPosition()), "started outside the valley");
+		remove(player);
+		helper.succeed();
+	}
+
+
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "village_siege", timeoutTicks = 3000)
 	public void villageSiegeNeedsVillagersAndKeepsThemAlive(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
@@ -668,6 +871,48 @@ public class NewEventsGameTests implements FabricGameTest {
 		helper.succeed();
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "meteor_restart", timeoutTicks = 3000)
+	public void meteorLaunchCapSurvivesARestart(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		helper.getLevel().setDayTime(18000);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		List<ChunkPos> forced = forceArea(level, player.chunkPosition(), 4);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("shootingStarInterval", 1);
+		settings.addProperty("impactChance", 1.0);
+		settings.addProperty("impactsPerPlayer", 1);
+		Runnable restore = override(MeteorShowerEvent.ID, settings);
+		boolean[] started = {false};
+		helper.onEachTick(() -> {
+			if (!started[0]) {
+				boolean ready = true;
+				for (ChunkPos chunk : forced) {
+					ready &= level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(), player.getBlockY(), chunk.getMiddleBlockZ()));
+				}
+				if (ready) {
+					EventManager.start(level, event(MeteorShowerEvent.ID));
+					started[0] = true;
+				}
+				return;
+			}
+			ActiveEvent active = EventManager.active(level);
+			if (active == null || MeteorShowerEvent.launchedBy(active, player.getUUID()) == 0) {
+				return;
+			}
+			ActiveEvent restored = restart(active);
+			EventManager.stop(level);
+			restore.run();
+			for (ChunkPos chunk : forced) {
+				level.setChunkForced(chunk.x, chunk.z, false);
+			}
+			UUID id = player.getUUID();
+			remove(player);
+			helper.assertTrue(MeteorShowerEvent.launchedBy(restored, id) == 1, "the launched count was lost on restart: " + MeteorShowerEvent.launchedBy(restored, id));
+			helper.succeed();
+		});
+	}
+
 	private static ActiveEvent restart(ActiveEvent active) {
 		return ActiveEvent.CODEC.parse(NbtOps.INSTANCE,
 				ActiveEvent.CODEC.encodeStart(NbtOps.INSTANCE, active).getOrThrow(false, message -> {
@@ -715,8 +960,15 @@ public class NewEventsGameTests implements FabricGameTest {
 		return EventRegistry.get(id);
 	}
 
+	private static void clearSky(ServerLevel level) {
+		level.setWeatherParameters(24000, 0, false, false);
+		level.setRainLevel(0.0f);
+		level.setThunderLevel(0.0f);
+	}
+
 	private static void reset(ServerLevel level) {
 		EventManager.stop(level);
+		clearSky(level);
 		WorldOmensData.get(level).setPlan(null);
 		for (ServerPlayer leftover : new ArrayList<>(level.getServer().getPlayerList().getPlayers())) {
 			if (leftover.getScoreboardName().equals(MOCK_PLAYER_NAME)) {

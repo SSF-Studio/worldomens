@@ -38,7 +38,7 @@ public final class NomadMerchant {
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
 	public static final String LLAMA_TAG = WorldOmensMod.MOD_ID + ".caravan_llama";
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.BARREL, "nomad_merchant", 1.0f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.BARREL, "nomad_merchant", 1.0f).big().tall(30.0f));
 	private static final float PRICE_GROWTH = 0.05f;
 	private static final double FACE_PLAYER_RANGE = 8.0;
 	private static final Map<WanderingTrader, Integer> TRADES = new WeakHashMap<>();
@@ -85,7 +85,14 @@ public final class NomadMerchant {
 			new Relic(EventItems.TIDECALLERS_CONCH, 8),
 			new Relic(EventItems.GRAVEDIGGERS_SHOVEL, 8),
 			new Relic(EventItems.BURROWERS_PICK, 8),
-			new Relic(EventItems.PHARAOHS_SCEPTER, 8));
+			new Relic(EventItems.PHARAOHS_SCEPTER, 8),
+			new Relic(EventItems.HAG_LADLE, 8),
+			new Relic(EventItems.WARDEN_LANTERN, 8),
+			new Relic(EventItems.TIDE_STAFF, 8),
+			new Relic(EventItems.VOID_BLADE, 8),
+			new Relic(EventItems.HARVEST_WAND, 6));
+
+	private static final Relic OWN_LANTERN = new Relic(EventItems.NOMAD_LANTERN, 6);
 
 	private record Purchase(Item crop, int count) {
 	}
@@ -220,6 +227,7 @@ public final class NomadMerchant {
 		for (Relic relic : pick(RELICS, 2, random)) {
 			offers.add(new MerchantOffer(EventItems.sealCost(relic.seals()), relic.item().create(language, 1), 1, 1, 0.0f));
 		}
+		offers.add(new MerchantOffer(EventItems.sealCost(OWN_LANTERN.seals()), OWN_LANTERN.item().create(language, 1), 1, 1, 0.0f));
 		Purchase purchase = HARVEST_PURCHASES.get(random.nextInt(HARVEST_PURCHASES.size()));
 		offers.add(new MerchantOffer(new ItemCost(purchase.crop(), purchase.count()), new ItemStack(Items.EMERALD), 8, 1, PRICE_GROWTH));
 		return offers;

@@ -16,6 +16,14 @@ fabricApi {
 	}
 }
 
+def cleanTestWorld = tasks.register("cleanTestWorld", Delete) {
+	delete layout.buildDirectory.dir("run/gameTest/world")
+}
+
+tasks.named("runGameTest") {
+	dependsOn cleanTestWorld
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

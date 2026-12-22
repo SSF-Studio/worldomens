@@ -32,6 +32,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -63,6 +64,7 @@ import net.minecraft.world.phys.Vec3;
 public final class MeteorShowerEvent implements WorldEvent {
 	public static final String ID = "meteor_shower";
 	private static final String METEOR_TAG = WorldOmensMod.MOD_ID + ".meteor";
+	private static final String LAUNCHED = "launched";
 
 	private static final long LATEST_START = 18000;
 
@@ -252,10 +254,10 @@ public final class MeteorShowerEvent implements WorldEvent {
 			if (player.isSpectator() || random.nextDouble() >= starChance) {
 				continue;
 			}
-			int launched = state.launched.getOrDefault(player.getUUID(), 0);
+			int launched = launchedBy(active, player.getUUID());
 			if (launched < impactCap && state.falling.size() < MAX_FALLING && random.nextDouble() < impactChance
 					&& launchMeteor(level, player, state, pickKind(settings, random))) {
-				state.launched.put(player.getUUID(), launched + 1);
+				recordLaunch(active, player.getUUID(), launched + 1);
 			} else if (state.streaks.size() < MAX_STREAKS) {
 				state.streaks.add(Streak.near(player, level, random));
 			}
@@ -774,6 +776,16 @@ public final class MeteorShowerEvent implements WorldEvent {
 		}
 	}
 
+	public static int launchedBy(ActiveEvent active, UUID id) {
+		return active.data().getCompound(LAUNCHED).getInt(id.toString());
+	}
+
+	private static void recordLaunch(ActiveEvent active, UUID id, int count) {
+		CompoundTag launched = active.data().getCompound(LAUNCHED);
+		launched.putInt(id.toString(), count);
+		active.data().put(LAUNCHED, launched);
+	}
+
 	public static int landedCount(ActiveEvent active) {
 		return active.state(ShowerState::new).landed;
 	}
@@ -781,7 +793,6 @@ public final class MeteorShowerEvent implements WorldEvent {
 	private static final class ShowerState {
 		private final List<Meteor> falling = new ArrayList<>();
 		private final List<Streak> streaks = new ArrayList<>();
-		private final Map<UUID, Integer> launched = new HashMap<>();
 		private final List<Site> sites = new ArrayList<>();
 		private final List<MagmaCube> meteorites = new ArrayList<>();
 		private int landed;

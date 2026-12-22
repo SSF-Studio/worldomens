@@ -64,7 +64,7 @@ Cómo funcionan sin mod en el cliente: un mob vanilla invisible pone el movimien
 
 Cada criatura tiene su **huevo generador**: el huevo vanilla de su mob base, que al usarlo sobre un bloque saca la criatura de verdad, a cualquier hora y sin su evento. También se pueden invocar con `/worldomens summon <criatura>`. Una criatura invocada no pertenece a ningún evento: se queda hasta que la derrotan, con sus habilidades, su barra de jefe y su botín. Al mercader y al espíritu de la cosecha, que no reciben daño, se les puede quitar golpeándolos en creativo.
 
-Ids: `blood_moon_lord`, `blood_eye`, `mimic_sack`, `living_meteorite`, `storm_spirit`, `harvest_spirit`, `nomad_merchant`, `horde_warlord`, `spectral_captain`, `magma_colossus`, `void_stalker`, `eclipse_wraith`, `frost_yeti`, `piglin_warchief`, `tidecaller`, `gravedigger`. Los huevos se dan con `/worldomens give <jugadores> <criatura>_spawn_egg`.
+Ids: `blood_moon_lord`, `blood_eye`, `mimic_sack`, `living_meteorite`, `storm_spirit`, `harvest_spirit`, `nomad_merchant`, `horde_warlord`, `spectral_captain`, `magma_colossus`, `void_stalker`, `eclipse_wraith`, `frost_yeti`, `piglin_warchief`, `tidecaller`, `gravedigger`, `burrower`, `sand_pharaoh`, `bog_hag`, `soul_warden`. Los huevos se dan con `/worldomens give <jugadores> <criatura>_spawn_egg`.
 
 ### Pestaña de creativo
 
@@ -91,9 +91,17 @@ En un jugador (o si un jugador instala el mod en su cliente) aparece la pestaña
 | **Hacha del Caudillo piglin** | El Caudillo piglin | Arma. Úsala para ganar Absorción y Resistencia al fuego (cada 60 s). |
 | **Caracola del Invocamareas** | El Invocamareas | Úsala para ganar Poder del canal, Gracia del delfín y Respiración acuática (cada 90 s). |
 | **Pala del Sepulturero** | El Sepulturero | Arma. Úsala para empujar a los no muertos cercanos y dar Regeneración a los jugadores de alrededor (cada 45 s). |
+| **Pico del Socavador** | El Socavador | Úsalo para provocar un pulso sísmico: daña y marca a los monstruos cercanos y da Prisa (cada 40 s). |
+| **Cetro del Faraón** | El Faraón de Arena | Úsalo para un espejismo: tú y tus aliados cercanos os volvéis invisibles y rápidos, y los monstruos os pierden de vista (cada 50 s). |
+| **Cucharón de la Bruja** | La Bruja del Fango | Remueve el caldero: los monstruos cercanos se hieren y se debilitan, y tú y tus aliados cercanos os regeneráis (cada 45 s). |
+| **Farol del Guardián** | El Guardián de Almas | Álzalo para soltar un pulso de almas: los monstruos cercanos se hieren, se frenan y se marcan, y tú y tus aliados cercanos corréis más rápido (cada 45 s). |
+| **Báculo de las Mareas** | El Invocamareas | Levanta una ola: los monstruos cercanos se hieren, salen empujados y se frenan, y apaga el fuego que llevéis encima tú y tus aliados cercanos (cada 40 s). |
+| **Cuchilla del Vacío** | Rara, de los acechadores del vacío | Apunta a un monstruo y úsala para aparecer justo detrás de él (cada 20 s). |
+| **Vara de la Cosecha** | Rara, junto a las semillas del espíritu de la cosecha | Agítala para que maduren los cultivos que te rodean, tantas veces como quieras (cada 90 s). |
+| **Farol del Nómada** | El mercader nómada lo cambia siempre por 6 sellos | Enciéndelo para ver en la oscuridad y caminar más rápido, tú y tus aliados cercanos (cada 120 s). |
 | **Sello de evento** | Participar en un evento | Moneda: los mercaderes nómadas la cambian por reliquias. |
 
-El mercader nómada vende algunos de estos ítems por esmeraldas, otras rarezas vanilla y, por sellos de evento, dos reliquias al azar: Guadaña de sangre, Pico estelar, Hacha del caudillo, Sable del capitán, Martillo del coloso, Hacha del Caudillo piglin, Caracola del Invocamareas o Pala del Sepulturero.
+El mercader nómada vende algunos de estos ítems por esmeraldas, otras rarezas vanilla y, por sellos de evento, dos reliquias al azar: Guadaña de sangre, Pico estelar, Hacha del caudillo, Sable del capitán, Martillo del coloso, Hacha del Caudillo piglin, Caracola del Invocamareas, Pala del Sepulturero, Pico del Socavador, Cetro del Faraón, Cucharón de la Bruja, Farol del Guardián, Báculo de las Mareas, Cuchilla del Vacío o Vara de la Cosecha. Además lleva siempre un Farol del Nómada, que cuesta seis sellos.
 
 Son ítems vanilla con nombre, descripción y efectos propios: funcionan en cualquier cliente. Con el resource pack opcional tienen además su propio aspecto: su propio icono, que las armas y herramientas también muestran en la mano, como las vanilla.
 
@@ -184,10 +192,10 @@ Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.
 | `/worldomens almanac` | Entrega un libro con eventos vividos, jefes derrotados y reliquias conseguidas. Las entradas pendientes muestran una pista. También funciona `almanaque` con cualquiera de los tres comandos principales. Si el inventario está lleno, el libro cae a tus pies. |
 | `/eventos encargo [id]` | Durante la caravana, muestra encargos o entrega materiales cerca del mercader. Ids: `wheat` (48 de trigo), `iron` (12 lingotes), `rotten_flesh` (64 de carne podrida). Cada entrega da un sello; máximo dos por jugador y evento. También funciona `/worldomens contract`. |
 | `/worldomens reload` | Recarga la configuración sin reiniciar. |
-| `/worldomens give <jugadores> <ítem> [cantidad]` | Da ítems del mod: `meteorite_fragment`, `lucky_nugget`, `bloody_tear`, `blood_scythe`, `starfall_pickaxe`, `bottled_lightning`, `golden_seed`, `warlord_axe`, `captains_cutlass`, `magma_heart`, `colossus_hammer`, `unstable_pearl`, `eclipse_shard`, `frostfang`, `warchiefs_cleaver`, `tidecallers_conch`, `gravediggers_shovel`, `burrowers_pick`, `pharaohs_scepter`, `event_seal`, y los huevos `<criatura>_spawn_egg`. |
+| `/worldomens give <jugadores> <ítem> [cantidad]` | Da ítems del mod: `meteorite_fragment`, `lucky_nugget`, `bloody_tear`, `blood_scythe`, `starfall_pickaxe`, `bottled_lightning`, `golden_seed`, `warlord_axe`, `captains_cutlass`, `magma_heart`, `colossus_hammer`, `unstable_pearl`, `eclipse_shard`, `frostfang`, `warchiefs_cleaver`, `tidecallers_conch`, `gravediggers_shovel`, `burrowers_pick`, `pharaohs_scepter`, `hag_ladle`, `warden_lantern`, `tide_staff`, `void_blade`, `harvest_wand`, `nomad_lantern`, `event_seal`, y los huevos `<criatura>_spawn_egg`. |
 | `/worldomens summon <criatura> [posición]` | Invoca una criatura donde estás (o en la posición), fuera de su evento. |
 
-Ids: `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `merchant_caravan`, `horde`, `treasure_hunt`, `eruption` (solo en el Nether), `void_storm` (solo en el End), `eclipse`, `blizzard` (solo si hay un jugador en un bioma nevado), `firefly_night`, `aurora_night`, `fishing_festival`, `piglin_warband` (solo en el Nether), `drowned_tide` (en la costa), `village_siege` (cerca de aldeanos), `deep_tremor` (con un jugador bajo tierra), `sandstorm` (de día, en un desierto o en tierras baldías) y `pillager_expedition` (de día, en una llanura o un bosque, lejos de aldeas). Para probar la luna de sangre, la horda, los meteoritos, la marea, el asedio o la aurora, usa antes `/time set night`.
+Ids: `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `merchant_caravan`, `horde`, `treasure_hunt`, `eruption` (solo en el Nether), `void_storm` (solo en el End), `eclipse`, `blizzard` (solo si hay un jugador en un bioma nevado), `firefly_night`, `aurora_night`, `fishing_festival`, `piglin_warband` (solo en el Nether), `drowned_tide` (en la costa), `village_siege` (cerca de aldeanos), `deep_tremor` (con un jugador bajo tierra), `sandstorm` (de día, en un desierto o en tierras baldías) `pillager_expedition` (de día, en una llanura o un bosque, lejos de aldeas) `bog_haunt` (de noche, en un pantano o un manglar) y `soul_tempest` (solo en el Nether, en un valle de arenas de almas). Para probar la luna de sangre, la horda, los meteoritos, la marea, el asedio o la aurora, usa antes `/time set night`.
 
 ## Cómo se eligen los eventos
 
@@ -249,6 +257,10 @@ En cada dimensión, cuando termina la espera global, se sortea el próximo event
 
 **Tormenta de arena** (`sandstorm`): `mobsPerPlayer` 4 · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 · `waveTimeout` 150 · `boss` true · `bossHealth` 190 · `relicChance` 0.35 · `rewardXp` 50 · `sandParticles` true (nube de arena que baja la visibilidad) · `leaveSeconds` 90 · `speedMinutes` 10.
 
+**Embrujo del pantano** (`bog_haunt`): `mobsPerPlayer` 4 · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 · `waveTimeout` 150 · `boss` true · `bossHealth` 200 · `relicChance` 0.35 · `rewardXp` 50 · `fogParticles` true (niebla verde) · `leaveSeconds` 90 · `jumpMinutes` 10. Peso 6, `cooldown` 6000 y `duration` 600.
+
+**Tormenta de almas** (`soul_tempest`): `mobsPerPlayer` 4 · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 · `waveTimeout` 150 · `boss` true · `bossHealth` 220 · `relicChance` 0.35 · `rewardXp` 50 · `soulParticles` true (almas y llamas azules) · `leaveSeconds` 90 · `fireMinutes` 10. Peso 5, `cooldown` 6000 y `duration` 600.
+
 **Expedición de saqueadores** (`pillager_expedition`): `mobsPerPlayer` 4 · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 · `waveTimeout` 150 · `boss` true (el capitán con su estandarte) · `bossHealth` 60 · `rewardXp` 50 · `strengthMinutes` 10. Peso 7, `cooldown` 6000 y `duration` 600.
 
 **Horda** (`horde`): `mobsPerPlayer` 4 (monstruos por jugador en la primera oleada) · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 (segundos entre oleadas) · `waveTimeout` 150 (tras este tiempo llega la siguiente oleada aunque queden monstruos) · `warlord` true · `warlordHealth` 150 · `axeChance` 0.35 · `rewardXp` 50. La duración es un máximo: termina al amanecer.
@@ -285,6 +297,8 @@ Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood mo
 - **Village Siege**: at night, when a player is in a village, three waves of undead march on it, led by The Gravedigger. Villagers and golems near players take no harm, and winning gives Hero of the Village.
 - **Deep Tremor**: when a player is deep underground, three waves of cave creatures come out of the rock, led by The Burrower. Small cave-ins drop natural stone from the ceiling (never chests, ores or anything with a block entity) and winning gives Haste.
 - **Sandstorm**: by day, when a player is in a desert or badlands, a cloud of sand cuts the visibility and three waves of husks, pillagers and vindicators come over the dunes, led by The Sand Pharaoh. Winning gives Speed.
+- **Bog Haunting**: at night, when a player is in a swamp or mangrove swamp, a green fog creeps in and three waves of zombies, slimes, spiders and witches come out of the mire, led by The Bog Hag, who poisons everyone near her and calls small slimes. Winning gives Jump Boost.
+- **Soul Tempest**: in the Nether, when a player is in a Soul Sand Valley, souls and blue flames rise from the ground and three waves of skeletons, wither skeletons and blazes come over the sand, led by The Soul Warden, who drains the life of everyone near him. Soul sand and soul soil are never touched. Winning gives Fire Resistance.
 - **Pillager Expedition**: by day, when a player stands on the surface of a plains or forest biome away from villages, three waves of pillagers, vindicators and ravagers march in, led by a captain with a banner. No real raid starts and no blocks are touched. Winning gives Strength.
 - **Convergence**: any event can come as a convergence (8% by default): half as long again, with double points and seals.
 

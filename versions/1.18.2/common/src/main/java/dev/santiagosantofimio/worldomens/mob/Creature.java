@@ -37,37 +37,50 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.Item;
 
 public final class Creature {
+	private static final float MODEL_CENTER = 8.0f;
 	public static final String PART_TAG = WorldOmensMod.MOD_ID + ".creature_part";
 	public static final String SUMMONED_TAG = WorldOmensMod.MOD_ID + ".summoned";
 	private static final double BOSS_BAR_DISTANCE = 64.0;
 
-	public record Part(Item base, String modelId, float scale, float offsetY, boolean fullBright, int glowColor, boolean doubleSize, Motion motion) {
+	public record Part(Item base, String modelId, float scale, float offsetY, boolean fullBright, int glowColor, boolean doubleSize, float top, Motion motion) {
 		public static Part of(Item base, String modelId, float scale) {
-			return new Part(base, modelId, scale, 0.0f, false, -1, false, Motion.NONE);
+			return new Part(base, modelId, scale, 0.0f, false, -1, false, 0.5f, Motion.NONE);
 		}
 
 		public Part above(float offsetY) {
-			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, top, motion);
 		}
 
 		public Part bright() {
-			return new Part(base, modelId, scale, offsetY, true, glowColor, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, true, glowColor, doubleSize, top, motion);
 		}
 
 		public Part outline(int rgb) {
-			return new Part(base, modelId, scale, offsetY, fullBright, rgb, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, rgb, doubleSize, top, motion);
 		}
 
 		public Part big() {
-			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, true, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, true, 1.0f, motion);
 		}
 
 		public Part moving(Motion motion) {
-			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, top, motion);
 		}
 
 		public float height() {
 			return doubleSize ? scale * 2.0f : scale;
+		}
+
+		public Part tall(float modelTop) {
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, (modelTop - MODEL_CENTER) / 16.0f, motion);
+		}
+
+		public float lift(Mob mob) {
+			return doubleSize ? Math.max(0.0f, scale - mob.getBbHeight() / 2.0f) : 0.0f;
+		}
+
+		public float nameHeight(Mob mob) {
+			return offsetY + lift(mob) + scale * top;
 		}
 	}
 
@@ -219,7 +232,7 @@ public final class Creature {
 			stand.addTag(MODEL_TAG_PREFIX + part.modelId());
 			level.addFreshEntity(stand);
 			stands.add(stand);
-			top = Math.max(top, part.offsetY() + part.height() / 2.0f);
+			top = Math.max(top, part.nameHeight(mob));
 		}
 		if (mob.getCustomName() != null) {
 			ArmorStand label = marker(level, mob);
@@ -233,7 +246,7 @@ public final class Creature {
 			}
 		}
 		PART_STANDS.put(mob, stands);
-		LABEL_HEIGHT.put(mob, top + 0.25f);
+		LABEL_HEIGHT.put(mob, top + 0.45f);
 		follow(mob, 0L);
 	}
 
@@ -296,7 +309,7 @@ public final class Creature {
 					continue;
 				}
 				float bob = part.motion() != Motion.NONE ? Mth.sin(phase) * 0.12f : 0.0f;
-				y = middle + part.offsetY() + bob - HEAD_CENTER;
+				y = middle + part.offsetY() + part.lift(mob) + bob - HEAD_CENTER;
 			}
 			stand.moveTo(mob.getX(), y, mob.getZ(), mob.getYRot(), 0.0f);
 			stand.setYHeadRot(mob.getYRot());

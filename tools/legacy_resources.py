@@ -10,10 +10,10 @@ PART_SCALES = {
     "blood_moon_lord": 1.7,
     "blood_moon_lord_crown": 1.0,
     "blood_eye": 1.0,
-    "mimic_sack": 0.8,
+    "mimic_sack": 0.6,
     "living_meteorite": 1.1,
     "storm_spirit": 1.3,
-    "harvest_spirit": 0.9,
+    "harvest_spirit": 0.6,
     "nomad_merchant": 1.0,
     "horde_warlord": 1.45,
     "spectral_captain": 1.05,
@@ -26,6 +26,8 @@ PART_SCALES = {
     "gravedigger": 1.45,
     "burrower": 1.2,
     "sand_pharaoh": 1.45,
+    "bog_hag": 1.45,
+    "soul_warden": 1.45,
 }
 HEAD_ITEM_SCALE = 0.625
 
@@ -92,7 +94,10 @@ def convert_items(modern, client, out, version, swaps):
             model_id = strip_namespace(case["when"])
             number = model_number(model_id)
             assert numbers.setdefault(number, model_id) == model_id, "two models share the number %d" % number
-            overrides.setdefault(legacy_item, {})[number] = first_model(case["model"])
+            model = first_model(case["model"])
+            if item.endswith("_spawn_egg") and model.endswith("_spawn_egg"):
+                model = model[:-len("_spawn_egg")]
+            overrides.setdefault(legacy_item, {})[number] = model
     jar = zipfile.ZipFile(client)
     for item, cases in overrides.items():
         try:
@@ -195,6 +200,11 @@ def main():
         shutil.rmtree(out)
     shutil.copytree(modern, out, ignore=shutil.ignore_patterns("items", "advancement", "fabric.mod.json"))
     items = convert_items(modern, client, out, version, swaps)
+    for kind in ("models", "textures"):
+        folder = os.path.join(out, "assets", MOD_ID, kind, "item")
+        for name in os.listdir(folder):
+            if "_spawn_egg." in name:
+                os.remove(os.path.join(folder, name))
     advancements = convert_advancements(modern, out, version, swaps)
     if version == "1.20":
         shutil.rmtree(os.path.join(out, "META-INF"), ignore_errors=True)

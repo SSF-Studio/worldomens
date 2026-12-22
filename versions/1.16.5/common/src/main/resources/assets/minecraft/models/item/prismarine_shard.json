@@ -9,6 +9,12 @@
 				"custom_model_data": 1745574
 			},
 			"model": "worldomens:item/eclipse_shard"
+		},
+		{
+			"predicate": {
+				"custom_model_data": 6461847
+			},
+			"model": "worldomens:item/tide_staff"
 		}
 	]
 }

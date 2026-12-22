@@ -15,10 +15,14 @@ import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
 import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
+import dev.santiagosantofimio.worldomens.mob.BogHag;
 import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
+import dev.santiagosantofimio.worldomens.mob.SoulWarden;
 import dev.santiagosantofimio.worldomens.event.impl.DeepTremorEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
+import dev.santiagosantofimio.worldomens.event.impl.BogHauntEvent;
 import dev.santiagosantofimio.worldomens.event.impl.SandstormEvent;
+import dev.santiagosantofimio.worldomens.event.impl.SoulTempestEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.event.impl.BloodMoonEvent;
 import dev.santiagosantofimio.worldomens.event.impl.EclipseEvent;
@@ -31,6 +35,7 @@ import dev.santiagosantofimio.worldomens.event.impl.ThunderstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.TreasureHuntEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VoidStormEvent;
 import dev.santiagosantofimio.worldomens.i18n.Lang;
+import dev.santiagosantofimio.worldomens.item.CreatureRelics;
 import dev.santiagosantofimio.worldomens.item.EventItems;
 import dev.santiagosantofimio.worldomens.mob.BloodEye;
 import dev.santiagosantofimio.worldomens.mob.BloodMoonLord;
@@ -81,10 +86,12 @@ public final class WorldOmensMod {
 		EventRegistry.register(new DeepTremorEvent());
 		EventRegistry.register(new SandstormEvent());
 		EventRegistry.register(new PillagerExpeditionEvent());
+		EventRegistry.register(new BogHauntEvent());
+		EventRegistry.register(new SoulTempestEvent());
 
 		Creature.registerKinds(BloodMoonLord.KIND, BloodEye.KIND, MimicSack.KIND, LivingMeteorite.KIND, StormSpirit.KIND,
 				HarvestSpirit.KIND, NomadMerchant.KIND, HordeWarlord.KIND, SpectralCaptain.KIND, MagmaColossus.KIND, VoidStalker.KIND,
-				EclipseWraith.KIND, FrostYeti.KIND, PiglinWarchief.KIND, Tidecaller.KIND, Gravedigger.KIND, Burrower.KIND, SandPharaoh.KIND);
+				EclipseWraith.KIND, FrostYeti.KIND, PiglinWarchief.KIND, Tidecaller.KIND, Gravedigger.KIND, Burrower.KIND, SandPharaoh.KIND, BogHag.KIND, SoulWarden.KIND);
 
 		ModConfig.load();
 		Lang.load();
@@ -95,6 +102,7 @@ public final class WorldOmensMod {
 			event.registerHooks();
 		}
 		EventItems.registerHooks();
+		CreatureRelics.registerHooks();
 		Hooks.END_LEVEL_TICK.register(EventManager::onLevelTick);
 		Hooks.PLAYER_JOIN.register(EventManager::onPlayerEnteredLevel);
 		Hooks.PLAYER_LEAVE.register(EventManager::onPlayerLeft);

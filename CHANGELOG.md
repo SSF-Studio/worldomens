@@ -4,6 +4,32 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.6.0] - 2026-12-22
+
+### Added
+
+- **Bog Haunting** (`bog_haunt`, overworld, at night, with a player in a swamp or mangrove swamp): a green fog (`fogParticles`) creeps over the swamp and three waves of zombies, slimes, spiders and witches come out of it, led by The Bog Hag (200 health, `bossHealth`), a witch with her own model who poisons and slows everyone near her and calls small slimes. It ends at dawn, or when everyone has left the swamp for `leaveSeconds`. Winning gives Jump Boost (`jumpMinutes`, 10 by default), points, event seals and the new advancements Fog of the Fen, Stew's Done and Bubble, Bubble. Nothing is destroyed.
+- **Hag's Ladle**, the relic of the Bog Hag: using it stirs a cloud that hurts and weakens nearby monsters and gives you and nearby players Regeneration. Nomad merchants trade it for seals.
+- **Soul Tempest** (`soul_tempest`, Nether, with a player in a Soul Sand Valley): souls and blue flames (`soulParticles`) rise from the valley and three waves of skeletons, wither skeletons and blazes come over the sand, led by The Soul Warden (220 health, `bossHealth`), a wither skeleton with his own model who drains the life of every player within range and heals himself with it. It ends when everyone has left the valley for `leaveSeconds`. Winning gives Fire Resistance (`fireMinutes`, 10 by default), points, event seals and the new advancements Hush of the Valley, Warden Unlit and Light for the Lost. Nothing is destroyed.
+- **Warden's Lantern**, the relic of the Soul Warden: raising it releases a pulse of souls that hurts, slows and marks nearby monsters and gives you and nearby players Speed. Nomad merchants trade it for seals.
+- Four relics that creatures already carried in their hands are now real items, each with its own power, advancement and Almanac entry:
+  - **Tide Staff**, from the Tidecaller (`relicChance`): a wave that hurts, throws back and slows nearby monsters and puts out the fire on you and nearby players.
+  - **Void Blade**, a rare drop from void stalkers (`bladeChance`, 0.08 by default): aim at a monster and appear right behind it.
+  - **Harvest Wand**, left now and then by the harvest spirit together with a golden seed (`wandChance`, 0.1 by default): ripens the crops around you without being used up.
+  - **Nomad's Lantern**, always on offer at the nomad merchant for six event seals: Night Vision and Speed for you and nearby players.
+- The Omen Almanac lists the new events, bosses and relics.
+- On Minecraft 1.21.5 and later the spawn eggs of the mod's creatures are egg-shaped like the vanilla ones, each with the face of its creature, instead of showing the creature model. Older versions keep the model.
+
+### Changed
+
+- New hand-built models in a blockier, more detailed style, with parts that glow in the dark on Minecraft 1.21.2 and later, for The Bog Hag, The Soul Warden, the Frost Yeti, the Magma Colossus, the Mimic Sack, the Void Stalker, the Harvest Spirit, the Nomad Merchant, the Horde Warlord, the Spectral Captain, the Piglin Warchief, the Tidecaller, The Gravedigger, The Burrower and The Sand Pharaoh.
+
+### Fixed
+
+- The Meteor Shower remembers how many meteors it has launched at each player in the saved event data, so restarting the world or server in the middle of the event no longer resets the per-player limit (`impactsPerPlayer`).
+- Large creature models stand on the ground instead of sinking into it, and their name floats above the model instead of crossing it.
+- The Sand Pharaoh faces the way he walks.
+
 ## [2.5.0] - 2026-12-19
 
 A new event for the open country and two fixes for events that run across a restart or near the edge of the loaded area.

@@ -35,7 +35,7 @@ public final class Burrower {
 			.boss(BossEvent.BossBarColor.YELLOW, ChatFormatting.GOLD);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.COBBLED_DEEPSLATE, "burrower", 1.2f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.COBBLED_DEEPSLATE, "burrower", 1.2f).big().tall(19.0f));
 	private static final int QUAKE_SECONDS = 12;
 	private static final double QUAKE_RANGE = 6.0;
 	private static final float QUAKE_DAMAGE = 5.0f;

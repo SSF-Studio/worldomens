@@ -35,7 +35,7 @@ public final class Gravedigger {
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
 	public static final String RAISED_TAG = TAG + ".raised";
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.MOSSY_COBBLESTONE, "gravedigger", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.MOSSY_COBBLESTONE, "gravedigger", 1.45f).big().tall(30.0f));
 	private static final int RAISE_SECONDS = 15;
 	private static final int RAISED_PER_CALL = 2;
 	private static final int RAISED_LIMIT = 4;

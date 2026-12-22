@@ -83,6 +83,8 @@ def inspect_version(version, reference):
     for folder, extension in (("models", "json"), ("textures", "png")):
         relative = RESOURCE / "assets/worldomens" / folder
         for file in sorted(files_under(reference / relative, extension)):
+            if "resource_format" in differences and Path(file).stem.endswith("_spawn_egg"):
+                continue
             if not (source / relative / file).is_file():
                 gaps.append(f"{version.name}: falta {relative / file}")
 

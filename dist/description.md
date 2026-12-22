@@ -1,6 +1,6 @@
 # World Omens
 
-World Omens brings twenty-one random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
+World Omens brings twenty-three random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
 
 ## Events
 
@@ -21,6 +21,8 @@ World Omens brings twenty-one random events to your Minecraft world, each with i
 - **Village Siege:** At night, three waves of undead march on a village you are standing in, and The Gravedigger leads the last one, raising more dead as it fights. Villagers and iron golems near you take no harm, and winning earns you Hero of the Village. It ends at dawn.
 - **Deep Tremor:** Deep underground, three waves of cave creatures burst out of the rock while small cave-ins rain down around you. The Burrower leads the last wave and shakes the ground. Winning gives you Haste.
 - **Sandstorm:** By day in a desert or badlands, a cloud of sand cuts your sight and three waves of husks and raiders come over the dunes. The Sand Pharaoh leads the last one and blinds you with sand. Winning gives you Speed.
+- **Bog Haunting:** At night in a swamp or mangrove swamp, a green fog creeps in and three waves of zombies, slimes, spiders and witches come out of it. The Bog Hag leads the last one, poisoning and slowing everyone near her and calling small slimes. Winning gives you Jump Boost. It ends at dawn.
+- **Soul Tempest (Nether):** Souls and blue flames rise from a Soul Sand Valley and three waves of skeletons, wither skeletons and blazes come over the sand. The Soul Warden leads the last one and drains your life to heal himself. Winning gives you Fire Resistance.
 - **Aurora Night:** A calm, clear night with colored curtains of light high in the sky. You get Night Vision outdoors and a little experience at dawn. No monsters, no boss.
 - **Pillager Expedition:** By day on a plains, meadow or forest surface, away from villages, three waves of pillagers and vindicators march in, with ravagers in the last one. A captain with a banner leads them. It is not a real raid and gives no Bad Omen. Winning gives you Strength.
 - **Blizzard:** Snow and wind in snowy biomes. Stay under a roof, by a fire or in leather, or you freeze. The Frost Yeti's roar chills everyone near it.
@@ -30,7 +32,7 @@ Now and then an event comes as a **Convergence**: half as long again, with doubl
 
 ## Creatures and rewards
 
-Meet eighteen creatures with their own 3D models, eleven of them bosses. Defeat them to earn unique gear:
+Meet twenty creatures with their own 3D models, thirteen of them bosses. Defeat them to earn unique gear:
 
 - **Blood Scythe:** Heals you as you hit.
 - **Starfall Pickaxe:** Smelts ores as you mine them.
@@ -47,6 +49,12 @@ Meet eighteen creatures with their own 3D models, eleven of them bosses. Defeat 
 - **Gravedigger's Shovel:** Drives back nearby undead and gives Regeneration to you and nearby players.
 - **Burrower's Pick:** A seismic pulse that hurts and marks nearby monsters and gives Haste to nearby players.
 - **Pharaoh's Scepter:** A mirage that makes you and nearby players invisible and fast, and makes chasing monsters lose track.
+- **Hag's Ladle:** Stirs a cloud that hurts and weakens nearby monsters and gives you and nearby players Regeneration.
+- **Warden's Lantern:** A pulse of souls that hurts, slows and marks nearby monsters and gives you and nearby players Speed.
+- **Tide Staff:** Raises a wave that hurts, throws back and slows nearby monsters and puts out the fire on you and nearby players.
+- **Void Blade:** Aim at a monster and appear right behind it.
+- **Harvest Wand:** Ripens the crops around you, as many times as you like.
+- **Nomad's Lantern:** Night Vision and Speed for you and nearby players. The Nomad Merchant always sells it for Event Seals.
 
 Every event also awards points. The best players are announced at the end, and everyone who took part earns Event Seals, which Nomad Merchants trade for their strongest relics.
 

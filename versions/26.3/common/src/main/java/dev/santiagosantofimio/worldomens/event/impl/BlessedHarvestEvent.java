@@ -77,6 +77,7 @@ public final class BlessedHarvestEvent implements WorldEvent {
 		json.addProperty("maxSpirits", 6);
 		json.addProperty("seedInterval", 90);
 		json.addProperty("seedsPerPlayer", 3);
+		json.addProperty("wandChance", 0.1);
 		return json;
 	}
 
@@ -236,7 +237,7 @@ public final class BlessedHarvestEvent implements WorldEvent {
 			state.secondsToSeed.put(id, seconds - 1);
 			return;
 		}
-		HarvestSpirit.leaveSeed(level, spirit, friend);
+		HarvestSpirit.leaveSeed(level, spirit, friend, settings.getDouble("wandChance"));
 		state.seedsGiven.put(id, given + 1);
 		state.secondsToSeed.put(id, interval);
 		friend.sendSystemMessage(Lang.component(friend, "mob.harvest_spirit.seed").withStyle(ChatFormatting.GREEN), true);

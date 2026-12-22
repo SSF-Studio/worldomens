@@ -38,7 +38,7 @@ public final class HordeWarlord {
 			.boss(BossEvent.BossBarColor.WHITE, ChatFormatting.GOLD);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.CHISELED_POLISHED_BLACKSTONE, "horde_warlord", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.CHISELED_POLISHED_BLACKSTONE, "horde_warlord", 1.45f).big().tall(31.0f));
 	private static final int WAR_CRY_SECONDS = 15;
 	private static final double WAR_CRY_RANGE = 16.0;
 	private static final int WAR_CRY_TICKS = 160;

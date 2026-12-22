@@ -30,7 +30,7 @@ public final class VoidStalker {
 			.acting(VoidStalker::act);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.CRYING_OBSIDIAN, "void_stalker", 1.05f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.CRYING_OBSIDIAN, "void_stalker", 1.05f).big().tall(31.0f));
 	private static final int BLINK_SECONDS = 6;
 	private static final double MIN_BLINK_DISTANCE = 4.0;
 	private static final double MAX_BLINK_DISTANCE = 32.0;
@@ -76,7 +76,7 @@ public final class VoidStalker {
 		}
 	}
 
-	public static boolean blinkBehind(ServerLevel level, Mob stalker, LivingEntity target) {
+	public static boolean blinkBehind(ServerLevel level, LivingEntity stalker, LivingEntity target) {
 		Vec3 facing = target.getLookAngle().multiply(1.0, 0.0, 1.0).normalize();
 		Vec3 behind = target.position().subtract(facing.scale(BEHIND_TARGET));
 		BlockPos spot = MobSpawning.spotInColumn(level, EntityType.VINDICATOR, Mth.floor(behind.x), Mth.floor(behind.z),
@@ -91,10 +91,13 @@ public final class VoidStalker {
 		return true;
 	}
 
-	public static void dropLoot(ServerLevel level, Mob stalker, ServerPlayer killer, double pearlChance) {
+	public static void dropLoot(ServerLevel level, Mob stalker, ServerPlayer killer, double pearlChance, double bladeChance) {
 		Vec3 at = stalker.position().add(0.0, 0.5, 0.0);
 		if (level.getRandom().nextDouble() < pearlChance) {
 			Drops.spawn(level, at, EventItems.UNSTABLE_PEARL.create(Lang.language(killer), 1));
+		}
+		if (level.getRandom().nextDouble() < bladeChance) {
+			Drops.spawn(level, at, EventItems.VOID_BLADE.create(Lang.language(killer), 1));
 		}
 		Entities.awardExperience(level, at, XP_REWARD);
 	}

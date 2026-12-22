@@ -1,3 +1,3 @@
-say [smoke] start fishing_festival
-execute in minecraft:overworld run worldomens start fishing_festival
+say [smoke] start firefly_night
+execute in minecraft:overworld run worldomens start firefly_night
 schedule function smoke:step29 40t

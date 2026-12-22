@@ -26,7 +26,7 @@ public final class HarvestSpirit {
 			.acting(HarvestSpirit::follow);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.HAY_BLOCK, "harvest_spirit", 0.9f).bright()
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.HAY_BLOCK, "harvest_spirit", 0.6f).big().tall(27.0f).bright()
 			.moving(Creature.Motion.FLOAT));
 	private static final String FRIEND_TAG = WorldOmensMod.MOD_ID + ".friend:";
 	private static final double SPEED = 0.35;
@@ -100,8 +100,11 @@ public final class HarvestSpirit {
 		spirit.setYHeadRot(yaw);
 	}
 
-	public static void leaveSeed(ServerLevel level, Parrot spirit, ServerPlayer friend) {
+	public static void leaveSeed(ServerLevel level, Parrot spirit, ServerPlayer friend, double wandChance) {
 		Drops.spawn(level, friend.position().add(0.0, 0.5, 0.0), EventItems.GOLDEN_SEED.create(Lang.language(friend), 1));
+		if (level.getRandom().nextDouble() < wandChance) {
+			Drops.spawn(level, friend.position().add(0.0, 0.5, 0.0), EventItems.HARVEST_WAND.create(Lang.language(friend), 1));
+		}
 		level.sendParticles(ParticleTypes.HAPPY_VILLAGER, spirit.getX(), spirit.getY() + 0.5, spirit.getZ(), 20, 0.5, 0.5, 0.5, 0.0);
 		level.playSound(null, friend.getX(), friend.getY(), friend.getZ(), SoundEvents.NOTE_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0f, 1.3f);
 	}

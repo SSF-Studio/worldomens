@@ -1,3 +1,3 @@
-say [smoke] start piglin_warband
-execute in minecraft:the_nether run worldomens start piglin_warband
+say [smoke] start fishing_festival
+execute in minecraft:overworld run worldomens start fishing_festival
 schedule function smoke:step31 40t

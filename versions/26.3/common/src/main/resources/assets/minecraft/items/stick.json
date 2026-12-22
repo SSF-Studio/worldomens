@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:hag_ladle",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/hag_ladle"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:item/stick"
+		}
+	}
+}

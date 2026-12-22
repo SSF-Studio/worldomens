@@ -1,0 +1,39 @@
+{
+	"parent": "worldomens:trade_with_caravan",
+	"display": {
+		"icon": {
+			"id": "minecraft:glowstone_dust",
+			"components": {
+				"minecraft:custom_model_data": 4977078
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.nomad_lantern.title",
+			"fallback": "Light for the Road"
+		},
+		"description": {
+			"translate": "advancements.worldomens.nomad_lantern.description",
+			"fallback": "Get the Nomad's Lantern"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:glowstone_dust",
+						"predicates": {
+							"minecraft:custom_data": {
+								"worldomens_item": "nomad_lantern"
+							}
+						}
+					}
+				]
+			}
+		}
+	}
+}

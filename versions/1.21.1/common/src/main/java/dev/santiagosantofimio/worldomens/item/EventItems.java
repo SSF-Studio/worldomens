@@ -165,6 +165,48 @@ public final class EventItems {
 				.build());
 	}));
 
+	public static final int STIR_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem HAG_LADLE = register(new EventItem("hag_ladle", Items.STICK, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+	}));
+
+	public static final int SOUL_PULSE_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem WARDEN_LANTERN = register(new EventItem("warden_lantern", Items.BLAZE_ROD, Rarity.EPIC, false, stack -> {
+	}));
+
+	public static final int SURGE_COOLDOWN_SECONDS = 40;
+
+	public static final EventItem TIDE_STAFF = register(new EventItem("tide_staff", Items.PRISMARINE_SHARD, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 5.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+	}));
+
+	public static final int SHADOW_STEP_COOLDOWN_SECONDS = 20;
+
+	public static final EventItem VOID_BLADE = register(new EventItem("void_blade", Items.NETHERITE_SWORD, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 7.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+	}));
+
+	public static final int BOUNTY_COOLDOWN_SECONDS = 90;
+
+	public static final EventItem HARVEST_WAND = register(new EventItem("harvest_wand", Items.IRON_HOE, Rarity.EPIC, false, stack -> {
+	}));
+
+	public static final int WAYLIGHT_COOLDOWN_SECONDS = 120;
+
+	public static final EventItem NOMAD_LANTERN = register(new EventItem("nomad_lantern", Items.GLOWSTONE_DUST, Rarity.EPIC, false, stack -> {
+	}));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

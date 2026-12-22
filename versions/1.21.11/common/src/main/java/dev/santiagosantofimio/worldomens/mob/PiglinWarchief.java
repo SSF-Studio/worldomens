@@ -36,7 +36,7 @@ public final class PiglinWarchief {
 			.boss(BossEvent.BossBarColor.YELLOW, ChatFormatting.GOLD);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.GILDED_BLACKSTONE, "piglin_warchief", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.GILDED_BLACKSTONE, "piglin_warchief", 1.45f).big().tall(32.0f));
 	private static final String REINFORCED_TAG = TAG + ".reinforced";
 	private static final int ROAR_SECONDS = 14;
 	private static final double ROAR_RANGE = 16.0;

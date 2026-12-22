@@ -7,7 +7,7 @@
 				"when": "worldomens:mimic_sack",
 				"model": {
 					"type": "minecraft:model",
-					"model": "worldomens:item/mimic_sack"
+					"model": "worldomens:item/mimic_sack_spawn_egg"
 				}
 			}
 		],

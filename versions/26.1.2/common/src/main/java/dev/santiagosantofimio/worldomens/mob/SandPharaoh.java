@@ -36,7 +36,7 @@ public final class SandPharaoh {
 			.boss(BossEvent.BossBarColor.WHITE, ChatFormatting.YELLOW);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.CHISELED_SANDSTONE, "sand_pharaoh", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.CHISELED_SANDSTONE, "sand_pharaoh", 1.45f).big().tall(30.0f));
 	private static final int BLAST_SECONDS = 14;
 	private static final double BLAST_RANGE = 8.0;
 	private static final float BLAST_DAMAGE = 3.0f;

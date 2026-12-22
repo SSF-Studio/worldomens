@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:block/soul_soil",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 2248625
+			},
+			"model": "worldomens:item/soul_warden"
+		}
+	]
+}
