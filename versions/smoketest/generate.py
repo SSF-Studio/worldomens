@@ -29,12 +29,17 @@ steps = []
 steps.append(["say [smoke] start", "forceload add ~-32 ~-32 ~32 ~32", "worldomens list", "worldomens status", "worldomens help", "worldomens help firefly_night",
               "worldomens help blood_moon", "worldomens help piglin_warband", "worldomens ranking", "worldomens contract",
               "worldomens stats", "worldomens preset", "worldomens preset calm", "worldomens preset epic", "worldomens preset normal", "omens status",
-              "worldomens give @s warchiefs_cleaver", "worldomens give @s tidecallers_conch", "worldomens give @s gravediggers_shovel", "worldomens give @s burrowers_pick", "worldomens give @s pharaohs_scepter", "worldomens give @s tide_staff", "worldomens give @s void_blade", "worldomens give @s harvest_wand", "worldomens give @s nomad_lantern",
               "time set night"]
              + [f"worldomens summon {k} ~{(i % 4) * 3} ~3 ~{(i // 4) * 3}" for i, k in enumerate(kinds)]
              + ["setblock ~ ~20 ~ minecraft:iron_ore", f"loot spawn ~ ~22 ~ mine ~ ~20 ~ {pickaxe}"])
 steps.append(['execute if entity @e[type=item,nbt={Item:{id:"minecraft:iron_ingot"}}] run say [smoke] loot hook ok',
               "kill @e[type=!player]", "say [smoke] killed creatures"])
+relics = ["blood_scythe", "starfall_pickaxe", "warlord_axe", "captains_cutlass", "colossus_hammer", "warchiefs_cleaver", "tidecallers_conch",
+          "gravediggers_shovel", "burrowers_pick", "pharaohs_scepter", "hag_ladle", "warden_lantern", "tide_staff", "void_blade", "harvest_wand", "nomad_lantern"]
+offer = '{tag:{worldomens_item:"%s"}}' if legacy else '{components:{"minecraft:custom_data":{worldomens_item:"%s"}}}'
+steps.append([f"worldomens summon nomad_merchant ~{(i % 10) * 2} ~3 ~{(i // 10) * 2}" for i in range(100)])
+steps.append(["execute unless entity @e[nbt={Offers:{Recipes:[{sell:" + offer % relic + "}]}}] run say [smoke] missing " + relic for relic in relics]
+             + ["kill @e[type=!player]", "say [smoke] checked relics"])
 for event, dim in events:
     steps.append([f"say [smoke] start {event}", f"execute in minecraft:{dim} run worldomens start {event}"])
     steps.append([f"execute in minecraft:{dim} run worldomens status", f"execute in minecraft:{dim} run worldomens help", f"execute in minecraft:{dim} run worldomens ranking", f"execute in minecraft:{dim} run worldomens stop",

@@ -20,7 +20,7 @@ printf 'online-mode=false\nspawn-protection=0\nfunction-permission-level=4\npaus
 LOG=$(mktemp)
 "$@" > "$LOG" 2>&1
 grep -E "\[smoke\]|worldomens|World Omens|Exception|ERROR|at dev\.santiago" "$LOG" | grep -vE "yggdrasil|minecraftservices|Failed to load properties|eula" | head -150
-if grep -qE "\[smoke\] done" "$LOG" && grep -qE "\[smoke\] loot hook ok" "$LOG" && ! grep -E "Exception|/ERROR\]" "$LOG" | grep -vqE "yggdrasil|minecraftservices|Failed to load properties|UnknownHost|Cache miss|kqueue|Only supported on OSX|AppenderLoggingException|maxThreads"; then
+if grep -qE "\[smoke\] done" "$LOG" && grep -qE "\[smoke\] loot hook ok" "$LOG" && grep -qE "\[smoke\] checked relics" "$LOG" && ! grep -qE "\[smoke\] missing" "$LOG" && ! grep -E "Exception|/ERROR\]" "$LOG" | grep -vqE "yggdrasil|minecraftservices|Failed to load properties|UnknownHost|Cache miss|kqueue|Only supported on OSX|AppenderLoggingException|maxThreads"; then
 	echo "SMOKE TEST PASSED"; rm "$LOG"; exit 0
 fi
 echo "SMOKE TEST FAILED (full log: $LOG)"; exit 1

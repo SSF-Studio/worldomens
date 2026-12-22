@@ -1,3 +1,3 @@
-say [smoke] start aurora_night
-execute in minecraft:overworld run worldomens start aurora_night
+say [smoke] start sandstorm
+execute in minecraft:overworld run worldomens start sandstorm
 schedule function smoke:step41 40t

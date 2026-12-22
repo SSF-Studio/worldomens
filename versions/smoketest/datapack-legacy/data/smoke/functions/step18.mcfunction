@@ -1,3 +1,3 @@
-say [smoke] start eruption
-execute in minecraft:the_nether run worldomens start eruption
+say [smoke] start treasure_hunt
+execute in minecraft:overworld run worldomens start treasure_hunt
 schedule function smoke:step19 40t

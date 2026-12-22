@@ -1,3 +1,3 @@
-say [smoke] start soul_tempest
-execute in minecraft:the_nether run worldomens start soul_tempest
+say [smoke] start bog_haunt
+execute in minecraft:overworld run worldomens start bog_haunt
 schedule function smoke:step47 40t

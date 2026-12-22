@@ -1,6 +1,6 @@
-execute in minecraft:the_nether run worldomens status
-execute in minecraft:the_nether run worldomens help
-execute in minecraft:the_nether run worldomens ranking
-execute in minecraft:the_nether run worldomens stop
-say [smoke] stopped eruption
+execute in minecraft:overworld run worldomens status
+execute in minecraft:overworld run worldomens help
+execute in minecraft:overworld run worldomens ranking
+execute in minecraft:overworld run worldomens stop
+say [smoke] stopped treasure_hunt
 schedule function smoke:step20 40t
