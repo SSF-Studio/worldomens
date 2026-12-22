@@ -1,14 +1,14 @@
 modLoader = "javafml"
 loaderVersion = "[47,)"
 license = "MIT"
-issueTrackerURL = "https://github.com/santiagosantofimio/worldomens/issues"
+issueTrackerURL = "https://github.com/SSF-Studio/worldomens/issues"
 
 [[mods]]
 modId = "worldomens"
 version = "${version}"
 displayName = "World Omens"
-authors = "Santiago Santofimio"
-displayURL = "https://github.com/santiagosantofimio/worldomens"
+authors = "SSF Studio"
+displayURL = "https://github.com/SSF-Studio/worldomens"
 logoFile = "assets/worldomens/icon.png"
 description = '''
 Random world events for servers, with their own creatures and bosses: blood moons, meteor showers, hordes, treasure hunts, Nether eruptions and more. Server-side only: vanilla clients can join.
