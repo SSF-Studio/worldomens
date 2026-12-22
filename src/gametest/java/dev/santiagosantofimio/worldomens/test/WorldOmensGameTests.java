@@ -596,19 +596,18 @@ public class WorldOmensGameTests {
 	public void helpCommandExplainsActiveAndNamedEvents(GameTestHelper helper) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
 		ServerLevel level = helper.getLevel();
 		reset(level);
-		var commands = level.getServer().getCommands();
 		var source = level.getServer().createCommandSourceStack();
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos help", source), 0, "help without active event");
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos ranking", source), 0, "ranking without active event");
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos help unknown_event", source), 0, "unknown event help");
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos help firefly_night", source), 1, "named event help");
+		helper.assertValueEqual(TestCommands.execute("eventos help", source), 0, "help without active event");
+		helper.assertValueEqual(TestCommands.execute("eventos ranking", source), 0, "ranking without active event");
+		helper.assertValueEqual(TestCommands.execute("eventos help unknown_event", source), 0, "unknown event help");
+		helper.assertValueEqual(TestCommands.execute("eventos help firefly_night", source), 1, "named event help");
 		ServerPlayer player = player(helper, new BlockPos(1, 1, 1), "es_es");
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos help firefly_night", player.createCommandSourceStack()), 1, "survival player help");
+		helper.assertValueEqual(TestCommands.execute("eventos help firefly_night", player.createCommandSourceStack()), 1, "survival player help");
 		helper.assertTrue(EventManager.start(level, event(FireflyNightEvent.ID)), "firefly event failed to start");
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos help", source), 1, "active event help");
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos ranking", player.createCommandSourceStack()), 0, "empty ranking");
+		helper.assertValueEqual(TestCommands.execute("eventos help", source), 1, "active event help");
+		helper.assertValueEqual(TestCommands.execute("eventos ranking", player.createCommandSourceStack()), 0, "empty ranking");
 		EventManager.score(player, FireflyNightEvent.ID, 4);
-		helper.assertValueEqual(commands.getDispatcher().execute("eventos ranking", player.createCommandSourceStack()), 1, "ranking with player score");
+		helper.assertValueEqual(TestCommands.execute("eventos ranking", player.createCommandSourceStack()), 1, "ranking with player score");
 		helper.assertValueEqual(EventScores.ranking(EventManager.active(level)).get(0).points(), 4, "player ranking points");
 		EventManager.stop(level);
 		remove(player);
@@ -1370,14 +1369,18 @@ public class WorldOmensGameTests {
 		helper.assertTrue(FrostYeti.roar(level, yeti) >= 1, "the roar reached nobody");
 		helper.assertTrue(player.getTicksFrozen() >= 100 && player.hasEffect(MobEffects.SLOWNESS), "the roar did not chill the player");
 
-		Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(6, 4, 1));
+		var spider = helper.spawnWithNoFreeWill(EntityTypes.SPIDER, new BlockPos(6, 4, 1));
+		BlizzardEvent.frostbite(spider);
+		helper.assertTrue(spider.getTicksFrozen() > 0 && spider.hasEffect(MobEffects.SLOWNESS), "Frostfang did not chill");
+		Zombie zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(6, 4, 3));
 		BlizzardEvent.frostbite(zombie);
-		helper.assertTrue(zombie.getTicksFrozen() > 0 && zombie.hasEffect(MobEffects.SLOWNESS), "Frostfang did not chill");
+		helper.assertTrue(zombie.hasEffect(MobEffects.SLOWNESS), "Frostfang did not slow an undead");
 
 		EventManager.stop(level);
 		helper.runAfterDelay(2, () -> {
 			helper.assertTrue(yeti.isRemoved(), "the yeti stayed after the blizzard");
 			helper.assertFalse(level.getServer().getWeatherData().isRaining(), "the blizzard left the snow");
+			spider.discard();
 			zombie.discard();
 			remove(player);
 			helper.succeed();
@@ -1424,6 +1427,7 @@ public class WorldOmensGameTests {
 				helper.setBlock(new BlockPos(1, y, 7), Blocks.STONE);
 			}
 			player.setYRot(0.0f);
+			player.setYHeadRot(0.0f);
 			player.setXRot(0.0f);
 			double from = player.getZ();
 			player.setItemInHand(InteractionHand.MAIN_HAND, EventItems.UNSTABLE_PEARL.create("en_us", 2));

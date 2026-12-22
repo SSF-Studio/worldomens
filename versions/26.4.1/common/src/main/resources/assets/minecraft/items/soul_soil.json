@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:soul_warden",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/soul_warden"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:block/soul_soil"
+		}
+	}
+}

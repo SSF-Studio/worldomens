@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.6.1] - 2026-12-22
+
+### Added
+
+- Minecraft 26.4.1 on Fabric, NeoForge and Forge. NeoForge for 26.4.1 is still a beta. The content is the same as in 2.6.0.
+
+### Changed
+
+- 26.4.1 takes the place of 26.3 among the supported versions; 2.6.0 is the last release for 26.3. Minecraft 1.21.1 and older stay on 2.6.0, which does not have the bug fixed below.
+- On 26.4.1 Frostfang slows undead monsters but no longer freezes them, because Minecraft now makes every undead mob immune to freezing.
+
+### Fixed
+
+- Soul soil, mossy stone bricks, cobbled deepslate and chiseled sandstone showed the missing texture as items on Minecraft 1.21.11 and later.
+
 ## [2.6.0] - 2026-12-22
 
 ### Added

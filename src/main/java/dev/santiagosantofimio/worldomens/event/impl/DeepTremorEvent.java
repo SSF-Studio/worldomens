@@ -8,6 +8,7 @@ import dev.santiagosantofimio.worldomens.item.EventItems;
 import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.MobSpawning;
+import dev.santiagosantofimio.worldomens.util.BreakSounds;
 import dev.santiagosantofimio.worldomens.util.Protection;
 import java.util.ArrayList;
 import java.util.List;
@@ -175,7 +176,7 @@ public final class DeepTremorEvent extends AssaultEvent {
 			for (BlockPos pos : cluster) {
 				level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
 			}
-			level.playSound(null, ceiling, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, 1.5f, 0.5f);
+			level.playSound(null, ceiling, BreakSounds.of(SoundEvents.DEEPSLATE), SoundSource.BLOCKS, 1.5f, 0.5f);
 			return cluster.size();
 		}
 		return 0;
@@ -320,7 +321,7 @@ public final class DeepTremorEvent extends AssaultEvent {
 		for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, area, ally -> !ally.isSpectator())) {
 			ally.addEffect(new MobEffectInstance(MobEffects.HASTE, PULSE_HASTE_TICKS, 1));
 		}
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.DEEPSLATE_BREAK, SoundSource.PLAYERS, 2.0f, 0.5f);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), BreakSounds.of(SoundEvents.DEEPSLATE), SoundSource.PLAYERS, 2.0f, 0.5f);
 		player.sendSystemMessage(Lang.component(player, "item.burrowers_pick.pulse").withStyle(ChatFormatting.GOLD), true);
 	}
 

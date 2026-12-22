@@ -13,7 +13,7 @@
 		],
 		"fallback": {
 			"type": "minecraft:model",
-			"model": "minecraft:item/mossy_stone_bricks"
+			"model": "minecraft:block/mossy_stone_bricks"
 		}
 	}
 }

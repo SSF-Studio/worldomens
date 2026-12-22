@@ -2,6 +2,7 @@ package dev.santiagosantofimio.worldomens.mob;
 
 import dev.santiagosantofimio.worldomens.i18n.Lang;
 import dev.santiagosantofimio.worldomens.item.EventItems;
+import dev.santiagosantofimio.worldomens.util.BreakSounds;
 import dev.santiagosantofimio.worldomens.util.Drops;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -85,7 +86,7 @@ public final class SandPharaoh {
 
 	public static void sandBlast(ServerLevel level, Mob pharaoh) {
 		AABB area = pharaoh.getBoundingBox().inflate(BLAST_RANGE);
-		level.playSound(null, pharaoh.getX(), pharaoh.getY(), pharaoh.getZ(), SoundEvents.SAND_BREAK, SoundSource.HOSTILE, 3.0f, 0.5f);
+		level.playSound(null, pharaoh.getX(), pharaoh.getY(), pharaoh.getZ(), BreakSounds.of(SoundEvents.SAND), SoundSource.HOSTILE, 3.0f, 0.5f);
 		level.sendParticles(ParticleTypes.CLOUD, pharaoh.getX(), pharaoh.getY() + 1.0, pharaoh.getZ(), 80, BLAST_RANGE / 2, 0.8, BLAST_RANGE / 2, 0.08);
 		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area, player -> !player.isSpectator())) {
 			player.hurtServer(level, level.damageSources().mobAttack(pharaoh), BLAST_DAMAGE);

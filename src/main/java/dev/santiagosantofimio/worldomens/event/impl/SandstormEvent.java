@@ -8,6 +8,7 @@ import dev.santiagosantofimio.worldomens.item.EventItems;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.MobSpawning;
 import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
+import dev.santiagosantofimio.worldomens.util.BreakSounds;
 import dev.santiagosantofimio.worldomens.util.DayCycle;
 import java.util.List;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -16,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -83,7 +83,7 @@ public final class SandstormEvent extends AssaultEvent {
 
 	@Override
 	public Holder<SoundEvent> startSound() {
-		return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK);
+		return BreakSounds.holder(SoundEvents.SAND);
 	}
 
 	public static boolean isDesert(ServerLevel level, BlockPos pos) {
@@ -178,7 +178,7 @@ public final class SandstormEvent extends AssaultEvent {
 
 	@Override
 	protected SoundEvent bossSound() {
-		return SoundEvents.SAND_BREAK;
+		return BreakSounds.of(SoundEvents.SAND);
 	}
 
 	@Override
@@ -214,7 +214,7 @@ public final class SandstormEvent extends AssaultEvent {
 		for (Mob mob : level.getEntitiesOfClass(Mob.class, area, mob -> mob.isAlive() && mob instanceof Enemy && mob.getTarget() instanceof ServerPlayer target && allies.contains(target))) {
 			mob.setTarget(null);
 		}
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 2.0f, 0.6f);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), BreakSounds.of(SoundEvents.SAND), SoundSource.PLAYERS, 2.0f, 0.6f);
 		player.sendSystemMessage(Lang.component(player, "item.pharaohs_scepter.mirage").withStyle(ChatFormatting.YELLOW), true);
 	}
 
