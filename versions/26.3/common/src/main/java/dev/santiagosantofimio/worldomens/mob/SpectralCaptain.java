@@ -38,7 +38,7 @@ public final class SpectralCaptain {
 			.boss(BossEvent.BossBarColor.PURPLE, ChatFormatting.AQUA);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.SEA_LANTERN, "spectral_captain", 1.05f).big().bright()
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.SEA_LANTERN, "spectral_captain", 1.05f).big().tall(31.0f).bright()
 			.moving(Creature.Motion.FLOAT));
 	private static final int CANNON_SECONDS = 9;
 	private static final int CANNON_DELAY_TICKS = 40;

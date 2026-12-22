@@ -31,7 +31,7 @@ public final class FrostYeti {
 			.acting(FrostYeti::act)
 			.boss(BossEvent.BossBarColor.BLUE, ChatFormatting.AQUA);
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.PACKED_ICE, "frost_yeti", 1.4f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.PACKED_ICE, "frost_yeti", 1.4f).big().tall(23.0f));
 	private static final int ROAR_SECONDS = 8;
 	private static final double ROAR_RANGE = 8.0;
 	private static final int XP_REWARD = 120;

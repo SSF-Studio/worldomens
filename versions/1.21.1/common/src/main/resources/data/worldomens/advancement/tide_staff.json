@@ -1,0 +1,39 @@
+{
+	"parent": "worldomens:defeat_tidecaller",
+	"display": {
+		"icon": {
+			"id": "minecraft:prismarine_shard",
+			"components": {
+				"minecraft:custom_model_data": 6461847
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.tide_staff.title",
+			"fallback": "High Water"
+		},
+		"description": {
+			"translate": "advancements.worldomens.tide_staff.description",
+			"fallback": "Get the Tide Staff"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:prismarine_shard",
+						"predicates": {
+							"minecraft:custom_data": {
+								"worldomens_item": "tide_staff"
+							}
+						}
+					}
+				]
+			}
+		}
+	}
+}

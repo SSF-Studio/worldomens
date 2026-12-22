@@ -27,6 +27,25 @@ def face_corners(name, f, t):
     raise ValueError(name)
 
 
+def element_rotation(element):
+    rotation = element.get('rotation')
+    if not rotation:
+        return np.eye(3), np.zeros(3)
+    angle = math.radians(rotation['angle'])
+    c, s = math.cos(angle), math.sin(angle)
+    matrices = {
+        'x': [[1, 0, 0], [0, c, -s], [0, s, c]],
+        'y': [[c, 0, s], [0, 1, 0], [-s, 0, c]],
+        'z': [[c, -s, 0], [s, c, 0], [0, 0, 1]],
+    }
+    return np.array(matrices[rotation['axis']]), np.array(rotation['origin'], float)
+
+
+def face_shade(normal):
+    vertical = SHADE['up'] if normal[1] > 0 else SHADE['down']
+    return SHADE['east'] * normal[0] ** 2 + vertical * normal[1] ** 2 + SHADE['north'] * normal[2] ** 2
+
+
 def render(model, texture, yaw, pitch, scale, size=(640, 640)):
     tex = np.asarray(texture.convert('RGBA')).astype(float)
     th, tw = tex.shape[:2]
@@ -37,45 +56,35 @@ def render(model, texture, yaw, pitch, scale, size=(640, 640)):
     zbuf = np.full((H, W), -1e9)
     cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
     cp, sp = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
-
-    def view(p):
-        x, y, z = p[0] - 8, p[1] - 8, p[2] - 8
-        x, z = x * cy + z * sy, -x * sy + z * cy
-        y, z = y * cp - z * sp, y * sp + z * cp
-        return x, y, z
+    camera = np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
 
     for el in model['elements']:
-        f, t = el['from'], el['to']
+        turn, origin = element_rotation(el)
         for name, face in el.get('faces', {}).items():
-            n = FACE_NORMALS[name]
-            nv = view((n[0] + 8, n[1] + 8, n[2] + 8))
-            if nv[2] <= 1e-6:
+            normal = turn @ np.array(FACE_NORMALS[name], float)
+            if (camera @ normal)[2] <= 1e-6:
                 continue
             u0, v0, u1, v1 = face['uv']
-            corners = [view(c) for c in face_corners(name, f, t)]
-            a, b, d = np.array(corners[0]), np.array(corners[1]), np.array(corners[3])
-            span = max(np.linalg.norm(b - a), np.linalg.norm(d - a)) * scale
-            tex_span = max(abs(u1 - u0) * tw / 16, abs(v1 - v0) * th / 16)
-            steps = int(max(span, tex_span) * 1.5) + 2
-            s = (np.arange(steps) + 0.5) / steps
-            S, T = np.meshgrid(s, s)
-            P = a[None, None, :] + S[..., None] * (b - a)[None, None, :] + T[..., None] * (d - a)[None, None, :]
-            U = u0 + (u1 - u0) * S
-            V = v0 + (v1 - v0) * T
-            tx = np.clip((U / 16 * tw).astype(int), 0, tw - 1)
-            ty = np.clip((V / 16 * th).astype(int), 0, th - 1)
+            corners = [camera @ (turn @ (np.array(c, float) - origin) + origin - 8) for c in face_corners(name, el['from'], el['to'])]
+            a, b, d = corners[0], corners[1], corners[3]
+            across = int(max(np.linalg.norm(b - a) * scale, abs(u1 - u0) * tw / 16) * 1.5) + 2
+            down = int(max(np.linalg.norm(d - a) * scale, abs(v1 - v0) * th / 16) * 1.5) + 2
+            S, T = np.meshgrid((np.arange(across) + 0.5) / across, (np.arange(down) + 0.5) / down)
+            P = a + S[..., None] * (b - a) + T[..., None] * (d - a)
+            tx = np.clip(((u0 + (u1 - u0) * S) / 16 * tw).astype(int), 0, tw - 1)
+            ty = np.clip(((v0 + (v1 - v0) * T) / 16 * th).astype(int), 0, th - 1)
             col = tex[ty, tx]
-            sx = (W / 2 + P[..., 0] * scale).astype(int)
-            syy = (H / 2 - P[..., 1] * scale).astype(int)
+            X = (W / 2 + P[..., 0] * scale).astype(int)
+            Y = (H / 2 - P[..., 1] * scale).astype(int)
             depth = P[..., 2]
-            ok = (col[..., 3] > 0) & (sx >= 0) & (sx < W) & (syy >= 0) & (syy < H)
-            shade = SHADE[name]
-            for i, j in zip(*np.nonzero(ok)):
-                X, Y = sx[i, j], syy[i, j]
-                if depth[i, j] > zbuf[Y, X]:
-                    zbuf[Y, X] = depth[i, j]
-                    c = col[i, j]
-                    img[Y, X, :3] = c[:3] * shade
+            ok = (col[..., 3] > 0) & (X >= 0) & (X < W) & (Y >= 0) & (Y < H)
+            X, Y, depth, col = X[ok], Y[ok], depth[ok], col[ok][:, :3]
+            order = np.argsort(depth)
+            X, Y, depth, col = X[order], Y[order], depth[order], col[order]
+            nearer = depth > zbuf[Y, X]
+            X, Y, depth, col = X[nearer], Y[nearer], depth[nearer], col[nearer]
+            zbuf[Y, X] = depth
+            img[Y, X, :3] = col * (1.0 if el.get('light_emission') else face_shade(normal))
     return Image.fromarray(img.astype(np.uint8))
 
 

@@ -11,25 +11,27 @@ import dev.santiagosantofimio.worldomens.event.EventRegistry;
 import dev.santiagosantofimio.worldomens.event.EventScores;
 import dev.santiagosantofimio.worldomens.event.WorldEvent;
 import dev.santiagosantofimio.worldomens.event.impl.AssaultEvent;
+import dev.santiagosantofimio.worldomens.event.impl.BogHauntEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DeepTremorEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DrownedTideEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
-import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
 import dev.santiagosantofimio.worldomens.event.impl.MeteorShowerEvent;
+import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PillagerExpeditionEvent;
-import dev.santiagosantofimio.worldomens.event.impl.BogHauntEvent;
 import dev.santiagosantofimio.worldomens.event.impl.SandstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.SoulTempestEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.item.EventItems;
+import dev.santiagosantofimio.worldomens.mob.BogHag;
 import dev.santiagosantofimio.worldomens.mob.Burrower;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.Gravedigger;
+import dev.santiagosantofimio.worldomens.mob.HarvestSpirit;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
-import dev.santiagosantofimio.worldomens.mob.BogHag;
 import dev.santiagosantofimio.worldomens.mob.SandPharaoh;
 import dev.santiagosantofimio.worldomens.mob.SoulWarden;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
+import dev.santiagosantofimio.worldomens.mob.VoidStalker;
 import dev.santiagosantofimio.worldomens.util.Advancements;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -41,7 +43,9 @@ import java.util.List;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -54,22 +58,25 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.raid.Raid;
-import net.minecraft.world.entity.monster.cubemob.Slime;
-import net.minecraft.world.entity.monster.zombie.Husk;
 import net.minecraft.world.entity.monster.zombie.Drowned;
+import net.minecraft.world.entity.monster.zombie.Husk;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.phys.Vec3;
 
 public class NewEventsGameTests {
 	private static final String MOCK_PLAYER_NAME = "test-mock-player";
@@ -413,6 +420,64 @@ public class NewEventsGameTests {
 			helper.assertFalse(storm.canStart(level), "the sandstorm started at night");
 			remove(player);
 		}).thenSucceed();
+	}
+
+	@GameTest(environment = "worldomens-test:creature_relics", maxTicks = 100)
+	public void creatureRelicsDropAndWork(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		Mob caller = Tidecaller.spawn(level, helper.absolutePos(new BlockPos(5, 1, 5)), "en_us", 100.0);
+		Tidecaller.dropLoot(level, caller, player, 1.0);
+		Creature.remove(caller);
+		Mob stalker = VoidStalker.spawn(level, helper.absolutePos(new BlockPos(5, 1, 5)), "en_us");
+		VoidStalker.dropLoot(level, stalker, player, 0.0, 1.0);
+		Creature.remove(stalker);
+		Allay spirit = HarvestSpirit.spawn(level, helper.absolutePos(new BlockPos(5, 2, 5)), "en_us", player);
+		HarvestSpirit.leaveSeed(level, spirit, player, 1.0);
+		Creature.remove(spirit);
+		helper.assertValueEqual(countSpecial(helper, EventItems.TIDE_STAFF), 1, "staffs dropped");
+		helper.assertValueEqual(countSpecial(helper, EventItems.VOID_BLADE), 1, "blades dropped");
+		helper.assertValueEqual(countSpecial(helper, EventItems.HARVEST_WAND), 1, "wands dropped");
+
+		Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 1, 1));
+		zombie.setBaby(false);
+		zombie.setNoAi(true);
+		float before = zombie.getHealth();
+		ItemStack staff = useRelic(helper, player, EventItems.TIDE_STAFF, InteractionResult.SUCCESS);
+		helper.assertTrue(zombie.getHealth() < before && zombie.hasEffect(MobEffects.SLOWNESS), "the wave did not hurt and slow the monster");
+		helper.assertTrue(zombie.getDeltaMovement().x > 0.5, "the wave did not push the monster away");
+		helper.assertTrue(player.getCooldowns().isOnCooldown(staff), "the staff has no cooldown");
+
+		player.lookAt(EntityAnchorArgument.Anchor.EYES, player.position().add(-5.0, 1.5, 0.0));
+		useRelic(helper, player, EventItems.VOID_BLADE, InteractionResult.FAIL);
+		zombie.setDeltaMovement(Vec3.ZERO);
+		zombie.setYRot(90.0f);
+		zombie.setYHeadRot(90.0f);
+		player.lookAt(EntityAnchorArgument.Anchor.EYES, zombie.getBoundingBox().getCenter());
+		useRelic(helper, player, EventItems.VOID_BLADE, InteractionResult.SUCCESS);
+		helper.assertTrue(player.getX() > zombie.getX(), "the blade did not carry the player behind the monster");
+
+		useRelic(helper, player, EventItems.NOMAD_LANTERN, InteractionResult.SUCCESS);
+		helper.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION) && player.hasEffect(MobEffects.SPEED), "the lantern gave no light");
+
+		useRelic(helper, player, EventItems.HARVEST_WAND, InteractionResult.FAIL);
+		BlockPos crop = player.blockPosition().relative(Direction.NORTH);
+		level.setBlockAndUpdate(crop.below(), Blocks.FARMLAND.defaultBlockState());
+		level.setBlockAndUpdate(crop, Blocks.WHEAT.defaultBlockState());
+		useRelic(helper, player, EventItems.HARVEST_WAND, InteractionResult.SUCCESS);
+		helper.assertTrue(((CropBlock) Blocks.WHEAT).isMaxAge(level.getBlockState(crop)), "the wand did not ripen the wheat");
+		zombie.discard();
+		remove(player);
+		helper.succeed();
+	}
+
+	private static ItemStack useRelic(GameTestHelper helper, ServerPlayer player, EventItems.EventItem relic, InteractionResult expected) {
+		ItemStack stack = relic.create("en_us", 1);
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		InteractionResult result = UseItemCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND);
+		helper.assertTrue(result == expected, relic.id() + " returned " + result);
+		return stack;
 	}
 
 	@GameTest(environment = "worldomens-test:bog_hag", maxTicks = 100)

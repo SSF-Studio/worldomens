@@ -34,7 +34,7 @@ public final class Tidecaller {
 			.boss(BossEvent.BossBarColor.BLUE, ChatFormatting.AQUA);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.PRISMARINE_BRICKS, "tidecaller", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.PRISMARINE_BRICKS, "tidecaller", 1.45f).big().tall(31.0f));
 	private static final int UNDERTOW_SECONDS = 12;
 	private static final double UNDERTOW_RANGE = 14.0;
 	private static final double UNDERTOW_MIN_DISTANCE = 3.0;
@@ -104,6 +104,9 @@ public final class Tidecaller {
 		Vec3 at = caller.position().add(0.0, 0.5, 0.0);
 		if (random.nextDouble() < relicChance) {
 			Drops.spawn(level, at, EventItems.TIDECALLERS_CONCH.create(Lang.language(killer), 1));
+		}
+		if (random.nextDouble() < relicChance) {
+			Drops.spawn(level, at, EventItems.TIDE_STAFF.create(Lang.language(killer), 1));
 		}
 		Drops.spawn(level, at, new ItemStack(Items.PRISMARINE_CRYSTALS, Mth.nextInt(random, 6, 12)));
 		Drops.spawn(level, at, new ItemStack(Items.NAUTILUS_SHELL, 1));

@@ -57,7 +57,11 @@ public final class OmenAlmanac {
 			Map.entry("burrowers_pick", "deep_tremor"),
 			Map.entry("pharaohs_scepter", "sandstorm"),
 			Map.entry("hag_ladle", "bog_haunt"),
-			Map.entry("warden_lantern", "soul_tempest"));
+			Map.entry("warden_lantern", "soul_tempest"),
+			Map.entry("tide_staff", "drowned_tide"),
+			Map.entry("void_blade", "void_storm"),
+			Map.entry("harvest_wand", "blessed_harvest"),
+			Map.entry("nomad_lantern", "merchant_caravan"));
 
 	private OmenAlmanac() {
 	}

@@ -855,8 +855,8 @@ public class WorldOmensGameTests {
 		assertCreature(helper, merchant, "nomad_merchant");
 		helper.assertTrue(merchant.isNoAi(), "the merchant would wander off (and drink milk)");
 		MerchantOffers offers = merchant.getOffers();
-		helper.assertValueEqual(offers.size(), 10, "offers");
-		helper.assertTrue(offers.stream().filter(offer -> EventItems.identify(offer.getResult()) != null).count() == 6, "the merchant does not sell six event items");
+		helper.assertValueEqual(offers.size(), 11, "offers");
+		helper.assertTrue(offers.stream().filter(offer -> EventItems.identify(offer.getResult()) != null).count() == 7, "the merchant does not sell seven event items");
 		MerchantOffer relic = offers.stream().filter(offer -> offer.getBaseCostA().is(EventItems.EVENT_SEAL.base())).findFirst().orElseThrow();
 		helper.assertTrue(relic.satisfiedBy(EventItems.EVENT_SEAL.create("en_us", 64), ItemStack.EMPTY), "seals do not pay for a relic");
 		helper.assertFalse(relic.satisfiedBy(new ItemStack(EventItems.EVENT_SEAL.base(), 64), ItemStack.EMPTY), "plain pottery sherds pay for a relic");

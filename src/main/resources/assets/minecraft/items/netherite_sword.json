@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:void_blade",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/void_blade"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:item/netherite_sword"
+		}
+	}
+}

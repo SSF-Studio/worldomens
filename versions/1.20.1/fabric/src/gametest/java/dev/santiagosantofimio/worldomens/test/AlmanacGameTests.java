@@ -57,7 +57,7 @@ public final class AlmanacGameTests implements FabricGameTest {
 		helper.assertTrue(text.contains("Overworld at night;"), "unknown event has no condition clue");
 		helper.assertTrue(text.contains("1 of " + EventRegistry.all().size()), "event count missing");
 		helper.assertTrue(text.contains("1 of 15"), "boss count missing");
-		helper.assertTrue(text.contains("0 of 20"), "relic count missing");
+		helper.assertTrue(text.contains("0 of 24"), "relic count missing");
 		helper.assertTrue(PlayerStatsData.get(level.getServer()).stats(player.getUUID()).experiencedEvents().contains(GoldRushEvent.ID),
 				"ended event was not recorded");
 		level.getServer().getPlayerList().remove(player);

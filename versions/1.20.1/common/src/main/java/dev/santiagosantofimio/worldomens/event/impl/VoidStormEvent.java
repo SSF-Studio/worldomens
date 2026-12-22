@@ -59,6 +59,7 @@ public final class VoidStormEvent implements WorldEvent {
 		json.addProperty("maxStalkers", 8);
 		json.addProperty("pulseInterval", 12);
 		json.addProperty("pearlChance", 0.35);
+		json.addProperty("bladeChance", 0.08);
 		return json;
 	}
 
@@ -191,7 +192,7 @@ public final class VoidStormEvent implements WorldEvent {
 			ServerPlayer killer = source.getEntity() instanceof ServerPlayer player ? player
 					: stalker.getKillCredit() instanceof ServerPlayer player ? player : null;
 			if (killer != null) {
-				VoidStalker.dropLoot(level, stalker, killer, settings().getDouble("pearlChance"));
+				VoidStalker.dropLoot(level, stalker, killer, settings().getDouble("pearlChance"), settings().getDouble("bladeChance"));
 				Advancements.award(killer, "defeat_void_stalker");
 				if (!Creature.isSummoned(stalker)) {
 					EventManager.score(killer, ID, 3);

@@ -37,7 +37,7 @@ public final class BogHag {
 			.boss(BossEvent.BossBarColor.GREEN, ChatFormatting.DARK_GREEN);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.MOSSY_STONE_BRICKS, "bog_hag", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.MOSSY_STONE_BRICKS, "bog_hag", 1.45f).big().tall(32.0f));
 	private static final int BREW_SECONDS = 12;
 	private static final double BREW_RANGE = 7.0;
 	private static final float BREW_DAMAGE = 2.0f;

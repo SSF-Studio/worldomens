@@ -35,7 +35,7 @@ public final class SoulWarden {
 			.boss(BossEvent.BossBarColor.BLUE, ChatFormatting.AQUA);
 	public static final String TAG = KIND.tag();
 	public static final String NAME_KEY = KIND.nameKey();
-	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.SOUL_SOIL, "soul_warden", 1.45f).big());
+	public static final Creature.Part BODY = Creature.register(Creature.Part.of(Items.SOUL_SOIL, "soul_warden", 1.45f).big().tall(32.0f));
 	private static final int DRAIN_SECONDS = 10;
 	private static final double DRAIN_RANGE = 12.0;
 	private static final float DRAIN_DAMAGE = 4.0f;

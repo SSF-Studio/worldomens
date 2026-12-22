@@ -29,7 +29,7 @@ steps = []
 steps.append(["say [smoke] start", "forceload add ~-32 ~-32 ~32 ~32", "worldomens list", "worldomens status", "worldomens help", "worldomens help firefly_night",
               "worldomens help blood_moon", "worldomens help piglin_warband", "worldomens ranking", "worldomens contract",
               "worldomens stats", "worldomens preset", "worldomens preset calm", "worldomens preset epic", "worldomens preset normal", "omens status",
-              "worldomens give @s warchiefs_cleaver", "worldomens give @s tidecallers_conch", "worldomens give @s gravediggers_shovel", "worldomens give @s burrowers_pick", "worldomens give @s pharaohs_scepter",
+              "worldomens give @s warchiefs_cleaver", "worldomens give @s tidecallers_conch", "worldomens give @s gravediggers_shovel", "worldomens give @s burrowers_pick", "worldomens give @s pharaohs_scepter", "worldomens give @s tide_staff", "worldomens give @s void_blade", "worldomens give @s harvest_wand", "worldomens give @s nomad_lantern",
               "time set night"]
              + [f"worldomens summon {k} ~{(i % 4) * 3} ~3 ~{(i // 4) * 3}" for i, k in enumerate(kinds)]
              + ["setblock ~ ~20 ~ minecraft:iron_ore", f"loot spawn ~ ~22 ~ mine ~ ~20 ~ {pickaxe}"])

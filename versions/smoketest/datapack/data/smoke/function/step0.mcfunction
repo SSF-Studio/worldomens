@@ -19,6 +19,10 @@ worldomens give @s tidecallers_conch
 worldomens give @s gravediggers_shovel
 worldomens give @s burrowers_pick
 worldomens give @s pharaohs_scepter
+worldomens give @s tide_staff
+worldomens give @s void_blade
+worldomens give @s harvest_wand
+worldomens give @s nomad_lantern
 time set night
 worldomens summon blood_moon_lord ~0 ~3 ~0
 worldomens summon blood_eye ~3 ~3 ~0

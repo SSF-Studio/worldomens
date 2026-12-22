@@ -36,6 +36,7 @@ import dev.santiagosantofimio.worldomens.event.impl.ThunderstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.TreasureHuntEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VoidStormEvent;
 import dev.santiagosantofimio.worldomens.i18n.Lang;
+import dev.santiagosantofimio.worldomens.item.CreatureRelics;
 import dev.santiagosantofimio.worldomens.item.EventItems;
 import dev.santiagosantofimio.worldomens.mob.BloodEye;
 import dev.santiagosantofimio.worldomens.mob.BloodMoonLord;
@@ -103,6 +104,7 @@ public class WorldOmensMod implements ModInitializer {
 			event.registerHooks();
 		}
 		EventItems.registerHooks();
+		CreatureRelics.registerHooks();
 		ServerTickEvents.END_LEVEL_TICK.register(EventManager::onLevelTick);
 		ServerPlayerEvents.JOIN.register(EventManager::onPlayerEnteredLevel);
 		ServerPlayerEvents.LEAVE.register(EventManager::onPlayerLeft);

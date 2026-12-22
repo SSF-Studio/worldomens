@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:golden_seed",
+	"display": {
+		"icon": {
+			"item": "minecraft:iron_hoe",
+			"nbt": "{CustomModelData:7961622}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.harvest_wand.title",
+			"fallback": "Green Thumb"
+		},
+		"description": {
+			"translate": "advancements.worldomens.harvest_wand.description",
+			"fallback": "Get the Harvest Wand"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:iron_hoe"
+						],
+						"nbt": "{worldomens_item:\"harvest_wand\"}"
+					}
+				]
+			}
+		}
+	}
+}

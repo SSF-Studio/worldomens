@@ -41,38 +41,51 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public final class Creature {
+	private static final float MODEL_CENTER = 8.0f;
 	public static final String PART_TAG = WorldOmensMod.MOD_ID + ".creature_part";
 	public static final String SUMMONED_TAG = WorldOmensMod.MOD_ID + ".summoned";
 	private static final int ANIMATION_TICKS = 10;
 	private static final double BOSS_BAR_DISTANCE = 64.0;
 
-	public record Part(Item base, String modelId, float scale, float offsetY, boolean fullBright, int glowColor, boolean doubleSize, Motion motion) {
+	public record Part(Item base, String modelId, float scale, float offsetY, boolean fullBright, int glowColor, boolean doubleSize, float top, Motion motion) {
 		public static Part of(Item base, String modelId, float scale) {
-			return new Part(base, modelId, scale, 0.0f, false, -1, false, Motion.NONE);
+			return new Part(base, modelId, scale, 0.0f, false, -1, false, 0.5f, Motion.NONE);
 		}
 
 		public Part above(float offsetY) {
-			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, top, motion);
 		}
 
 		public Part bright() {
-			return new Part(base, modelId, scale, offsetY, true, glowColor, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, true, glowColor, doubleSize, top, motion);
 		}
 
 		public Part outline(int rgb) {
-			return new Part(base, modelId, scale, offsetY, fullBright, rgb, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, rgb, doubleSize, top, motion);
 		}
 
 		public Part big() {
-			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, true, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, true, 1.0f, motion);
 		}
 
 		public Part moving(Motion motion) {
-			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, motion);
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, top, motion);
 		}
 
 		public float height() {
 			return doubleSize ? scale * 2.0f : scale;
+		}
+
+		public Part tall(float modelTop) {
+			return new Part(base, modelId, scale, offsetY, fullBright, glowColor, doubleSize, (modelTop - MODEL_CENTER) / 16.0f, motion);
+		}
+
+		public float lift(Mob mob) {
+			return doubleSize ? Math.max(0.0f, scale - mob.getBbHeight() / 2.0f) : 0.0f;
+		}
+
+		public float nameHeight(Mob mob) {
+			return offsetY + lift(mob) + scale * top;
 		}
 	}
 
@@ -228,7 +241,7 @@ public final class Creature {
 		}
 		float top = 0.0f;
 		for (Part part : parts) {
-			top = Math.max(top, part.offsetY() + part.height() / 2.0f);
+			top = Math.max(top, part.nameHeight(mob));
 		}
 		label.setText(mob.getCustomName());
 		label.setBillboardConstraints(Display.BillboardConstraints.CENTER);
@@ -238,7 +251,7 @@ public final class Creature {
 		label.startRiding(mob, true);
 		label.addTag(PART_TAG);
 		float attach = (float) (mob.getPassengersRidingOffset() + label.getMyRidingOffset());
-		float y = mob.getBbHeight() / 2.0f + top + 0.25f - attach;
+		float y = mob.getBbHeight() / 2.0f + top + 0.45f - attach;
 		label.setTransformation(new Transformation(new Vector3f(0.0f, y, 0.0f), new Quaternionf(), new Vector3f(1.0f, 1.0f, 1.0f), new Quaternionf()));
 	}
 
@@ -370,7 +383,7 @@ public final class Creature {
 
 	private static void setPose(Display.ItemDisplay display, Mob mob, Part part, float bob, float pulse) {
 		float attach = (float) (mob.getPassengersRidingOffset() + display.getMyRidingOffset());
-		float y = mob.getBbHeight() / 2.0f + part.offsetY() - attach + bob;
+		float y = mob.getBbHeight() / 2.0f + part.offsetY() + part.lift(mob) - attach + bob;
 		float scale = part.scale() * pulse;
 		display.setTransformation(new Transformation(
 				new Vector3f(0.0f, y, 0.0f), new Quaternionf(), new Vector3f(scale, scale, scale), new Quaternionf()));
