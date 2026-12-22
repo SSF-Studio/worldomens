@@ -5,11 +5,11 @@
 	"name": "World Omens",
 	"description": "Random world events for servers, with their own creatures and bosses: blood moons, meteor showers, hordes, treasure hunts, Nether eruptions and more. Server-side only: vanilla clients can join.",
 	"authors": [
-		"Santiago Santofimio"
+		"SSF Studio"
 	],
 	"contact": {
-		"sources": "https://github.com/santiagosantofimio/worldevents",
-		"issues": "https://github.com/santiagosantofimio/worldevents/issues"
+		"sources": "https://github.com/SSF-Studio/worldomens",
+		"issues": "https://github.com/SSF-Studio/worldomens/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/worldevents/icon.png",
