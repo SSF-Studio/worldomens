@@ -145,7 +145,7 @@ Da a los ítems iconos planos de 16×16 y a las criaturas modelos 3D, y traduce 
 
 | Minecraft | Fabric | NeoForge | Forge | Java |
 |---|---|---|---|---|
-| 26.3 | ✓ | ✓ | ✓ | 25 |
+| 26.4.1 | ✓ | ✓ (beta) | ✓ | 25 |
 | 26.1.2 | ✓ | ✓ | ✓ | 25 |
 | 1.21.11 | ✓ | ✓ | ✓ | 21 |
 | 1.21.1 | ✓ | ✓ | ✓ | 21 |
@@ -153,9 +153,9 @@ Da a los ítems iconos planos de 16×16 y a las criaturas modelos 3D, y traduce 
 | 1.18.2 | ✓ | — | ✓ | 17 |
 | 1.16.5 | ✓ | — | ✓ | 8 |
 
-En Fabric hace falta Fabric API. No hay versión de NeoForge para 1.20.1, 1.18.2 ni 1.16.5.
+En Fabric hace falta Fabric API. NeoForge para 26.4.1 sigue en beta. La última versión del mod para 26.3 es la 2.6.0. No hay versión de NeoForge para 1.20.1, 1.18.2 ni 1.16.5.
 
-El código de 26.3 está en `src/`. El de las demás versiones está en `versions/<versión>/`: `common/` con el código del mod y una carpeta por loader con lo que lo engancha a ese loader. Los archivos terminados de cada versión (un jar por loader y el resource pack) están en `dist/<versión>/`, y `dist/UPLOAD.md` tiene los datos para publicarlos.
+El código de 26.4.1 para Fabric está en `src/`, y el de NeoForge y Forge en `versions/26.4.1/`. El de las demás versiones está en `versions/<versión>/`: `common/` con el código del mod y una carpeta por loader con lo que lo engancha a ese loader. Los archivos terminados de cada versión (un jar por loader y el resource pack) están en `dist/<versión>/`, y `dist/UPLOAD.md` tiene los datos para publicarlos.
 
 En 1.20.1 las criaturas grandes tienen la caja de golpes de su mob de base, la comida se come al momento con clic derecho, la espera de las habilidades se ve en todos los ítems del mismo tipo y el martillo del coloso es un hacha de netherita.
 
@@ -172,7 +172,7 @@ En 1.20.1 las criaturas grandes tienen la caja de golpes de su mob de base, la c
 ./gradlew -p versions/<versión> dist
 ```
 
-Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.3, `./gradlew dist` en la raíz (y `./gradlew build` pasa además los game tests). Gradle tiene que correr con Java 25, y los JDK 8, 17 y 21 tienen que estar instalados también: Gradle los busca solo. El Forge de 1.20.1 y el de 1.18.2 son builds aparte con ForgeGradle 6 (Gradle 8.8) y el de 1.16.5 usa Architectury Loom; `dist` los lanza.
+Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para Fabric 26.4.1, `./gradlew dist` en la raíz (y `./gradlew build` pasa además los game tests). Gradle tiene que correr con Java 25, y los JDK 8, 17 y 21 tienen que estar instalados también: Gradle los busca solo. El Forge de 1.20.1 y el de 1.18.2 son builds aparte con ForgeGradle 6 (Gradle 8.8) y el de 1.16.5 usa Architectury Loom; `dist` los lanza.
 
 - `tools/legacy_resources.py` genera los recursos de las versiones anteriores a 1.21.4 a partir de los de las posteriores.
 - `versions/smoketest/` es una prueba de humo para un servidor dedicado: invoca todas las criaturas, mina con el pico estelar y empieza y para cada evento (`run.sh`).
@@ -312,7 +312,7 @@ Craters only dig natural terrain (dirt, grass, sand, gravel, stone…), never bu
 
 **Install:** Fabric (with Fabric API), NeoForge or Forge on the server, drop the `.jar` into `mods/`. Players install nothing.
 
-**Versions:** Minecraft 26.3, 26.1.2, 1.21.11 and 1.21.1 (Fabric, NeoForge and Forge), 1.20.1, 1.18.2 and 1.16.5 (Fabric and Forge). The 26.3 code is in `src/`, the other versions are in `versions/<version>/`, and the finished jars and resource packs are in `dist/<version>/`; build one with `./gradlew -p versions/<version> dist`. On 1.20.1 a few creatures and items work slightly differently (see `CHANGELOG.md`). On 1.18.2 and 1.16.5 creatures are invisible armor stands that wear the model, item names are in the language of whoever gets them, advancements are in English, and a few items work slightly differently (see `dist/UPLOAD.md`). The 1.16.5 jars run on Java 8.
+**Versions:** Minecraft 26.4.1, 26.1.2, 1.21.11 and 1.21.1 (Fabric, NeoForge and Forge), 1.20.1, 1.18.2 and 1.16.5 (Fabric and Forge). NeoForge for 26.4.1 is still a beta, and 2.6.0 is the last release for 26.3. The Fabric 26.4.1 code is in `src/`, the other versions are in `versions/<version>/`, and the finished jars and resource packs are in `dist/<version>/`; build one with `./gradlew -p versions/<version> dist`. On 1.20.1 a few creatures and items work slightly differently (see `CHANGELOG.md`). On 1.18.2 and 1.16.5 creatures are invisible armor stands that wear the model, item names are in the language of whoever gets them, advancements are in English, and a few items work slightly differently (see `dist/UPLOAD.md`). The 1.16.5 jars run on Java 8.
 
 **Optional resource pack:** gives items flat 16×16 icons, creatures 3D models, and translates their names. Host `worldomens-<version>-resourcepack.zip` anywhere with a direct download link and set `resource-pack` and `resource-pack-sha1` (from the `.sha1` file) in `server.properties`. Without it everything still works, with the look of the vanilla base items and mobs. In singleplayer the mod loads it by itself.
 

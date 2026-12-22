@@ -234,7 +234,7 @@ public final class NomadMerchant {
 	}
 
 	private static MerchantOffer sell(Ware ware, String language, double priceMultiplier) {
-		int price = Mth.clamp((int) Math.round(ware.price() * priceMultiplier), 1, 64);
+		int price = Math.clamp(Math.round(ware.price() * priceMultiplier), 1, 64);
 		return new MerchantOffer(new ItemCost(Items.EMERALD, price), ware.result().apply(language), ware.maxUses(), 1, PRICE_GROWTH);
 	}
 

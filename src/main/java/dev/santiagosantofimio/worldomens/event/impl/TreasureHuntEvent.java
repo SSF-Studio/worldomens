@@ -24,7 +24,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -95,7 +94,7 @@ public final class TreasureHuntEvent implements WorldEvent {
 
 	@Override
 	public Holder<SoundEvent> startSound() {
-		return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE);
+		return SoundEvents.UI_TOAST_CHALLENGE_COMPLETE;
 	}
 
 	@Override

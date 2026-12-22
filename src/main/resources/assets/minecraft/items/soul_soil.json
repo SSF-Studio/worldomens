@@ -13,7 +13,7 @@
 		],
 		"fallback": {
 			"type": "minecraft:model",
-			"model": "minecraft:item/soul_soil"
+			"model": "minecraft:block/soul_soil"
 		}
 	}
 }

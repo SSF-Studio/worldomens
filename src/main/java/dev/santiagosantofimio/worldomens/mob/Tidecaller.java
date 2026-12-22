@@ -5,6 +5,7 @@ import dev.santiagosantofimio.worldomens.item.EventItems;
 import dev.santiagosantofimio.worldomens.util.Drops;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -84,7 +85,7 @@ public final class Tidecaller {
 
 	private static void undertow(ServerLevel level, Mob caller) {
 		level.playSound(null, caller.getX(), caller.getY(), caller.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 2.0f, 0.8f);
-		level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, caller.getX(), caller.getY() + 0.5, caller.getZ(), 30, 1.5, 0.5, 1.5, 0.1);
+		level.sendParticles(BubbleColumnUpParticleOptions.HALF_POP, caller.getX(), caller.getY() + 0.5, caller.getZ(), 30, 1.5, 0.5, 1.5, 0.1);
 		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, caller.getBoundingBox().inflate(UNDERTOW_RANGE),
 				player -> player.isAlive() && !player.isSpectator() && !player.getAbilities().instabuild)) {
 			Vec3 toward = caller.position().subtract(player.position());

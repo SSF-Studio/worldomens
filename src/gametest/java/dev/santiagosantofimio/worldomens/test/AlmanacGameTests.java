@@ -35,10 +35,9 @@ public final class AlmanacGameTests {
 		helper.assertTrue(EventManager.start(level, EventRegistry.get(GoldRushEvent.ID)), "gold rush did not start");
 		EventManager.stop(level);
 		Advancements.award(player, "defeat_blood_moon_lord");
-		var commands = level.getServer().getCommands().getDispatcher();
-		helper.assertValueEqual(commands.execute("worldomens almanac", player.createCommandSourceStack()), 1, "almanac command");
-		helper.assertValueEqual(commands.execute("omens almanaque", player.createCommandSourceStack()), 1, "almanaque alias");
-		helper.assertValueEqual(commands.execute("eventos almanac", player.createCommandSourceStack()), 1, "eventos alias");
+		helper.assertValueEqual(TestCommands.execute("worldomens almanac", player.createCommandSourceStack()), 1, "almanac command");
+		helper.assertValueEqual(TestCommands.execute("omens almanaque", player.createCommandSourceStack()), 1, "almanaque alias");
+		helper.assertValueEqual(TestCommands.execute("eventos almanac", player.createCommandSourceStack()), 1, "eventos alias");
 		ItemStack book = player.getInventory().getItem(0);
 		helper.assertTrue(book.is(Items.WRITTEN_BOOK), "missing written book");
 		WrittenBookContent content = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
@@ -92,8 +91,7 @@ public final class AlmanacGameTests {
 		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
 			player.getInventory().setItem(slot, new ItemStack(Items.DIRT, 64));
 		}
-		int result = level.getServer().getCommands().getDispatcher()
-				.execute("eventos almanaque", player.createCommandSourceStack());
+		int result = TestCommands.execute("eventos almanaque", player.createCommandSourceStack());
 		helper.assertValueEqual(result, 1, "Spanish almanac command");
 		helper.runAfterDelay(1, () -> {
 			List<ItemEntity> books = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(2.0))

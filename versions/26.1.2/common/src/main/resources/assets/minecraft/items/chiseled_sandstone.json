@@ -13,7 +13,7 @@
 		],
 		"fallback": {
 			"type": "minecraft:model",
-			"model": "minecraft:item/chiseled_sandstone"
+			"model": "minecraft:block/chiseled_sandstone"
 		}
 	}
 }
